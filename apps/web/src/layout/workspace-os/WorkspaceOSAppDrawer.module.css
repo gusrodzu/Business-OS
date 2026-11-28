@@ -51,3 +51,27 @@
 .drawer .close{width:44px;height:44px;min-height:44px;border:1px solid #d8e0ea!important;background:#f5f7fa!important;color:#172033!important;border-radius:12px!important}
 .drawer .close:focus-visible{outline:2px solid #365a9c;outline-offset:2px}
 .drawer .scroll{padding:14px max(14px,calc((100vw - 1040px)/2)) calc(20px + env(safe-area-inset-bottom,0px));min-height:0;min-width:0;overflow-x:hidden}
+
+/* Keep the native modal and its entire searchable library in one reported
+   segment. Unreported creases retain the normal full-screen layout. */
+@media (horizontal-viewport-segments: 2), (horizontal-viewport-segments: 3) {
+ .drawer[id='workspace-os-app-drawer']{
+   inset:auto;
+   left:env(viewport-segment-left 0 0,0px);
+   top:env(viewport-segment-top 0 0,0px);
+   width:max(0px,calc(env(viewport-segment-width 0 0,100vw) - var(--os-fold-crease-clearance,16px)));
+   height:env(viewport-segment-height 0 0,100dvh);
+ }
+ .drawer[id='workspace-os-app-drawer'] .scroll{
+   padding-inline:max(12px,env(safe-area-inset-left,0px)) 12px;
+ }
+}
+@media (vertical-viewport-segments: 2) {
+ .drawer[id='workspace-os-app-drawer']{
+   inset:auto;
+   left:env(viewport-segment-left 0 0,0px);
+   top:env(viewport-segment-top 0 0,0px);
+   width:env(viewport-segment-width 0 0,100vw);
+   height:max(0px,calc(env(viewport-segment-height 0 0,100dvh) - var(--os-fold-crease-clearance,16px)));
+ }
+}
