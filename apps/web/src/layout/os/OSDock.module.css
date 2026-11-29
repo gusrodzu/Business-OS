@@ -312,3 +312,17 @@
  :global([data-pocket-os='true']) .mobileDock>.mobileDockItem>svg[data-haibu-app-icon]{width:22px!important;height:22px!important}
  :global([data-pocket-os='true']) .mobileDock>.mobileLauncher>svg[data-haibu-app-icon]{width:24px!important;height:24px!important}
 }
+
+/* Pocket dock: keep all five actions together inside the first reported
+   horizontal segment. Narrow segments scroll locally rather than shrinking
+   touch targets or placing Apps on a hinge. Ordinary screens stay unchanged. */
+@media(max-width:760px) and (horizontal-viewport-segments:2), (max-width:760px) and (horizontal-viewport-segments:3){
+ :global([data-pocket-os='true']) .mobileDock{
+  left:max(6px,env(safe-area-inset-left,0px),env(viewport-segment-left 0 0,0px));
+  right:auto;
+  width:max(0px,calc(env(viewport-segment-right 0 0,100vw) - max(6px,env(safe-area-inset-left,0px),env(viewport-segment-left 0 0,0px)) - var(--os-fold-crease-clearance,16px)));
+  grid-template-columns:repeat(5,minmax(44px,1fr));
+  overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;
+  scrollbar-width:none;
+ }
+}
