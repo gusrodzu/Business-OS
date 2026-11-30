@@ -114,3 +114,10 @@ The five global mobile shortcuts (Inicio, Buscar, Apps, Asistente, Perfil) use t
 - Test stale tabs across releases, missing chunks, offline/reconnect and rendering failures in desktop and mobile. Preserve session, preferences and unsaved work; automatic reload requires verified safe state and a bounded per-version guard. Manual recovery must be explicit and scoped to HaibuOS public caches.
 - Keep other apps usable when possible; show accessible HaibuOS error messages with non-sensitive diagnostic codes. Do not expose raw exception details in production UI.
 - Incident /produccion: dynamic import failure reported 2026-11-30. Root cause and production recovery remain unverified until browser/network and deployment evidence passes. Prioritize P0 over cosmetic changes; no production deploy or cache purge without approval.
+
+
+## Visual integrity — zero unintended overlap (mandatory)
+- Record cards, rows, tables and dialogs must reserve independent layout space for labels, values, status badges and actions. Use intrinsic heights, wrapping and min-width:0; never position business data over other content.
+- Adapt to the actual local panel width, including split and snapped desktop windows, rather than viewport alone. Stack price and metadata when space is insufficient; preserve readable content and accessible controls.
+- Test long names, SKU, currency, badges, 200% zoom and 320/360/390/430px mobile widths plus narrow desktop panels. Verify bounding-box containment and nonintersection of independent content regions, and capture visual evidence before PASS.
+- Regression reference: /inventario/productos, ProductCatalogOSWorkspace, 2026-11-30. Do not certify the fix until browser QA passes.
