@@ -1,6 +1,6 @@
 /* Business OS — cache only public application shell; never cache ERP/API responses. */
-const SHELL_CACHE = 'business-os-shell-v1';
-const ASSETS_CACHE = 'business-os-assets-v1';
+const SHELL_CACHE = 'business-os-shell-v2';
+const ASSETS_CACHE = 'business-os-assets-v2';
 const PREFIX = 'business-os-';
 const SHELL_FILES = ['/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
@@ -24,7 +24,7 @@ self.addEventListener('fetch', (event) => {
 
   if (request.mode === 'navigate') {
     event.respondWith(
-      fetch(request).then(async (response) => {
+      fetch(request, {cache: 'no-cache'}).then(async (response) => {
         if (response.ok && response.headers.get('content-type')?.includes('text/html')) {
           try {
             const publicShell = response.clone();
@@ -45,7 +45,12 @@ self.addEventListener('fetch', (event) => {
     const cached = await cache.match(request);
     if (cached) return cached;
     const response = await fetch(request);
-    if (response.ok && response.type === 'basic') await cache.put(request, response.clone());
+    const mime = response.headers.get('content-type') || '';
+    const valid = url.pathname.endsWith('.css') ? /text\/css/i.test(mime) : /(?:java|ecma)script/i.test(mime);
+    if (response.ok && !valid) return new Response('Asset unavailable', {status: 404, headers: {'Cache-Control': 'no-store'}});
+    if (response.ok && response.type === 'basic' && valid) {
+      try { await cache.put(request, response.clone()); } catch { /* Cache quota must not block loading. */ }
+    }
     return response;
   }));
 });
