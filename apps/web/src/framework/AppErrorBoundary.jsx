@@ -18,7 +18,7 @@ export default class AppErrorBoundary extends Component {
   }
 
   componentDidCatch(error, info) {
-    console.error('BuzzBee render error:', error, info);
+    console.error('HaibuOS render error:', error, info);
   }
 
   handleReload = async () => {
@@ -31,7 +31,7 @@ export default class AppErrorBoundary extends Component {
         if ('serviceWorker' in navigator) {
           const registrations = await navigator.serviceWorker.getRegistrations();
           await Promise.all(registrations
-            .filter((registration) => registration.scope.startsWith(window.location.origin + '/'))
+            .filter((registration) => registration.scope === window.location.origin + '/' && [registration.active, registration.waiting, registration.installing].some((worker) => worker?.scriptURL === window.location.origin + '/sw.js'))
             .map((registration) => registration.unregister()));
         }
         if ('caches' in window) {
@@ -59,8 +59,8 @@ export default class AppErrorBoundary extends Component {
     return (
       <main className={styles.page}>
         <section className={styles.card}>
-          <div className={styles.mark}>B</div>
-          <span className={styles.eyebrow}>BuzzBee Foundation</span>
+          <div className={styles.mark}>H</div>
+          <span className={styles.eyebrow}>HaibuOS</span>
           <h1>No pudimos mostrar esta pantalla</h1>
           <p>
             La aplicación detectó un error de renderizado y lo contuvo para
@@ -70,7 +70,7 @@ export default class AppErrorBoundary extends Component {
             <p>Es posible que haya una versión nueva. Recarga para actualizar los archivos públicos sin borrar tus preferencias.</p>
           ) : null}
 
-          <pre>{this.state.error?.message || 'Error desconocido'}</pre>
+          <pre>{/Failed to fetch dynamically imported module|Importing a module script failed|Loading chunk [\d]+ failed|ChunkLoadError/i.test(this.state.error?.message || '') ? 'HAIBUOS-ASSET-LOAD' : 'HAIBUOS-RENDER'}</pre>
 
           <div className={styles.actions}>
             <button onClick={this.handleReload}>Recargar aplicación</button>

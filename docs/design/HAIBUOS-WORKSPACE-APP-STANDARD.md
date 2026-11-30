@@ -107,3 +107,10 @@ The five global mobile shortcuts (Inicio, Buscar, Apps, Asistente, Perfil) use t
 - Shared form, centered detail, legacy drawer and calendar editor use the same --ws-subwindow-header-y, --ws-subwindow-body-y and --ws-subwindow-footer-y roles; keep existing modal sizes, focus handling, safe areas, actions and scroll owners. Compact/short windows can reduce vertical padding.
 - Confirmation panels share semantic surfaces and control radii without removing severity cues or changing their meaning.
 - Route audit measures header count, height, artwork dimensions, title contrast and control containment. Browser and device results are required before claiming complete coverage; module-specific panels, local dialogs and physical hinge behavior still require separate review.
+
+
+## P0 runtime stability and recovery (mandatory)
+- Validate direct and lazy route loading, hashed asset availability and MIME, shell revalidation, SPA fallback and service worker cache versioning on every release. Never cache HTML as JavaScript or CSS, or cache tenant/API data in the public shell.
+- Test stale tabs across releases, missing chunks, offline/reconnect and rendering failures in desktop and mobile. Preserve session, preferences and unsaved work; automatic reload requires verified safe state and a bounded per-version guard. Manual recovery must be explicit and scoped to HaibuOS public caches.
+- Keep other apps usable when possible; show accessible HaibuOS error messages with non-sensitive diagnostic codes. Do not expose raw exception details in production UI.
+- Incident /produccion: dynamic import failure reported 2026-11-30. Root cause and production recovery remain unverified until browser/network and deployment evidence passes. Prioritize P0 over cosmetic changes; no production deploy or cache purge without approval.
