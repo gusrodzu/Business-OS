@@ -1,7 +1,7 @@
 import {useEffect,useLayoutEffect,useReducer,useRef} from 'react';
 import {createWindowState,windowManagerReducer} from './windowManagerState';
 
-export default function useOSWindowManager({scope,desktop,pathname,app,navigate}) {
+export default function useOSWindowManager({scope,desktop,trackWindows=desktop,pathname,app,navigate}) {
   const [stored,dispatch]=useReducer(windowManagerReducer,scope,createWindowState);
   // Closing/minimizing dispatches state and navigates in the same React event.
   // An older route effect must not resurrect the just-closed window.
@@ -16,11 +16,11 @@ export default function useOSWindowManager({scope,desktop,pathname,app,navigate}
     }
   },[stored.scope,scope]);
   useLayoutEffect(()=>{
-    if(!desktop||stored.scope!==scope)return;
+    if(!trackWindows||stored.scope!==scope)return;
     if(suppressVisitPathRef.current===pathname)return;
     suppressVisitPathRef.current=null;
     dispatch({type:'VISIT',scope,app:app||null,path:pathname});
-  },[desktop,stored.scope,scope,app,pathname]);
+  },[trackWindows,stored.scope,scope,app,pathname]);
 
   // Ctrl+backtick or Ctrl+Tab cycles live windows without unmounting app trees.
   // Avoid hijacking typing inside form controls or editable content.
