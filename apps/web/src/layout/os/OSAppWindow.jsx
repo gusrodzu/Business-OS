@@ -1,4 +1,4 @@
-import {ArrowLeft, Columns3, Maximize2, Minimize2, Minus, X} from 'lucide-react';
+import {ArrowLeft, Maximize2, Minimize2, Minus, X} from 'lucide-react';
 import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
 import styles from '../AppShell.module.css';
@@ -58,7 +58,7 @@ export default function OSAppWindow({
         </div>
         <div className={styles.osWindowControls}>
           {onHome?<button type="button" onClick={onHome} aria-label="Volver al inicio" title="Volver al inicio sin cerrar"><ArrowLeft size={21} aria-hidden="true"/></button>:null}
-          {onOpenWindows?<button type="button" onClick={onOpenWindows} title="Ventanas abiertas" aria-label="Ventanas abiertas" aria-haspopup="dialog"><Columns3 size={20} aria-hidden="true"/></button>:null}
+          {onOpenWindows?<button type="button" onClick={onOpenWindows} title="Ventanas abiertas" aria-label="Ventanas abiertas" aria-haspopup="dialog"><svg data-os-open-windows-icon="cards" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><rect x="2" y="3" width="8" height="7" rx="2.7"/><rect x="14" y="3" width="8" height="7" rx="2.7"/><rect x="2" y="14" width="8" height="7" rx="2.7"/><rect x="14" y="14" width="8" height="7" rx="2.7"/></svg></button>:null}
           {!onHome?<button type="button" onClick={onMinimize} title={'Minimizar ' + title}
             aria-label={'Minimizar ' + title + ' y volver al escritorio'}>
             <Minus size={20} aria-hidden="true"/>
