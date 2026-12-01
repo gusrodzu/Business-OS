@@ -1,15 +1,18 @@
 import {useEffect,useLayoutEffect,useReducer,useRef} from 'react';
 import {createWindowState,windowManagerReducer} from './windowManagerState';
 
-export default function useOSWindowManager({scope,desktop,trackWindows=desktop,pathname,app,navigate}) {
+export default function useOSWindowManager({scope,desktop,trackWindows=desktop,pathname,app,navigate,confirmClose}) {
   const [stored,dispatch]=useReducer(windowManagerReducer,scope,createWindowState);
   // Closing/minimizing dispatches state and navigates in the same React event.
   // An older route effect must not resurrect the just-closed window.
   const suppressVisitPathRef=useRef(null);
   const closeGuardsRef=useRef(new Map());
+  const latestRef=useRef(null);
+  const pendingCloseRef=useRef(null);
   // A company switch must remove all previously mounted tenant pages before
   // effects run; never briefly render another company's window tree.
   const state=stored.scope===scope?stored:createWindowState(scope);
+  latestRef.current={scope,state,exit};
   useEffect(()=>{
     if(stored.scope!==scope){
       suppressVisitPathRef.current=null;
@@ -93,12 +96,21 @@ export default function useOSWindowManager({scope,desktop,trackWindows=desktop,p
     closeGuardsRef.current.set(key,entry);
     return ()=>{if(closeGuardsRef.current.get(key)===entry)closeGuardsRef.current.delete(key);};
   }
-  function close(key){
+  async function close(key){
     if(stored.scope!==scope)return;
     const keys=state.windows.filter(row=>row.key===key||row.parentKey===key).map(row=>row.key);
     const dirty=keys.some(id=>{const guard=closeGuardsRef.current.get(id);if(guard?.scope!==scope)return false;try{return Boolean(guard.isDirty());}catch{return true;}});
-    if(dirty&&!globalThis.window.confirm('Hay cambios sin guardar. ¿Cerrar y descartar los cambios?'))return;
-    exit(key,'CLOSE');
+    if(!dirty){exit(key,'CLOSE');return;}
+    if(!confirmClose||pendingCloseRef.current)return;
+    const target=state.windows.find(row=>row.key===key);
+    if(!target)return;
+    const request={scope,key,target};
+    pendingCloseRef.current=request;
+    try{
+      const accepted=await confirmClose({type:'warning',title:'Cambios sin guardar',message:'Tienes información pendiente de guardar. ¿Deseas descartar los cambios y cerrar?',cancelLabel:'Continuar editando',confirmLabel:'Descartar y cerrar'});
+      const current=latestRef.current;
+      if(accepted&&current?.scope===scope&&current.state.windows.includes(target))current.exit(key,'CLOSE');
+    }finally{if(pendingCloseRef.current===request)pendingCloseRef.current=null;}
   }
   // The browser cannot kill server-side jobs; force-close immediately unmounts
   // this app's React window and removes it from the local window manager.

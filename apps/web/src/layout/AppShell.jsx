@@ -1,3 +1,4 @@
+import {useNotify} from '../design-system/components/StatusNotifications';
 import {useEffect, useRef, useState, useSyncExternalStore} from 'react';
 import {Bot, CalendarDays, ClipboardList, Grid2X2, House, PanelRightClose, PanelRightOpen, X} from 'lucide-react';
 import {NavLink, Outlet, useLocation, useNavigate, useNavigationType} from 'react-router-dom';
@@ -102,7 +103,8 @@ export default function AppShell() {
   const workspaceChromeRows = 1 + Number(Boolean(offlineDemo)) + Number(Boolean(demoLive))
     + Number(moduleTabsVisible);
   const windowScope = `${user?.id||'user'}:${user?.companyId||user?.company?.id||'none'}:${offlineDemo?'offline':'online'}`;
-  const windowManager=useOSWindowManager({scope:windowScope,desktop:desktopOS,trackWindows:desktopOS||pocketOS,pathname:location.pathname,app:osRoute,navigate});
+  const {confirm:confirmWindowClose}=useNotify();
+  const windowManager=useOSWindowManager({scope:windowScope,desktop:desktopOS,trackWindows:desktopOS||pocketOS,pathname:location.pathname,app:osRoute,navigate,confirmClose:confirmWindowClose});
   // Menus follow the actual foreground window, not a stale route or a
   // minimized/background application. Desktop without a foreground uses OS menus.
   const foregroundWindow=desktopOS && !windowManager.showDesktop
