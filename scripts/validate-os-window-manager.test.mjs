@@ -23,9 +23,9 @@ test('Minimizing one window preserves the rest; restore and maximize do not clos
   state=windowManagerReducer(state,{type:'FOCUS',key:'crm'});
   assert.equal(state.windows.find(w=>w.key==='crm').minimized,false);
   state=windowManagerReducer(state,{type:'MAXIMIZE',key:'crm'});
-  assert.equal(state.windows.find(w=>w.key==='crm').maximized,true);
-  state=windowManagerReducer(state,{type:'MAXIMIZE',key:'crm'});
   assert.equal(state.windows.find(w=>w.key==='crm').maximized,false);
+  state=windowManagerReducer(state,{type:'MAXIMIZE',key:'crm'});
+  assert.equal(state.windows.find(w=>w.key==='crm').maximized,true);
   state=windowManagerReducer(state,{type:'CLOSE',key:'crm'});
   assert.equal(state.windows.length,1);
   assert.equal(state.activeKey,'sales');
@@ -74,13 +74,13 @@ test('Tenant changes discard window state and stale tenant actions cannot revive
 });
 
 
-test('New desktop apps open in a large floating window, not maximized',()=>{
+test('New desktop apps open maximized with floating restore geometry',()=>{
  const state=visit(createWindowState('company-a'),'settings','/configuracion');
  const window=state.windows[0];
- assert.equal(window.maximized,false);
+ assert.equal(window.maximized,true);
  assert.equal(window.width,1190);
  assert.equal(window.height,690);
- state.windows.length=1;
+
 });
 test('Returning to an open app preserves user-adjusted size and maximize state',()=>{
  let state=visit(createWindowState('company-a'),'settings','/configuracion');
@@ -90,7 +90,7 @@ test('Returning to an open app preserves user-adjusted size and maximize state',
  assert.equal(state.windows.length,1);
  assert.equal(state.windows[0].width,940);
  assert.equal(state.windows[0].height,560);
- assert.equal(state.windows[0].maximized,true);
+ assert.equal(state.windows[0].maximized,false);
 });
 
 
