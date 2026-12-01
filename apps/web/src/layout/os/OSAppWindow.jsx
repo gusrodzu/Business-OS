@@ -75,7 +75,7 @@ export default function OSAppWindow({
             <strong>Organizar ventana</strong>
             <div className={styles.osSnapGrid}>{layouts.map(([id,label,glyph])=><button key={id} type="button" title={label} aria-label={label} onClick={()=>{onSnap(id);setLayoutsOpen(false);snapTriggerRef.current?.focus();}}><span aria-hidden="true">{glyph}</span><small>{label}</small></button>)}</div>
           </div>,document.body):null}
-          </div>
+          </div>:null}
           <button type="button" onClick={onClose} title={'Cerrar ' + title}
             aria-label={'Cerrar ' + title}>
             <X size={19} aria-hidden="true"/>
