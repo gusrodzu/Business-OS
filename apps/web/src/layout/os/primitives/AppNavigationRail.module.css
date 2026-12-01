@@ -29,3 +29,6 @@
 
 /* Accessible notification counts in system high-contrast mode. */
 @media(forced-colors:active){.rail .count{background:Highlight!important;color:HighlightText!important;border:1px solid HighlightText;forced-color-adjust:none}}
+
+/* Navigation targets retain the workspace 44px minimum even inside legacy module button rules. */
+.rail[data-app-navigation-rail] .item[data-app-navigation-item]{min-width:44px!important;min-height:44px!important}
