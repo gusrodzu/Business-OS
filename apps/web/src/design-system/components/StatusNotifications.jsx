@@ -1,10 +1,11 @@
 import {createContext,useCallback,useContext,useEffect,useLayoutEffect,useId,useMemo,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
-import {CheckCircle2,AlertCircle,AlertTriangle,Info,X} from 'lucide-react';
+import {CheckCircle2,AlertCircle,AlertTriangle,Info,LoaderCircle,X} from 'lucide-react';
 import styles from './StatusNotifications.module.css';
 
 const NotificationContext=createContext(null);
 const variants={
+  loading:{label:'Procesando',Icon:LoaderCircle,duration:0},
   success:{label:'Correcto',Icon:CheckCircle2,duration:4000},
   error:{label:'Error',Icon:AlertCircle,duration:0},
   warning:{label:'Advertencia',Icon:AlertTriangle,duration:6000},
@@ -44,12 +45,17 @@ export function ToastProvider({children}){
   const notify=useCallback(input=>{
     const type=resolveType(input.type);
     const id=++sequence.current;
-    const duration=input.duration===0?0:Number.isFinite(input.duration)?Math.max(1500,input.duration):variants[type].duration;
+    const duration=type==='loading'||input.duration===0?0:Number.isFinite(input.duration)?Math.max(1500,input.duration):variants[type].duration;
     const item={...input,id,type,duration:input.onAction&&input.duration==null?0:duration};
     setItems(old=>[...old.filter(previous=>previous.type!==type||previous.title!==input.title||previous.message!==input.message),item].slice(-5));
     return id;
   },[]);
-  const context=useMemo(()=>({notify,dismiss,confirm,prompt}),[notify,dismiss,confirm,prompt]);
+  const update=useCallback((id,input)=>{
+    const type=resolveType(input.type);
+    const duration=type==='loading'||input.duration===0?0:Number.isFinite(input.duration)?Math.max(1500,input.duration):variants[type].duration;
+    setItems(old=>old.map(item=>item.id===id?{...input,id,type,duration}:item));
+  },[]);
+  const context=useMemo(()=>({notify,update,dismiss,confirm,prompt}),[notify,update,dismiss,confirm,prompt]);
   return <NotificationContext.Provider value={context}>
     {children}
     {typeof document!=='undefined'?createPortal(<div className={styles.stack} data-os-toast-stack="true" aria-label="Avisos del sistema">
@@ -64,19 +70,21 @@ function ToastCard({item,dismiss}){
   const remaining=useRef(item.duration);
   const [hover,setHover]=useState(false),[focus,setFocus]=useState(false);
   const paused=hover||focus;
+  useEffect(()=>{remaining.current=item.duration;},[item.type,item.duration]);
   useEffect(()=>{
     if(paused||!item.duration)return;
     const started=performance.now();
     const timer=window.setTimeout(()=>dismiss(item.id),remaining.current);
     return ()=>{window.clearTimeout(timer);remaining.current=Math.max(0,remaining.current-(performance.now()-started));};
-  },[paused,item.duration,item.id,dismiss]);
+  },[paused,item.type,item.duration,item.id,dismiss]);
   return <article className={styles.toast} data-os-toast={item.type} data-os-elevation="4" onPointerEnter={e=>{if(e.pointerType==='mouse')setHover(true)}} onPointerLeave={()=>setHover(false)} onFocusCapture={()=>setFocus(true)} onBlurCapture={e=>{if(!e.currentTarget.contains(e.relatedTarget))setFocus(false)}}>
     <div className={styles.toastBody} role={item.type==='error'||item.type==='warning'?'alert':'status'} aria-atomic="true">
       <span className={styles.symbol}><Icon size={28} strokeWidth={1.8} aria-hidden="true"/></span>
       <div className={styles.copy}><span className={styles.kind}>{label}</span><strong>{item.title}</strong>{item.message?<p>{item.message}</p>:null}</div>
     </div>
-    <button type="button" className={styles.close} aria-label={'Cerrar aviso: '+item.title} onClick={()=>dismiss(item.id)}><X size={18} aria-hidden="true"/></button>
+    <button type="button" hidden={item.type==='loading'} disabled={item.type==='loading'} className={styles.close} aria-label={'Cerrar aviso: '+item.title} onClick={()=>dismiss(item.id)}><X size={18} aria-hidden="true"/></button>
     {item.actionLabel&&item.onAction?<button type="button" className={styles.action} onClick={()=>{item.onAction();dismiss(item.id);}}>{item.actionLabel}</button>:null}
+    {item.type==='loading'?<div className={styles.operationTrack} aria-hidden="true"><span/></div>:null}
     {item.duration>0?<div className={styles.progress} aria-hidden="true"><span style={{animationDuration:item.duration+'ms',animationPlayState:paused?'paused':'running'}}/></div>:null}
   </article>;
 }
