@@ -42,8 +42,8 @@
 @media(prefers-reduced-motion:reduce){
   .slot:not(.hidden){animation:none}
 }
-/* Maximized apps fill the complete usable workspace above the persistent dock.
-   The stage itself reserves topbar and dock, so extra insets waste workspace. */
+/* The active maximized app occupies the dock region; floating and split modes reserve it. */
+.stage[data-os-cover-dock="true"]{bottom:env(safe-area-inset-bottom,0px)}
 .maximized{inset:0!important;left:0!important;top:0!important;right:0!important;bottom:0!important;transform:none;
   width:auto;max-width:none;height:auto;min-height:0;filter:none;}
 .maximized:focus-within{filter:none}
