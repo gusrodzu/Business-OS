@@ -1,5 +1,6 @@
 import {useLayoutEffect, useRef, useState} from 'react';
 import OSAppWindow from './OSAppWindow';
+import OSOpenWindows from './OSOpenWindows';
 import OSWindowRouteContent from './OSWindowRouteContent';
 import OSAppSurface from './OSAppSurface';
 import {getOSAppIdentity} from './workspaceAppIdentity';
@@ -18,6 +19,7 @@ export default function OSWindowStage({
   windows,activeKey,showDesktop,onFocus,onMinimize,onClose,onMaximize,onMove,onSnap,onResize,
 }) {
   const stageRef=useRef(null);
+  const [switcherOpen,setSwitcherOpen]=useState(false);
   const [topbarBottom,setTopbarBottom]=useState(null);
   const [splitRatio,setSplitRatio]=useState(50);
   const splitDragging=useRef(false);
@@ -199,6 +201,7 @@ export default function OSWindowStage({
           onHeaderDoubleClick={event=>{if(!event.target.closest('button, a, input, textarea, select, [role="button"], [contenteditable="true"], [data-os-no-drag]'))onMaximize(window.key);}}
           onToggleMaximize={()=>onMaximize(window.key)}
           onSnap={layout=>onSnap(window.key,layout)}
+          onOpenWindows={()=>setSwitcherOpen(true)}
           onMinimize={()=>onMinimize(window.key)}
           onClose={()=>onClose(window.key)}>
           <OSAppSurface appKey={window.key} pathname={window.path}
@@ -231,5 +234,6 @@ export default function OSWindowStage({
           onPointerDown={event=>startResize(event,window)}/>:null}
       </div>;
     })}
+    {switcherOpen?<OSOpenWindows windows={windows} activeKey={activeKey} onActivate={onFocus} onDismiss={()=>setSwitcherOpen(false)}/>:null}
   </div></MessengerDemoProvider>;
 }
