@@ -1,4 +1,4 @@
-import {ArrowLeft, Maximize2, Minimize2, Minus, X} from 'lucide-react';
+import {ArrowLeft, Columns3, Maximize2, Minimize2, Minus, X} from 'lucide-react';
 import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
 import styles from '../AppShell.module.css';
@@ -10,7 +10,7 @@ import OSSystemAppIcon from './OSSystemAppIcon';
  * Window state and authorized route navigation remain owned by AppShell.
  */
 export default function OSAppWindow({
-  title, subtitle, Icon, appKey, maximized = false, onToggleMaximize, onSnap, onMinimize, onClose, onHeaderPointerDown, onHeaderDoubleClick, children,
+  title, subtitle, Icon, appKey, maximized = false, onToggleMaximize, onSnap, onOpenWindows, onMinimize, onClose, onHeaderPointerDown, onHeaderDoubleClick, children,
 }) {
   const identity=getOSAppIdentity(appKey);
   const [layoutsOpen,setLayoutsOpen]=useState(false);
@@ -56,6 +56,7 @@ export default function OSAppWindow({
           <strong>{title}</strong>{subtitle ? <span className={styles.osWindowSubtitle} aria-label={'Sección ' + subtitle}>/ {subtitle}</span> : null}
         </div>
         <div className={styles.osWindowControls}>
+          {onOpenWindows?<button type="button" onClick={onOpenWindows} title="Ventanas abiertas" aria-label="Ventanas abiertas" aria-haspopup="dialog"><Columns3 size={20} aria-hidden="true"/></button>:null}
           <button type="button" onClick={onMinimize} title={'Minimizar ' + title}
             aria-label={'Minimizar ' + title + ' y volver al escritorio'}>
             <Minus size={20} aria-hidden="true"/>
