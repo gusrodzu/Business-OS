@@ -215,7 +215,9 @@ try{
             const bounds=rail.getBoundingClientRect();
             const items=[...rail.querySelectorAll('button,a')];
             return {count:items.length,active:items.filter(b=>b.matches('[aria-pressed=true],[aria-current=page]')).length,
-              contained:bounds.width>0&&bounds.left>=-2&&bounds.right<=innerWidth+2&&items.every(b=>{const r=b.getBoundingClientRect();return r.width>=43&&r.height>=43&&r.left>=bounds.left-2&&r.right<=bounds.right+2})};
+              contained:bounds.width>0&&bounds.left>=-2&&bounds.right<=innerWidth+2&&items.every(b=>{const r=b.getBoundingClientRect();return r.width>=43&&r.height>=43&&r.left>=bounds.left-2&&r.right<=bounds.right+2}),
+              viewport:innerWidth,railBounds:bounds.toJSON(),railStyle:{display:getComputedStyle(rail).display,flexWrap:getComputedStyle(rail).flexWrap,overflowX:getComputedStyle(rail).overflowX},
+              violations:items.map(b=>{const r=b.getBoundingClientRect(),s=getComputedStyle(b);return {id:b.dataset.appNavigationItem,width:r.width,height:r.height,left:r.left,right:r.right,minWidth:s.minWidth,minHeight:s.minHeight,boxSizing:s.boxSizing,flexShrink:s.flexShrink,issues:[...(r.width<43?['width']:[]),...(r.height<43?['height']:[]),...(r.left<bounds.left-2?['left']:[]),...(r.right>bounds.right+2?['right']:[])]}}).filter(b=>b.issues.length)};
           })()`);
           if(!label||label.count<2||label.active!==1||!label.contained)throw Error('App navigation geometry '+JSON.stringify(label));
           if(route.slug!=='configuracion'){
