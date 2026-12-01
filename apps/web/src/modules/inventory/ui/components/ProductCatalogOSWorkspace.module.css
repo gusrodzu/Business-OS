@@ -189,3 +189,30 @@
  .root .selectRecord{min-height:44px;min-width:40px}
  .root[data-mobile-detail='true'] > :is(.header,.metrics,.metricNote,.filters,.bulk){display:none}
 }
+
+/* The list pane, not the viewport or outer OS window, owns record geometry. */
+.root .master{container:catalog-records / inline-size}
+.root .rows{grid-auto-rows:max-content}
+.root .rows .record{grid-template-columns:40px minmax(0,1fr);grid-template-rows:auto}
+.root .rows .record .recordOpen{
+  display:grid;grid-template-columns:28px minmax(0,1fr);
+  grid-template-areas:"icon info" ". price";
+  grid-template-rows:auto auto;align-items:start;align-content:start;
+  gap:8px;min-width:0;min-height:86px;height:auto!important;
+  padding:12px 10px 12px 0!important;
+}
+.root .recordOpen .productIcon{grid-area:icon;width:28px;height:28px}
+.root .recordOpen .recordInfo{grid-area:info;display:grid;gap:5px;min-width:0}
+.root .recordOpen .recordPrice{
+  grid-area:price;display:flex;flex-wrap:wrap;align-items:baseline;
+  justify-content:space-between;gap:6px;text-align:left;min-width:0;
+}
+.root .recordOpen :is(.recordInfo,.recordPrice){position:static;height:auto;max-height:none;overflow-wrap:anywhere}
+.root .recordOpen .recordPrice svg{display:none}
+@container catalog-records (min-width:560px){
+  .root .rows .record .recordOpen{
+    grid-template-columns:32px minmax(0,1fr) minmax(0,auto);
+    grid-template-areas:"icon info price";grid-template-rows:auto;
+  }
+  .root .recordOpen .recordPrice{display:grid;justify-items:end;text-align:right;max-width:160px}
+}
