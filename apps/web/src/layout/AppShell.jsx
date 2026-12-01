@@ -9,6 +9,7 @@ import Topbar from './Topbar';
 import ModuleTabBar, {hasModuleTabBarForPath} from './ModuleTabBar';
 import OSDock from './os/OSDock';
 import OSAppWindow from './os/OSAppWindow';
+import OSOpenWindows from './os/OSOpenWindows';
 import OSWindowStage from './os/OSWindowStage';
 import OSAppSurface from './os/OSAppSurface';
 import {WorkspaceSettingsContext} from './os/WorkspaceSettingsContext';
@@ -101,7 +102,7 @@ export default function AppShell() {
   const workspaceChromeRows = 1 + Number(Boolean(offlineDemo)) + Number(Boolean(demoLive))
     + Number(moduleTabsVisible);
   const windowScope = `${user?.id||'user'}:${user?.companyId||user?.company?.id||'none'}:${offlineDemo?'offline':'online'}`;
-  const windowManager=useOSWindowManager({scope:windowScope,desktop:desktopOS,pathname:location.pathname,app:osRoute,navigate});
+  const windowManager=useOSWindowManager({scope:windowScope,desktop:desktopOS,trackWindows:desktopOS||pocketOS,pathname:location.pathname,app:osRoute,navigate});
   // Menus follow the actual foreground window, not a stale route or a
   // minimized/background application. Desktop without a foreground uses OS menus.
   const foregroundWindow=desktopOS && !windowManager.showDesktop
@@ -123,6 +124,7 @@ export default function AppShell() {
     return ()=>globalThis.window.removeEventListener('business-os:open-messenger-chat',openConversation);
   },[desktopOS,windowManager.openChild]);
   const [windowMaximized, setWindowMaximized] = useState(false);
+  const [pocketSwitcherScope,setPocketSwitcherScope]=useState(null);
   const [wallpaperStudioOpen, setWallpaperStudioOpen] = useState(false);
   const [appsOpen, setAppsOpen] = useState(false);
   const [appsLeft, setAppsLeft] = useState(12);
@@ -335,11 +337,11 @@ export default function AppShell() {
 
         <div className={styles.businessLayout} data-tools-open={toolsOpen ? 'true' : 'false'}>
           <main className={styles.content} tabIndex={-1} data-md3-module={moduleKey} data-scroll-owner="workspace">
-            {desktopOS ? (
+            {desktopOS || pocketOS ? (
               <>
                 {!osApplication ? <Outlet context={{openWallpaperStudio: () => setWallpaperStudioOpen(true), wallpaper, appearance:safeAppearance, applyAppearance, applyWallpaper}}/> : null}
-                <WorkspaceSettingsContext.Provider value={{openWallpaperStudio:()=>setWallpaperStudioOpen(true),wallpaper,appearance:safeAppearance,applyAppearance,applyWallpaper}}><OSWindowStage key={windowScope} windows={windowManager.windows} activeKey={windowManager.activeKey}
-                  showDesktop={windowManager.showDesktop} onFocus={windowManager.focus}
+                <WorkspaceSettingsContext.Provider value={{openWallpaperStudio:()=>setWallpaperStudioOpen(true),wallpaper,appearance:safeAppearance,applyAppearance,applyWallpaper}}><OSWindowStage key={windowScope} pocket={pocketOS} windows={windowManager.windows} activeKey={windowManager.activeKey}
+                  showDesktop={windowManager.showDesktop} onFocus={windowManager.focus} onHome={windowManager.goHome}
                   onMinimize={windowManager.minimize} onClose={windowManager.close}
                   onMaximize={windowManager.maximize} onMove={windowManager.move} onSnap={windowManager.snap} onResize={windowManager.resize}/></WorkspaceSettingsContext.Provider>
               </>
@@ -347,10 +349,13 @@ export default function AppShell() {
               <OSAppWindow title={osWindow.title} subtitle={osWindow.subtitle} Icon={osWindow.Icon} appKey={osRoute.key}
                 maximized={windowMaximized}
                 onToggleMaximize={() => setWindowMaximized((value) => !value)}
-                onMinimize={() => navigate('/')} onClose={() => navigate('/')}>
+                onOpenWindows={pocketOS?()=>setPocketSwitcherScope(windowScope):undefined}
+                onMinimize={()=>pocketOS?windowManager.minimize(osRoute.key):navigate('/')}
+                onClose={()=>pocketOS?windowManager.close(osRoute.key):navigate('/')}>
                 <OSAppSurface appKey={osRoute.key} pathname={location.pathname} Icon={osWindow.Icon} subtitle={osWindow.subtitle}><Outlet context={{openWallpaperStudio: () => setWallpaperStudioOpen(true), wallpaper, appearance:safeAppearance, applyAppearance, applyWallpaper}} /></OSAppSurface>
               </OSAppWindow>
             ) : <Outlet context={{openWallpaperStudio: () => setWallpaperStudioOpen(true), wallpaper, appearance:safeAppearance, applyAppearance, applyWallpaper}} />}
+            {pocketOS&&!desktopOS&&pocketSwitcherScope===windowScope?<OSOpenWindows key={windowScope} windows={windowManager.windows} activeKey={windowManager.activeKey} onActivate={windowManager.focus} onDismiss={()=>setPocketSwitcherScope(null)}/>:null}
           </main>
 
           <aside className={styles.workspaceTools} aria-label="Herramientas de espacio de trabajo">
@@ -375,8 +380,8 @@ export default function AppShell() {
       </div>
 
       {(osApplication || osScreen === 'home' || pocketOS) ? <OSDock onOpenApps={openOSApps} appsOpen={appsOpen} mobileAppsOpen={appsPhoneOpen}
-        runningWindows={desktopOS ? windowManager.windows : []}
-        activeWindowKey={desktopOS ? windowManager.activeKey : null}
+        runningWindows={desktopOS || pocketOS ? windowManager.windows : []}
+        activeWindowKey={desktopOS || pocketOS ? windowManager.activeKey : null}
         onActivateWindow={windowManager.focus}
         onMinimizeWindow={windowManager.minimize}
         onForceCloseWindow={windowManager.forceClose}

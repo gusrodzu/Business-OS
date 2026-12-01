@@ -1,7 +1,7 @@
 import {useEffect,useLayoutEffect,useReducer,useRef} from 'react';
 import {createWindowState,windowManagerReducer} from './windowManagerState';
 
-export default function useOSWindowManager({scope,desktop,pathname,app,navigate}) {
+export default function useOSWindowManager({scope,desktop,trackWindows=desktop,pathname,app,navigate}) {
   const [stored,dispatch]=useReducer(windowManagerReducer,scope,createWindowState);
   // Closing/minimizing dispatches state and navigates in the same React event.
   // An older route effect must not resurrect the just-closed window.
@@ -16,11 +16,11 @@ export default function useOSWindowManager({scope,desktop,pathname,app,navigate}
     }
   },[stored.scope,scope]);
   useLayoutEffect(()=>{
-    if(!desktop||stored.scope!==scope)return;
+    if(!trackWindows||stored.scope!==scope)return;
     if(suppressVisitPathRef.current===pathname)return;
     suppressVisitPathRef.current=null;
     dispatch({type:'VISIT',scope,app:app||null,path:pathname});
-  },[desktop,stored.scope,scope,app,pathname]);
+  },[trackWindows,stored.scope,scope,app,pathname]);
 
   // Ctrl+backtick or Ctrl+Tab cycles live windows without unmounting app trees.
   // Avoid hijacking typing inside form controls or editable content.
@@ -60,20 +60,11 @@ export default function useOSWindowManager({scope,desktop,pathname,app,navigate}
     }
     dispatch({type:'FOCUS',scope,key});
   }
-  // The caller must run its existing unsaved-work guard before invoking back.
-  // Only recorded routes of the active window are eligible; no browser-global back.
-  function canGoBack(key) {
-    const target=state.windows.find(row=>row.key===key&&!row.parentKey);
-    return Boolean(stored.scope===scope&&!state.showDesktop&&state.activeKey===key&&target?.history?.length);
-  }
-  function back(key) {
-    if(!canGoBack(key))return false;
-    const target=state.windows.find(row=>row.key===key);
-    const previous=target.history.at(-1);
-    suppressVisitPathRef.current=previous;
-    dispatch({type:'BACK',scope,key});
-    navigate(previous);
-    return true;
+  function goHome() {
+    if(stored.scope!==scope)return;
+    suppressVisitPathRef.current='/';
+    dispatch({type:'SHOW_DESKTOP',scope});
+    if(pathname!=='/')navigate('/');
   }
   function exit(key,type) {
     const target=state.windows.find(row=>row.key===key);
@@ -102,5 +93,5 @@ export default function useOSWindowManager({scope,desktop,pathname,app,navigate}
   function snap(key,layout){dispatch({type:'SNAP',scope,key,layout});}
   function resize(key,width,height){dispatch({type:'RESIZE',scope,key,width,height});}
 
-  return {...state,focus,canGoBack,back,openChild,minimize,close,forceClose,maximize,move,snap,resize};
+  return {...state,focus,goHome,openChild,minimize,close,forceClose,maximize,move,snap,resize};
 }

@@ -1,0 +1,12 @@
+.dialog{box-sizing:border-box;width:min(560px,calc(100% - 24px));max-height:80dvh;padding:16px;border:1px solid var(--ws-window-frame,currentColor);border-radius:18px;background:var(--ws-window-canvas,Canvas);color:var(--ws-ink,CanvasText);overflow:auto}
+.dialog::backdrop{background:rgba(0,0,0,.55)}
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.header h2{font-size:1.125rem;margin:0;overflow-wrap:anywhere}
+.header button,.entry{min-height:44px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:10px;cursor:pointer}
+.header button{min-width:44px;font-size:24px}
+.list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.entry{display:flex;align-items:center;gap:12px;padding:12px;text-align:start;min-width:0}
+.entry span{min-width:0;overflow-wrap:anywhere}
+.entry strong,.entry small{display:block}
+.entry[aria-current=true]{outline:2px solid currentColor;outline-offset:-4px}
+.entry:focus-visible,.header button:focus-visible{outline:3px solid Highlight;outline-offset:2px}
