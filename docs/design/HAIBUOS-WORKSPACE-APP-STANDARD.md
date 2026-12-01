@@ -22,7 +22,7 @@ Use the existing shared primitives before creating a page-local replacement. Thi
 | Notificaciones | Utility | Notification center |
 
 ## Shared components and visual roles
-- OSAppWindow owns application title, icon and minimize/maximize/close. Do not duplicate OS chrome.
+- OSAppWindow owns application title, icon and Back / Open windows / Close (approved target; migration pending). Do not duplicate OS chrome.
 - OSWorkspaceControls: shared search, filter rail and split. Use local search/filter/sort only where supported; do not introduce inactive controls.
 - UXFoundation: PageHeader, FilterBar, EntityDrawer, FormSection, StickyFormActions, EmptyState, PageSkeleton, InlineErrorState.
 - Dialog: general forms; Agenda uses specialized editor and pickers with the same contract.
@@ -101,7 +101,7 @@ Application windows have a single system title bar followed directly by the appr
 The five global mobile shortcuts (Inicio, Buscar, Apps, Asistente, Perfil) use the same matte Symbian Anna inspired SVG renderer as application identities, with their own utility artwork rather than new licensed app identities. Preserve the five existing actions, Apps centered, visible labels, touch targets of at least 44px and bottom safe-area clearance. Default artwork is 28px, with Apps at 30px; compact heights use 22–24px. Keep internal app navigation glyphs monochrome.
 
 ## Window geometry v2 — all application families
-- Use the existing OSAppWindow and OSAppSurface in both staged desktop windows and Pocket OS. The title bar remains neutral dark, with the original matte icon at 28px, minimum height 48px, and desktop controls 46px wide with at least 44px touch height. Preserve the mobile back action and the desktop window manager.
+- Use the existing OSAppWindow and OSAppSurface in both staged desktop windows and Pocket OS. The title bar remains neutral dark, with the original matte icon at 28px, minimum height 48px, and desktop controls 46px wide with at least 44px touch height. Preserve the desktop window manager and migrate visible controls to the universal window navigation contract below.
 - Floating and snapped windows use 18px radius; maximized desktop windows and full-width Pocket OS windows retain their edge-to-edge presentation.
 - Window canvas and frame use --ws-window-canvas and --ws-window-frame; text uses --ws-ink. Avoid hardcoded light backgrounds in shared window chrome. Keep approved panel gutters and the single navigation rail without breadcrumbs.
 - Shared form, centered detail, legacy drawer and calendar editor use the same --ws-subwindow-header-y, --ws-subwindow-body-y and --ws-subwindow-footer-y roles; keep existing modal sizes, focus handling, safe areas, actions and scroll owners. Compact/short windows can reduce vertical padding.
@@ -121,3 +121,12 @@ The five global mobile shortcuts (Inicio, Buscar, Apps, Asistente, Perfil) use t
 - Adapt to the actual local panel width, including split and snapped desktop windows, rather than viewport alone. Stack price and metadata when space is insufficient; preserve readable content and accessible controls.
 - Test long names, SKU, currency, badges, 200% zoom and 320/360/390/430px mobile widths plus narrow desktop panels. Verify bounding-box containment and nonintersection of independent content regions, and capture visual evidence before PASS.
 - Regression reference: /inventario/productos, ProductCatalogOSWorkspace, 2026-11-30. Do not certify the fix until browser QA passes.
+
+## Universal window navigation — approved target (mandatory)
+- Desktop OS, Pocket OS and Hub OS use the same ordered title-bar actions: Back (left arrow), Open windows (vertical bars), Close (X). Replace visible minimize/maximize controls; do not duplicate chrome.
+- Back follows app-scoped view history, respecting permissions and tenant boundaries; disable when no safe previous view exists. Never navigate outside the workspace as a fallback.
+- Open windows displays the actual window-manager state, with app identity, title, active state and accessible switching and individual close. Preserve mounted state where safe; never fabricate previews or expose another tenant's content. Close all must honor dirty-state and pending-operation guards.
+- Close targets the current window or subwindow only. Preserve unsaved work confirmations, focus restoration and pending-operation locks. Subwindows inherit the contract without duplicating parent chrome.
+- Desktop retains maximize/restore by title-bar double click, dragging, snapping and resizing where supported, plus dock switching. Preserve keyboard alternatives. Pocket OS uses available width and safe areas; verified fold segments only. Controls remain reachable at 320/360/390/430px and narrow desktop widths, with 44px targets.
+- Regression coverage: back history and empty history, switching between multiple windows, closing individual/all windows with dirty forms, keyboard/focus, desktop geometry, mobile overflow, tenant switch and nested dialogs. Do not certify implementation until CI and browser evidence pass.
+- Migration status: approved design contract only; implementation and regression tests pending. Existing P0 runtime/security work remains tracked.
