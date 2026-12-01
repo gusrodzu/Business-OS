@@ -10,7 +10,7 @@ import OSSystemAppIcon from './OSSystemAppIcon';
  * Window state and authorized route navigation remain owned by AppShell.
  */
 export default function OSAppWindow({
-  title, subtitle, Icon, appKey, maximized = false, onToggleMaximize, onSnap, onOpenWindows, onMinimize, onClose, onHeaderPointerDown, onHeaderDoubleClick, children,
+  title, subtitle, Icon, appKey, maximized = false, onToggleMaximize, onSnap, onOpenWindows, onHome, onMinimize, onClose, onHeaderPointerDown, onHeaderDoubleClick, children,
 }) {
   const identity=getOSAppIdentity(appKey);
   const [layoutsOpen,setLayoutsOpen]=useState(false);
@@ -48,19 +48,20 @@ export default function OSAppWindow({
       style={{'--os-app-accent':identity.accent,'--os-app-accent-ink':identity.accentInk,'--os-app-tint':identity.tint}}>
       <header className={styles.osWindowBar} data-ws-region="header" onPointerDown={onHeaderPointerDown} onDoubleClick={onHeaderDoubleClick}>
         <div className={styles.osWindowName}>
-          <button type="button" className={styles.osPhoneHome} onClick={onMinimize}
+          {!onHome?<button type="button" className={styles.osPhoneHome} onClick={onMinimize}
             aria-label="Volver al escritorio de Pocket OS" title="Volver al inicio">
             <ArrowLeft size={21} aria-hidden="true"/>
-          </button>
+          </button>:null}
           <OSSystemAppIcon appKey={identity.key} size={28} fallback={Icon}/>
           <strong>{title}</strong>{subtitle ? <span className={styles.osWindowSubtitle} aria-label={'Sección ' + subtitle}>/ {subtitle}</span> : null}
         </div>
         <div className={styles.osWindowControls}>
+          {onHome?<button type="button" onClick={onHome} aria-label="Volver al inicio" title="Volver al inicio sin cerrar"><ArrowLeft size={21} aria-hidden="true"/></button>:null}
           {onOpenWindows?<button type="button" onClick={onOpenWindows} title="Ventanas abiertas" aria-label="Ventanas abiertas" aria-haspopup="dialog"><Columns3 size={20} aria-hidden="true"/></button>:null}
-          <button type="button" onClick={onMinimize} title={'Minimizar ' + title}
+          {!onHome?<button type="button" onClick={onMinimize} title={'Minimizar ' + title}
             aria-label={'Minimizar ' + title + ' y volver al escritorio'}>
             <Minus size={20} aria-hidden="true"/>
-          </button>
+          </button>:null}
           <div ref={snapAnchorRef} className={styles.osSnapAnchor}>
           <button ref={snapTriggerRef} type="button" onClick={()=>onSnap?setLayoutsOpen(open=>!open):onToggleMaximize()}
             title={onSnap?'Organizar ventana (clic para elegir distribución)':undefined}

@@ -16,7 +16,7 @@ import MessengerDemoChild from '../../modules/core/ui/pages/MessengerDemoChild';
  * survive switching. Only the foreground URL is reflected in browser history.
  */
 export default function OSWindowStage({
-  windows,activeKey,showDesktop,onFocus,onMinimize,onClose,onMaximize,onMove,onSnap,onResize,
+  windows,activeKey,showDesktop,onFocus,onHome,onMinimize,onClose,onMaximize,onMove,onSnap,onResize,
 }) {
   const stageRef=useRef(null);
   const [switcherOpen,setSwitcherOpen]=useState(false);
@@ -201,6 +201,7 @@ export default function OSWindowStage({
           onHeaderDoubleClick={event=>{if(!event.target.closest('button, a, input, textarea, select, [role="button"], [contenteditable="true"], [data-os-no-drag]'))onMaximize(window.key);}}
           onToggleMaximize={()=>onMaximize(window.key)}
           onSnap={layout=>onSnap(window.key,layout)}
+          onHome={onHome}
           onOpenWindows={()=>setSwitcherOpen(true)}
           onMinimize={()=>onMinimize(window.key)}
           onClose={()=>onClose(window.key)}>
