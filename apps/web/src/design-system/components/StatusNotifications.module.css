@@ -105,3 +105,9 @@
 @keyframes operationSlide{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
 @media(prefers-reduced-motion:reduce){.stack .toast .symbol svg,.operationTrack span{animation:none!important}}
 :global([data-reduced-motion='true']) .stack .toast .symbol svg,:global([data-reduced-motion='true']) .operationTrack span{animation:none!important}
+
+.inline[data-os-status='loading']{--status-soft:#edf2f7;--status-text:#30465d;--status-border:#cbd6e2}
+.inline[data-os-status='loading'] .inlineBody>svg{animation:operationSpin .9s linear infinite}
+:global([data-theme='dark']) .inline[data-os-status='loading']{--status-soft:#283747;--status-text:#c6dbf0;--status-border:#4c637a}
+@media(prefers-reduced-motion:reduce){.inline[data-os-status='loading'] .inlineBody>svg{animation:none}}
+:global([data-reduced-motion='true']) .inline[data-os-status='loading'] .inlineBody>svg{animation:none}
