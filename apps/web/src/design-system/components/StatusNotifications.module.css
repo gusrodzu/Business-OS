@@ -93,3 +93,15 @@
  .decisionPanel{gap:8px;padding:12px 16px}
  .decisionSymbol{width:44px;height:44px}
 }
+
+.stack .toast[data-os-toast='loading']{--status-start:#40556e;--status-end:#29394d;transition:background-color .25s}
+.stack .toast[data-os-toast='loading'] .symbol svg{animation:operationSpin .9s linear infinite}
+.stack .toast[data-os-toast='loading'] button.close{display:none}
+.stack .toast[data-os-toast='success'] .symbol svg{animation:operationPop .35s ease-out}
+.operationTrack{height:4px;border-radius:8px;background:#ffffff35;overflow:hidden}
+.operationTrack span{display:block;width:35%;height:100%;background:#fff;border-radius:8px;animation:operationSlide 1.3s ease-in-out infinite}
+@keyframes operationSpin{to{transform:rotate(360deg)}}
+@keyframes operationPop{from{transform:scale(.65);opacity:.4}to{transform:scale(1);opacity:1}}
+@keyframes operationSlide{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
+@media(prefers-reduced-motion:reduce){.stack .toast .symbol svg,.operationTrack span{animation:none!important}}
+:global([data-reduced-motion='true']) .stack .toast .symbol svg,:global([data-reduced-motion='true']) .operationTrack span{animation:none!important}
