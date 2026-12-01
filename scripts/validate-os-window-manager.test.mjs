@@ -92,3 +92,24 @@ test('Returning to an open app preserves user-adjusted size and maximize state',
  assert.equal(state.windows[0].height,560);
  assert.equal(state.windows[0].maximized,true);
 });
+
+
+test('Back consumes only active app route history without affecting other windows',()=>{
+ let state=visit(createWindowState('a'),'sales','/ventas');
+ state=visit(state,'sales','/ventas/cobranza');
+ state=visit(state,'finance','/finanzas');
+ state=visit(state,'sales','/ventas/cobranza');
+ assert.deepEqual(state.windows.find(w=>w.key==='sales').history,['/ventas']);
+ assert.strictEqual(windowManagerReducer(state,{type:'BACK',scope:'b',key:'sales'}),state);
+ assert.strictEqual(windowManagerReducer(state,{type:'BACK',scope:'a',key:'finance'}),state);
+ state=windowManagerReducer(state,{type:'BACK',scope:'a',key:'sales'});
+ assert.equal(state.windows.find(w=>w.key==='sales').path,'/ventas');
+ assert.equal(state.windows.find(w=>w.key==='finance').path,'/finanzas');
+ assert.strictEqual(windowManagerReducer(state,{type:'BACK',scope:'a',key:'sales'}),state);
+});
+test('Route history is bounded and discarded on tenant reset',()=>{
+ let state=createWindowState('a');
+ for(let i=0;i<60;i++)state=visit(state,'sales','/ventas/'+i);
+ assert.equal(state.windows[0].history.length,50);
+ assert.deepEqual(windowManagerReducer(state,{type:'RESET_SCOPE',scope:'b'}).windows,[]);
+});
