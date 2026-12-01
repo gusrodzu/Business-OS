@@ -47,13 +47,17 @@ export function ToastProvider({children}){
     const id=++sequence.current;
     const duration=type==='loading'||input.duration===0?0:Number.isFinite(input.duration)?Math.max(1500,input.duration):variants[type].duration;
     const item={...input,id,type,duration:input.onAction&&input.duration==null?0:duration};
-    setItems(old=>[...old.filter(previous=>previous.type!==type||previous.title!==input.title||previous.message!==input.message),item].slice(-5));
+    setItems(old=>{
+      const next=[...old.filter(previous=>previous.type==='loading'||previous.type!==type||previous.title!==input.title||previous.message!==input.message),item];
+      const completed=next.filter(previous=>previous.type!=='loading').slice(-5);
+      return next.filter(previous=>previous.type==='loading'||completed.includes(previous));
+    });
     return id;
   },[]);
   const update=useCallback((id,input)=>{
     const type=resolveType(input.type);
     const duration=type==='loading'||input.duration===0?0:Number.isFinite(input.duration)?Math.max(1500,input.duration):variants[type].duration;
-    setItems(old=>old.map(item=>item.id===id?{...input,id,type,duration}:item));
+    setItems(old=>old.map(item=>item.id===id?{...input,id,type,duration:input.onAction&&input.duration==null?0:duration}:item));
   },[]);
   const context=useMemo(()=>({notify,update,dismiss,confirm,prompt}),[notify,update,dismiss,confirm,prompt]);
   return <NotificationContext.Provider value={context}>
@@ -82,11 +86,11 @@ function ToastCard({item,dismiss}){
       <span className={styles.symbol}><Icon size={28} strokeWidth={1.8} aria-hidden="true"/></span>
       <div className={styles.copy}><span className={styles.kind}>{label}</span><strong>{item.title}</strong>{item.message?<p>{item.message}</p>:null}</div>
     </div>
-    <button type="button" className={styles.close} aria-label={'Cerrar aviso: '+item.title} onClick={()=>dismiss(item.id)}><X size={18} aria-hidden="true"/></button>
+    {item.type!=='loading'?<><button type="button" className={styles.close} aria-label={'Cerrar aviso: '+item.title} onClick={()=>dismiss(item.id)}><X size={18} aria-hidden="true"/></button>
     <div className={styles.toastActions}>
       {item.actionLabel&&item.onAction?<button type="button" className={styles.action} onClick={()=>{item.onAction();dismiss(item.id);}}>{item.actionLabel}</button>:null}
       <button type="button" className={styles.acknowledge} data-os-toast-acknowledge onClick={()=>dismiss(item.id)}>{item.type==='error'?'Cerrar':'Entendido'}</button>
-    </div>
+    </div></>:<div className={styles.operationTrack} aria-hidden="true"><span/></div>}
     {item.duration>0?<div className={styles.progress} aria-hidden="true"><span style={{animationDuration:item.duration+'ms',animationPlayState:paused?'paused':'running'}}/></div>:null}
   </article>;
 }
