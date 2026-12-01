@@ -60,6 +60,12 @@ export default function useOSWindowManager({scope,desktop,trackWindows=desktop,p
     }
     dispatch({type:'FOCUS',scope,key});
   }
+  function goHome() {
+    if(stored.scope!==scope)return;
+    suppressVisitPathRef.current='/';
+    dispatch({type:'SHOW_DESKTOP',scope});
+    if(pathname!=='/')navigate('/');
+  }
   function exit(key,type) {
     const target=state.windows.find(row=>row.key===key);
     if(!target)return;
@@ -87,5 +93,5 @@ export default function useOSWindowManager({scope,desktop,trackWindows=desktop,p
   function snap(key,layout){dispatch({type:'SNAP',scope,key,layout});}
   function resize(key,width,height){dispatch({type:'RESIZE',scope,key,width,height});}
 
-  return {...state,focus,openChild,minimize,close,forceClose,maximize,move,snap,resize};
+  return {...state,focus,goHome,openChild,minimize,close,forceClose,maximize,move,snap,resize};
 }
