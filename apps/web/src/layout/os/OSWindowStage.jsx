@@ -1,6 +1,7 @@
 import {useLayoutEffect, useRef, useState} from 'react';
 import OSAppWindow from './OSAppWindow';
 import OSOpenWindows from './OSOpenWindows';
+import {WindowCloseGuardContext} from './WindowCloseGuardContext';
 import OSWindowRouteContent from './OSWindowRouteContent';
 import OSAppSurface from './OSAppSurface';
 import {getOSAppIdentity} from './workspaceAppIdentity';
@@ -16,7 +17,7 @@ import MessengerDemoChild from '../../modules/core/ui/pages/MessengerDemoChild';
  * survive switching. Only the foreground URL is reflected in browser history.
  */
 export default function OSWindowStage({
-  windows,activeKey,showDesktop,pocket=false,onFocus,onHome,onMinimize,onClose,onMaximize,onMove,onSnap,onResize,
+  windows,activeKey,showDesktop,pocket=false,onFocus,onHome,onMinimize,onClose,registerCloseGuard,onMaximize,onMove,onSnap,onResize,
 }) {
   const stageRef=useRef(null);
   const [switcherOpen,setSwitcherOpen]=useState(false);
@@ -206,12 +207,14 @@ export default function OSWindowStage({
           onOpenWindows={()=>setSwitcherOpen(true)}
           onMinimize={()=>onMinimize(window.key)}
           onClose={()=>onClose(window.key)}>
+          <WindowCloseGuardContext.Provider value={{windowKey:window.key,registerCloseGuard}}>
           <OSAppSurface appKey={window.key} pathname={window.path}
             Icon={app.Icon} subtitle={app.subtitle}>
             {window.parentKey==='messages'
               ?<MessengerDemoChild contactId={window.childId}/>
               :<OSWindowRouteContent pathname={window.path}/> }
           </OSAppSurface>
+          </WindowCloseGuardContext.Provider>
         </OSAppWindow>
         {!pocket&&!window.maximized&&!window.snap&&!hidden?<div className={styles.resizeHandle}
           role="separator" aria-label={'Redimensionar ventana de '+app.title+'. Usa las flechas del teclado'}
