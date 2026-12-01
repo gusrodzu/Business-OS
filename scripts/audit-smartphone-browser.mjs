@@ -220,6 +220,13 @@ try{
               violations:items.map(b=>{const r=b.getBoundingClientRect(),s=getComputedStyle(b);return {id:b.dataset.appNavigationItem,width:r.width,height:r.height,left:r.left,right:r.right,minWidth:s.minWidth,minHeight:s.minHeight,boxSizing:s.boxSizing,flexShrink:s.flexShrink,issues:[...(r.width<43?['width']:[]),...(r.height<43?['height']:[]),...(r.left<bounds.left-2?['left']:[]),...(r.right>bounds.right+2?['right']:[])]}}).filter(b=>b.issues.length)};
           })()`);
           if(!label||label.count<2||label.active!==1||!label.contained)throw Error('App navigation geometry '+JSON.stringify(label));
+          if(route.slug==='marketing'){
+            for(const [id,content] of [['campaigns','Buscar campaña…'],['attribution','Oportunidades atribuidas'],['calendar','Calendario de marketing'],['overview','Rendimiento por campaña']]){
+              const selector='[data-app-navigation-layout] [data-app-navigation-item="'+id+'"]';
+              await cdp.run("document.querySelector("+JSON.stringify(selector)+").click();true");
+              await until(()=>cdp.run("(()=>{const b=document.querySelector("+JSON.stringify(selector)+");const layout=b?.closest('[data-app-navigation-layout]');return b?.getAttribute('aria-pressed')==='true'&&!!layout&&[...layout.querySelectorAll('[aria-pressed=true][data-app-navigation-item]')].length===1&&(layout.innerText.includes("+JSON.stringify(content)+")||[...layout.querySelectorAll('input')].some(i=>i.placeholder==="+JSON.stringify(content)+"))})()"),{label:'Marketing view and content '+id});
+            }
+          }
           if(route.slug!=='configuracion'){
             await cdp.run("(()=>{const rail=document.querySelector('[data-app-navigation-layout] [data-app-navigation-rail]');rail.querySelector('button:not([aria-pressed=true])').click();return true})()");
             await until(()=>cdp.run("document.querySelector('[data-app-navigation-layout] [data-app-navigation-rail] button:first-child')?.getAttribute('aria-pressed')==='false'"),{label:'Local navigation changes view '+route.slug});
