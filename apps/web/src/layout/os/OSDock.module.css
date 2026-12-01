@@ -326,3 +326,6 @@
   scrollbar-width:none;
  }
 }
+
+.mobileLauncher{position:relative}
+.mobileRunningDot{position:absolute;bottom:1px;left:50%;width:5px;height:5px;border-radius:50%;transform:translateX(-50%);background:currentColor;pointer-events:none}
