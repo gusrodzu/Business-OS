@@ -29,9 +29,8 @@ export function windowManagerReducer(state,action) {
       ?state.windows.map(window=>window.key===key
         ?{...window,path:action.path,history:window.path===action.path?(window.history||[]):[...(window.history||[]),window.path].slice(-50),minimized:false,order}:window)
       :[...state.windows,{
-        // Open as a generous floating workspace, matching the approved reference.
-        // Stage CSS constrains it on smaller displays; maximize remains optional.
-        key,path:action.path,history:[],minimized:false,maximized:false,order,width:1190,height:690,
+        // Open maximized by default; retain floating geometry for manual restore.
+        key,path:action.path,history:[],minimized:false,maximized:true,order,width:1190,height:690,
         ...initialWindowPosition(state.windows.length),
       }];
     return {...state,windows:next,activeKey:key,showDesktop:false,clock:order};
