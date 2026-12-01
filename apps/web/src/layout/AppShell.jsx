@@ -357,7 +357,7 @@ export default function AppShell() {
                 <OSAppSurface appKey={osRoute.key} pathname={location.pathname} Icon={osWindow.Icon} subtitle={osWindow.subtitle}><Outlet context={{openWallpaperStudio: () => setWallpaperStudioOpen(true), wallpaper, appearance:safeAppearance, applyAppearance, applyWallpaper}} /></OSAppSurface>
               </OSAppWindow>
             ) : <Outlet context={{openWallpaperStudio: () => setWallpaperStudioOpen(true), wallpaper, appearance:safeAppearance, applyAppearance, applyWallpaper}} />}
-            {pocketOS&&!desktopOS&&pocketSwitcherScope===windowScope?<OSOpenWindows key={windowScope} windows={windowManager.windows} activeKey={windowManager.activeKey} onActivate={windowManager.focus} onDismiss={()=>setPocketSwitcherScope(null)}/>:null}
+            {pocketOS&&!desktopOS&&pocketSwitcherScope===windowScope?<OSOpenWindows key={windowScope} windows={windowManager.windows} activeKey={windowManager.activeKey} onActivate={windowManager.focus} onClose={windowManager.close} onDismiss={()=>setPocketSwitcherScope(null)}/>:null}
           </main>
 
           <aside className={styles.workspaceTools} aria-label="Herramientas de espacio de trabajo">
