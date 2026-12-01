@@ -6,12 +6,14 @@ export default function useOSWindowManager({scope,desktop,trackWindows=desktop,p
   // Closing/minimizing dispatches state and navigates in the same React event.
   // An older route effect must not resurrect the just-closed window.
   const suppressVisitPathRef=useRef(null);
+  const closeGuardsRef=useRef(new Map());
   // A company switch must remove all previously mounted tenant pages before
   // effects run; never briefly render another company's window tree.
   const state=stored.scope===scope?stored:createWindowState(scope);
   useEffect(()=>{
     if(stored.scope!==scope){
       suppressVisitPathRef.current=null;
+      closeGuardsRef.current.clear();
       dispatch({type:'RESET_SCOPE',scope});
     }
   },[stored.scope,scope]);
@@ -84,7 +86,20 @@ export default function useOSWindowManager({scope,desktop,trackWindows=desktop,p
     dispatch({type:'OPEN_CHILD',scope,parentKey,childId});
   }
   function minimize(key){exit(key,'MINIMIZE');}
-  function close(key){exit(key,'CLOSE');}
+  // Register a synchronous predicate returning true when work would be lost.
+  // Registration is scoped and cleanup cannot remove a newer registration.
+  function registerCloseGuard(key,isDirty){
+    const entry={scope,isDirty};
+    closeGuardsRef.current.set(key,entry);
+    return ()=>{if(closeGuardsRef.current.get(key)===entry)closeGuardsRef.current.delete(key);};
+  }
+  function close(key){
+    if(stored.scope!==scope)return;
+    const keys=state.windows.filter(row=>row.key===key||row.parentKey===key).map(row=>row.key);
+    const dirty=keys.some(id=>{const guard=closeGuardsRef.current.get(id);if(guard?.scope!==scope)return false;try{return Boolean(guard.isDirty());}catch{return true;}});
+    if(dirty&&!globalThis.window.confirm('Hay cambios sin guardar. ¿Cerrar y descartar los cambios?'))return;
+    exit(key,'CLOSE');
+  }
   // The browser cannot kill server-side jobs; force-close immediately unmounts
   // this app's React window and removes it from the local window manager.
   function forceClose(key){exit(key,'CLOSE');}
@@ -93,5 +108,5 @@ export default function useOSWindowManager({scope,desktop,trackWindows=desktop,p
   function snap(key,layout){dispatch({type:'SNAP',scope,key,layout});}
   function resize(key,width,height){dispatch({type:'RESIZE',scope,key,width,height});}
 
-  return {...state,focus,goHome,openChild,minimize,close,forceClose,maximize,move,snap,resize};
+  return {...state,focus,goHome,openChild,minimize,close,registerCloseGuard,forceClose,maximize,move,snap,resize};
 }
