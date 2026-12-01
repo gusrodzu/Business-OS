@@ -341,7 +341,7 @@ export default function AppShell() {
               <>
                 {!osApplication ? <Outlet context={{openWallpaperStudio: () => setWallpaperStudioOpen(true), wallpaper, appearance:safeAppearance, applyAppearance, applyWallpaper}}/> : null}
                 <WorkspaceSettingsContext.Provider value={{openWallpaperStudio:()=>setWallpaperStudioOpen(true),wallpaper,appearance:safeAppearance,applyAppearance,applyWallpaper}}><OSWindowStage key={windowScope} windows={windowManager.windows} activeKey={windowManager.activeKey}
-                  showDesktop={windowManager.showDesktop} onFocus={windowManager.focus}
+                  showDesktop={windowManager.showDesktop} onFocus={windowManager.focus} onHome={windowManager.goHome}
                   onMinimize={windowManager.minimize} onClose={windowManager.close}
                   onMaximize={windowManager.maximize} onMove={windowManager.move} onSnap={windowManager.snap} onResize={windowManager.resize}/></WorkspaceSettingsContext.Provider>
               </>
