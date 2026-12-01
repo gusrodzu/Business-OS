@@ -10,10 +10,10 @@ import OSSystemAppIcon from './OSSystemAppIcon';
  * Window state and authorized route navigation remain owned by AppShell.
  */
 export default function OSAppWindow({
-  title, subtitle, Icon, appKey, maximized = false, onToggleMaximize, onSnap, onOpenWindows, onBack, canGoBack=false, onMinimize, onClose, onHeaderPointerDown, onHeaderDoubleClick, children,
+  title, subtitle, Icon, appKey, maximized = false, onToggleMaximize, onSnap, onOpenWindows, onHome, onMinimize, onClose, onHeaderPointerDown, onHeaderDoubleClick, children,
 }) {
   const identity=getOSAppIdentity(appKey);
-  const universal=Boolean(onBack&&onOpenWindows);
+  const universal=Boolean(onHome&&onOpenWindows);
   const [layoutsOpen,setLayoutsOpen]=useState(false);
   const snapAnchorRef=useRef(null);
   const snapMenuRef=useRef(null);
@@ -22,9 +22,9 @@ export default function OSAppWindow({
   useLayoutEffect(()=>{
     if(!layoutsOpen)return undefined;
     // The menu is portaled: focus its first action when opened by keyboard.
-    if(document.activeElement===snapTriggerRef.current)snapMenuRef.current?.querySelector('button')?.focus();
+    snapMenuRef.current?.querySelector('button')?.focus();
     const measure=()=>{
-      const rect=snapAnchorRef.current?.getBoundingClientRect();
+      const rect=(universal?snapTriggerRef.current:snapAnchorRef.current)?.getBoundingClientRect();
       if(!rect)return;
       setMenuPosition({top:Math.min(rect.bottom+6,Math.max(8,window.innerHeight-270)),right:Math.max(12,window.innerWidth-rect.right)});
     };
@@ -35,7 +35,7 @@ export default function OSAppWindow({
   },[layoutsOpen]);
   useEffect(()=>{
     if(!layoutsOpen)return undefined;
-    function dismiss(event){if(!snapAnchorRef.current?.contains(event.target)&&!snapMenuRef.current?.contains(event.target))setLayoutsOpen(false);}
+    function dismiss(event){if(!snapTriggerRef.current?.contains(event.target)&&!snapAnchorRef.current?.contains(event.target)&&!snapMenuRef.current?.contains(event.target))setLayoutsOpen(false);}
     function escape(event){if(event.key==='Escape'){setLayoutsOpen(false);snapTriggerRef.current?.focus();}}
     document.addEventListener('pointerdown',dismiss);
     document.addEventListener('keydown',escape);
@@ -49,28 +49,28 @@ export default function OSAppWindow({
       style={{'--os-app-accent':identity.accent,'--os-app-accent-ink':identity.accentInk,'--os-app-tint':identity.tint}}>
       <header className={styles.osWindowBar} data-ws-region="header" onPointerDown={onHeaderPointerDown} onDoubleClick={onHeaderDoubleClick}>
         <div className={styles.osWindowName}>
-          {!universal?<button type="button" className={styles.osPhoneHome} onClick={onMinimize}
+          {!onHome?<button type="button" className={styles.osPhoneHome} onClick={onMinimize}
             aria-label="Volver al escritorio de Pocket OS" title="Volver al inicio">
             <ArrowLeft size={21} aria-hidden="true"/>
           </button>:null}
-          <OSSystemAppIcon appKey={identity.key} size={28} fallback={Icon}/>
+          {universal&&onSnap?<button type="button" ref={snapTriggerRef} aria-label={"Organizar ventana de "+title} title="Organizar ventana" aria-haspopup="true" aria-expanded={layoutsOpen} onClick={()=>setLayoutsOpen(open=>!open)} onContextMenu={event=>{event.preventDefault();setLayoutsOpen(true);}} style={{background:"transparent",border:0,padding:0,minWidth:44,minHeight:44,display:"grid",placeItems:"center",cursor:"pointer"}}><OSSystemAppIcon appKey={identity.key} size={28} fallback={Icon}/></button>:<OSSystemAppIcon appKey={identity.key} size={28} fallback={Icon}/>}
           <strong>{title}</strong>{subtitle ? <span className={styles.osWindowSubtitle} aria-label={'Sección ' + subtitle}>/ {subtitle}</span> : null}
         </div>
         <div className={styles.osWindowControls}>
-          {universal?<button type="button" onClick={onBack} disabled={!canGoBack} aria-label="Atrás" title="Atrás"><ArrowLeft size={21} aria-hidden="true"/></button>:null}
+          {onHome?<button type="button" onClick={onHome} aria-label="Volver al inicio" title="Volver al inicio sin cerrar"><ArrowLeft size={21} aria-hidden="true"/></button>:null}
           {onOpenWindows?<button type="button" onClick={onOpenWindows} title="Ventanas abiertas" aria-label="Ventanas abiertas" aria-haspopup="dialog"><Columns3 size={20} aria-hidden="true"/></button>:null}
-          {!universal?<button type="button" onClick={onMinimize} title={'Minimizar ' + title}
+          {!onHome?<button type="button" onClick={onMinimize} title={'Minimizar ' + title}
             aria-label={'Minimizar ' + title + ' y volver al escritorio'}>
             <Minus size={20} aria-hidden="true"/>
           </button>:null}
-          {!universal?<div ref={snapAnchorRef} className={styles.osSnapAnchor}>
-          <button ref={snapTriggerRef} type="button" onClick={()=>onSnap?setLayoutsOpen(open=>!open):onToggleMaximize()}
+          <div ref={snapAnchorRef} className={styles.osSnapAnchor}>
+          {!universal?<button ref={snapTriggerRef} type="button" onClick={()=>onSnap?setLayoutsOpen(open=>!open):onToggleMaximize()}
             title={onSnap?'Organizar ventana (clic para elegir distribución)':undefined}
             aria-haspopup={onSnap?'true':undefined} aria-expanded={onSnap?layoutsOpen:undefined}
             aria-label={onSnap?'Organizar ventana de '+title:(maximized ? 'Restaurar ventana de ' : 'Ampliar ventana de ') + title}
             aria-pressed={maximized}>
             {maximized ? <Minimize2 size={18} aria-hidden="true"/> : <Maximize2 size={18} aria-hidden="true"/>}
-          </button>
+          </button>:null}
           {onSnap&&layoutsOpen?createPortal(<div ref={snapMenuRef} className={styles.osSnapMenu} data-os-elevation="4" data-ws-window-kind="utility" style={menuPosition} role="group" aria-label="Organizar ventanas" onPointerDown={event=>event.stopPropagation()} onKeyDown={event=>{if(event.key==='Escape'){event.preventDefault();setLayoutsOpen(false);snapTriggerRef.current?.focus();event.stopPropagation();}else if(['ArrowRight','ArrowLeft','ArrowDown','ArrowUp','Home','End'].includes(event.key)){const buttons=[...snapMenuRef.current?.querySelectorAll('button')||[]];if(!buttons.length)return;event.preventDefault();const current=buttons.indexOf(document.activeElement);const columns=3;const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:event.key==='ArrowRight'?(current+1)%buttons.length:event.key==='ArrowLeft'?(current-1+buttons.length)%buttons.length:event.key==='ArrowDown'?(current+columns)%buttons.length:(current-columns+buttons.length)%buttons.length;buttons[next]?.focus();event.stopPropagation();}}}>
             <strong>Organizar ventana</strong>
             <div className={styles.osSnapGrid}>{layouts.map(([id,label,glyph])=><button key={id} type="button" title={label} aria-label={label} onClick={()=>{onSnap(id);setLayoutsOpen(false);snapTriggerRef.current?.focus();}}><span aria-hidden="true">{glyph}</span><small>{label}</small></button>)}</div>

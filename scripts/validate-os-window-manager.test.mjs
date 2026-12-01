@@ -113,3 +113,17 @@ test('Route history is bounded and discarded on tenant reset',()=>{
  assert.equal(state.windows[0].history.length,50);
  assert.deepEqual(windowManagerReducer(state,{type:'RESET_SCOPE',scope:'b'}).windows,[]);
 });
+
+ test('Home action keeps all windows and their routes without minimizing',()=>{
+ let state=visit(createWindowState('a'),'sales','/ventas/cobranza');
+ state=visit(state,'finance','/finanzas');
+ const before=state.windows;
+ state=windowManagerReducer(state,{type:'SHOW_DESKTOP',scope:'a'});
+ assert.strictEqual(state.windows,before);
+ assert.equal(state.activeKey,null);
+ assert.equal(state.showDesktop,true);
+ assert.ok(state.windows.every(w=>!w.minimized));
+ state=windowManagerReducer(state,{type:'FOCUS',scope:'a',key:'sales'});
+ assert.equal(state.windows.find(w=>w.key==='sales').path,'/ventas/cobranza');
+ assert.equal(state.showDesktop,false);
+ });
