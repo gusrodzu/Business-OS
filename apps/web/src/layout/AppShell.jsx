@@ -380,8 +380,8 @@ export default function AppShell() {
       </div>
 
       {(osApplication || osScreen === 'home' || pocketOS) ? <OSDock onOpenApps={openOSApps} appsOpen={appsOpen} mobileAppsOpen={appsPhoneOpen}
-        runningWindows={desktopOS ? windowManager.windows : []}
-        activeWindowKey={desktopOS ? windowManager.activeKey : null}
+        runningWindows={desktopOS || pocketOS ? windowManager.windows : []}
+        activeWindowKey={desktopOS || pocketOS ? windowManager.activeKey : null}
         onActivateWindow={windowManager.focus}
         onMinimizeWindow={windowManager.minimize}
         onForceCloseWindow={windowManager.forceClose}
