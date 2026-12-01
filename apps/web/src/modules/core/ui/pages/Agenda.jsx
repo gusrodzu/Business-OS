@@ -11,6 +11,7 @@ import {Input} from '../../../../design-system/components/Input';
 import {BusinessSelect} from '../../../../design-system/components/BusinessSelect';
 import {useNotify,StatusMessage} from '../../../../design-system/components/StatusNotifications';
 import styles from './Agenda.module.css';
+import {useWindowCloseGuard} from '../../../../layout/os/WindowCloseGuardContext';
 import AppNavigationRail from '../../../../layout/os/primitives/AppNavigationRail';
 
 const priorityLabels={LOW:'Baja',NORMAL:'Normal',HIGH:'Alta',URGENT:'Urgente'};
@@ -65,6 +66,10 @@ export default function Agenda(){
   const [error,setError]=useState('');
 
   const [modal,setModal]=useState(null);
+  const initialEventRef=useRef(null);
+  function beginEvent(value){initialEventRef.current=JSON.stringify(value);setModal(value);}
+  const eventDirty=Boolean(modal&&JSON.stringify(modal)!==initialEventRef.current);
+  useWindowCloseGuard(eventDirty||saving);
   const [query,setQuery]=useState('');
   const [summaryFilter,setSummaryFilter]=useState(null);
   const summaryFilterBarRef=useRef(null);
@@ -75,7 +80,7 @@ export default function Agenda(){
 
   useEffect(()=>{
     if(searchParams.get('new')==='1'){
-      setModal(emptyEvent(new Date()));
+      beginEvent(emptyEvent(new Date()));
       setSearchParams({}, {replace:true});
     }
   },[searchParams,setSearchParams]);
@@ -194,7 +199,7 @@ export default function Agenda(){
   }
 
   function openNew(date=new Date()){
-    setFormError('');setModal(emptyEvent(date));
+    setFormError('');beginEvent(emptyEvent(date));
   }
 
   function openItem(item){
@@ -204,7 +209,7 @@ export default function Agenda(){
     }
     setFormError('');
     const allDay=Boolean(item.allDay);
-    setModal({
+    beginEvent({
       id:item.rawId,
       title:item.title||'',
       description:item.description||'',
