@@ -16,7 +16,7 @@ import MessengerDemoChild from '../../modules/core/ui/pages/MessengerDemoChild';
  * survive switching. Only the foreground URL is reflected in browser history.
  */
 export default function OSWindowStage({
-  windows,activeKey,showDesktop,onFocus,onHome,onMinimize,onClose,onMaximize,onMove,onSnap,onResize,
+  windows,activeKey,showDesktop,pocket=false,onFocus,onHome,onMinimize,onClose,onMaximize,onMove,onSnap,onResize,
 }) {
   const stageRef=useRef(null);
   const [switcherOpen,setSwitcherOpen]=useState(false);
@@ -24,7 +24,7 @@ export default function OSWindowStage({
   const [splitRatio,setSplitRatio]=useState(50);
   const splitDragging=useRef(false);
   const splitWindows=windows.filter(item=>!item.minimized&&(item.snap==='left'||item.snap==='right'));
-  const hasSplitPair=!showDesktop&&splitWindows.some(item=>item.snap==='left')&&splitWindows.some(item=>item.snap==='right');
+  const hasSplitPair=!pocket&&!showDesktop&&splitWindows.some(item=>item.snap==='left')&&splitWindows.some(item=>item.snap==='right');
   const [snapPreview,setSnapPreview]=useState(null);
 
   useLayoutEffect(()=>{
@@ -164,7 +164,7 @@ export default function OSWindowStage({
     globalThis.window.addEventListener('pointercancel',stop);
   }
 
-  return <MessengerDemoProvider><div ref={stageRef} className={styles.stage} style={{...(topbarBottom===null?{}:{top:topbarBottom+'px'}),'--os-split-ratio':splitRatio+'%'}} data-os-window-stage="true"
+  return <MessengerDemoProvider><div ref={stageRef} className={pocket?`${styles.stage} ${styles.pocketStage}`:styles.stage} style={{...(topbarBottom===null?{}:{top:topbarBottom+'px'}),'--os-split-ratio':splitRatio+'%'}} data-os-window-stage="true"
     data-os-window-count={windows.length} data-os-show-desktop={showDesktop?'true':'false'}>
     {snapPreview?<div className={styles.snapPreview} data-snap-preview={snapPreview.zone} aria-hidden="true"><span>{snapPreview.zone==='full'?'Pantalla completa':snapPreview.zone==='left'?'Mitad izquierda':'Mitad derecha'}</span></div>:null}
     {hasSplitPair?<div className={styles.splitDivider} role="separator" aria-label="Ajustar ancho de las ventanas" aria-orientation="vertical" aria-valuemin={25} aria-valuemax={75} aria-valuenow={Math.round(splitRatio)} tabIndex={0}
@@ -176,7 +176,7 @@ export default function OSWindowStage({
         :resolveOSApplication(window.path);
       if(!app)return null;
       const identity=getOSAppIdentity(window.key);
-      const hidden=showDesktop||window.minimized;
+      const hidden=showDesktop||window.minimized||(pocket&&activeKey!==window.key);
       const selected=activeKey===window.key&&!hidden;
       const positioning={
         '--os-window-x':window.x+'px','--os-window-y':window.y+'px',
@@ -196,11 +196,11 @@ export default function OSWindowStage({
         onPointerDown={()=>{if(!selected&&!hidden)onFocus(window.key);}}
         onFocusCapture={()=>{if(!selected&&!hidden)onFocus(window.key);}}>
         <OSAppWindow title={app.title} subtitle={app.subtitle} Icon={app.Icon} appKey={window.key}
-          maximized={window.maximized}
-          onHeaderPointerDown={event=>startDrag(event,window)}
-          onHeaderDoubleClick={event=>{if(!event.target.closest('button, a, input, textarea, select, [role="button"], [contenteditable="true"], [data-os-no-drag]'))onMaximize(window.key);}}
+          maximized={pocket||window.maximized}
+          onHeaderPointerDown={pocket?undefined:event=>startDrag(event,window)}
+          onHeaderDoubleClick={pocket?undefined:event=>{if(!event.target.closest('button, a, input, textarea, select, [role="button"], [contenteditable="true"], [data-os-no-drag]'))onMaximize(window.key);}}
           onToggleMaximize={()=>onMaximize(window.key)}
-          onSnap={layout=>onSnap(window.key,layout)}
+          onSnap={pocket?undefined:layout=>onSnap(window.key,layout)}
           onHome={onHome}
           onOpenWindows={()=>setSwitcherOpen(true)}
           onMinimize={()=>onMinimize(window.key)}
@@ -212,7 +212,7 @@ export default function OSWindowStage({
               :<OSWindowRouteContent pathname={window.path}/> }
           </OSAppSurface>
         </OSAppWindow>
-        {!window.maximized&&!window.snap&&!hidden?<div className={styles.resizeHandle}
+        {!pocket&&!window.maximized&&!window.snap&&!hidden?<div className={styles.resizeHandle}
           role="separator" aria-label={'Redimensionar ventana de '+app.title+'. Usa las flechas del teclado'}
           aria-orientation="vertical" tabIndex={0}
           onKeyDown={event=>{
