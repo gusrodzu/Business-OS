@@ -337,10 +337,10 @@ export default function AppShell() {
 
         <div className={styles.businessLayout} data-tools-open={toolsOpen ? 'true' : 'false'}>
           <main className={styles.content} tabIndex={-1} data-md3-module={moduleKey} data-scroll-owner="workspace">
-            {desktopOS ? (
+            {desktopOS || pocketOS ? (
               <>
                 {!osApplication ? <Outlet context={{openWallpaperStudio: () => setWallpaperStudioOpen(true), wallpaper, appearance:safeAppearance, applyAppearance, applyWallpaper}}/> : null}
-                <WorkspaceSettingsContext.Provider value={{openWallpaperStudio:()=>setWallpaperStudioOpen(true),wallpaper,appearance:safeAppearance,applyAppearance,applyWallpaper}}><OSWindowStage key={windowScope} windows={windowManager.windows} activeKey={windowManager.activeKey}
+                <WorkspaceSettingsContext.Provider value={{openWallpaperStudio:()=>setWallpaperStudioOpen(true),wallpaper,appearance:safeAppearance,applyAppearance,applyWallpaper}}><OSWindowStage key={windowScope} pocket={pocketOS} windows={windowManager.windows} activeKey={windowManager.activeKey}
                   showDesktop={windowManager.showDesktop} onFocus={windowManager.focus} onHome={windowManager.goHome}
                   onMinimize={windowManager.minimize} onClose={windowManager.close}
                   onMaximize={windowManager.maximize} onMove={windowManager.move} onSnap={windowManager.snap} onResize={windowManager.resize}/></WorkspaceSettingsContext.Provider>
@@ -355,7 +355,7 @@ export default function AppShell() {
                 <OSAppSurface appKey={osRoute.key} pathname={location.pathname} Icon={osWindow.Icon} subtitle={osWindow.subtitle}><Outlet context={{openWallpaperStudio: () => setWallpaperStudioOpen(true), wallpaper, appearance:safeAppearance, applyAppearance, applyWallpaper}} /></OSAppSurface>
               </OSAppWindow>
             ) : <Outlet context={{openWallpaperStudio: () => setWallpaperStudioOpen(true), wallpaper, appearance:safeAppearance, applyAppearance, applyWallpaper}} />}
-            {pocketOS&&pocketSwitcherScope===windowScope?<OSOpenWindows key={windowScope} windows={windowManager.windows} activeKey={windowManager.activeKey} onActivate={windowManager.focus} onDismiss={()=>setPocketSwitcherScope(null)}/>:null}
+            {pocketOS&&!desktopOS&&pocketSwitcherScope===windowScope?<OSOpenWindows key={windowScope} windows={windowManager.windows} activeKey={windowManager.activeKey} onActivate={windowManager.focus} onDismiss={()=>setPocketSwitcherScope(null)}/>:null}
           </main>
 
           <aside className={styles.workspaceTools} aria-label="Herramientas de espacio de trabajo">
