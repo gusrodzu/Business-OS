@@ -173,6 +173,31 @@ try{
         })()`);
         if(!records.ready||!records.count||records.overlap||records.clipped||!records.detailHidden)viewportFailures.push({width,route:route.url,records});
       }
+      if(route.url==='/inventario/productos'){
+        const integrity=await cdp.run(`(()=>{
+          const root=document.querySelector('[data-os-catalog-workspace=true]');
+          const rows=[...(root?.querySelectorAll('[data-os-record=true]')||[])].filter(el=>el.getBoundingClientRect().height>0);
+          const failures=[];
+          const intersects=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
+          const contains=(a,b)=>b.left>=a.left-2&&b.right<=a.right+2&&b.top>=a.top-2&&b.bottom<=a.bottom+2;
+          rows.forEach((row,index)=>{
+            const button=row.querySelector('button[aria-pressed]');
+            const info=button?.querySelector('[class*="_recordInfo_"]');
+            const price=button?.querySelector('[class*="_recordPrice_"]');
+            const icon=button?.querySelector('[class*="_productIcon_"]');
+            const select=row.querySelector('label');
+            if(!button||!info||!price||!icon||!select){failures.push({index,reason:'missing region'});return;}
+            const regions=[info,price,icon,select].map(el=>el.getBoundingClientRect());
+            const bounds=row.getBoundingClientRect();
+            if(regions.some(r=>!contains(bounds,r)||r.width<=0||r.height<=0))failures.push({index,reason:'region outside row'});
+            if(regions.some((r,i)=>regions.slice(i+1).some(s=>intersects(r,s))))failures.push({index,reason:'overlapping regions'});
+            if([info,price,button].some(el=>el.scrollWidth>el.clientWidth+2||el.scrollHeight>el.clientHeight+2))failures.push({index,reason:'clipped content'});
+          });
+          return {count:rows.length,failures};
+        })()`);
+        console.log('Catalog record integrity: '+JSON.stringify({width,...integrity}));
+        if(!integrity.count||integrity.failures.length)viewportFailures.push({width,route:route.url,integrity});
+      }
       const shot=await cdp.send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
       const file=width+'-'+route.slug+'.png';
       await writeFile(path.join(outDir,file),Buffer.from(shot.data,'base64'));
