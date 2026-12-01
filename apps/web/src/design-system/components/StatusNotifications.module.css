@@ -93,3 +93,11 @@
  .decisionPanel{gap:8px;padding:12px 16px}
  .decisionSymbol{width:44px;height:44px}
 }
+
+/* Explicit acknowledgement is available even for persistent notices. */
+.stack .toast .toastActions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-width:0}
+.stack .toast button.acknowledge{box-sizing:border-box;flex:1 1 120px;min-width:0;min-height:44px;padding:9px 14px!important;border:1px solid transparent!important;border-radius:9px!important;background:#fff!important;color:var(--status-text)!important;font:inherit;font-size:.86rem;font-weight:650;white-space:normal;overflow-wrap:anywhere;cursor:pointer;box-shadow:none!important}
+.stack .toast button.acknowledge:hover{background:var(--status-soft)!important}
+.stack .toast button.action{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.stack .toast button.close{width:44px;height:44px}
+@media(forced-colors:active){.stack .toast button.acknowledge{background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important}}
