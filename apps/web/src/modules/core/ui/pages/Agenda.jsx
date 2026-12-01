@@ -616,6 +616,7 @@ function EventModal({value,setValue,employees,saving,error,onClose,onSubmit,onDe
       </header>
       <form className={styles.editorForm} onSubmit={onSubmit}>
         <div className={styles.eventContent} data-ws-region="body" data-scroll-region="local">
+          {saving?<StatusMessage type="loading" title="Procesando…" message="Espera mientras se completa la operación."/>:null}
           {error?<StatusMessage type={error.type||'error'} title={error.type==='warning'?'Revisa la información':'No se pudo completar la operación'} message={error.message||error}/>:null}
           <section className={styles.editorSection} aria-label="Información del evento">
           <Input label="Título" required maxLength="180" value={value.title} onChange={e=>setValue(v=>({...v,title:e.target.value}))}/>
