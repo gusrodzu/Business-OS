@@ -212,9 +212,9 @@ export default function OSDock({onOpenApps, onOpenCommand, onOpenAI, appsOpen=fa
           aria-label="Buscar aplicaciones y acciones" onClick={onOpenCommand}>
           <OSSystemAppIcon appKey="search" size={28}/><span>Buscar</span></button>
         <button type="button" className={styles.mobileDockItem+' '+styles.mobileLauncher} data-pocket-dock-action="apps"
-          aria-label="Abrir todas las aplicaciones" aria-haspopup="dialog" aria-expanded={mobileAppsOpen}
+          aria-label={`Abrir todas las aplicaciones; ${running.length} ventanas abiertas`} aria-haspopup="dialog" aria-expanded={mobileAppsOpen}
           aria-controls={mobileAppsOpen?'workspace-os-app-drawer':undefined}
-          onClick={onOpenApps}><OSSystemAppIcon appKey="apps" size={30}/><span>Apps</span></button>
+          onClick={onOpenApps}><OSSystemAppIcon appKey="apps" size={30}/><span>Apps</span>{running.length>0?<i className={styles.mobileRunningDot} data-pocket-running-count={running.length} aria-hidden="true"/>:null}</button>
         <button type="button" className={styles.mobileDockItem} data-pocket-dock-action="assistant"
           aria-label="Abrir asistente empresarial" onClick={onOpenAI}>
           <OSSystemAppIcon appKey="assistant" size={28}/><span>Asistente</span></button>
