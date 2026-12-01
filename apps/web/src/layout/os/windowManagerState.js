@@ -27,14 +27,21 @@ export function windowManagerReducer(state,action) {
     const found=state.windows.some(window=>window.key===key);
     const next=found
       ?state.windows.map(window=>window.key===key
-        ?{...window,path:action.path,minimized:false,order}:window)
+        ?{...window,path:action.path,history:window.path===action.path?(window.history||[]):[...(window.history||[]),window.path].slice(-50),minimized:false,order}:window)
       :[...state.windows,{
         // Open as a generous floating workspace, matching the approved reference.
         // Stage CSS constrains it on smaller displays; maximize remains optional.
-        key,path:action.path,minimized:false,maximized:false,order,width:1190,height:690,
+        key,path:action.path,history:[],minimized:false,maximized:false,order,width:1190,height:690,
         ...initialWindowPosition(state.windows.length),
       }];
     return {...state,windows:next,activeKey:key,showDesktop:false,clock:order};
+  }
+  if(action.type==='BACK') {
+    const target=state.windows.find(window=>window.key===action.key&&!window.parentKey);
+    if(!target||state.activeKey!==target.key||state.showDesktop||!target.history?.length)return state;
+    const history=target.history.slice(0,-1);
+    return {...state,windows:state.windows.map(window=>window.key===target.key
+      ?{...window,path:target.history.at(-1),history}:window)};
   }
   if(action.type==='OPEN_CHILD') {
     // Child windows are tenant-scoped and must have an existing parent.
