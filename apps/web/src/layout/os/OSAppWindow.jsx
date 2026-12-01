@@ -32,7 +32,7 @@ export default function OSAppWindow({
     window.addEventListener('resize',measure);
     window.addEventListener('scroll',measure,true);
     return ()=>{window.removeEventListener('resize',measure);window.removeEventListener('scroll',measure,true);};
-  },[layoutsOpen]);
+  },[layoutsOpen,universal]);
   useEffect(()=>{
     if(!layoutsOpen)return undefined;
     function dismiss(event){if(!snapTriggerRef.current?.contains(event.target)&&!snapAnchorRef.current?.contains(event.target)&&!snapMenuRef.current?.contains(event.target))setLayoutsOpen(false);}
@@ -63,7 +63,7 @@ export default function OSAppWindow({
             aria-label={'Minimizar ' + title + ' y volver al escritorio'}>
             <Minus size={20} aria-hidden="true"/>
           </button>:null}
-          <div ref={snapAnchorRef} className={styles.osSnapAnchor}>
+          {(!universal||onSnap)?<div ref={snapAnchorRef} className={styles.osSnapAnchor}>
           {!universal?<button ref={snapTriggerRef} type="button" onClick={()=>onSnap?setLayoutsOpen(open=>!open):onToggleMaximize()}
             title={onSnap?'Organizar ventana (clic para elegir distribución)':undefined}
             aria-haspopup={onSnap?'true':undefined} aria-expanded={onSnap?layoutsOpen:undefined}
