@@ -1,4 +1,5 @@
 import {useNotify,StatusMessage} from '../../../../design-system/components/StatusNotifications';
+import {useWindowCloseGuard} from '../../../../layout/os/WindowCloseGuardContext';
 import {useEffect, useMemo, useState} from 'react';
 import {useNavigate} from 'react-router-dom';
 import {
@@ -66,6 +67,7 @@ export default function TaskCenter() {
   const [selected, setSelected] = useState(null);
   const [comment, setComment] = useState('');
   const [saving, setSaving] = useState(false);
+  useWindowCloseGuard(saving||Boolean(selected?.kind==='approval'&&selected.source?.status==='PENDING'&&comment.trim()));
   const [decisionError, setDecisionError] = useState('');
 
   async function load() {
