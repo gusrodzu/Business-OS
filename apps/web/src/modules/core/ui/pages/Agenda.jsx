@@ -55,7 +55,7 @@ function emptyEvent(date=new Date()){
 
 export default function Agenda(){
   const navigate=useNavigate();
-  const {notify,confirm}=useNotify();
+  const {notify,update,confirm}=useNotify();
   const [searchParams,setSearchParams]=useSearchParams();
   const [view,setView]=useState('month');
   const [cursor,setCursor]=useState(new Date());
@@ -230,6 +230,7 @@ export default function Agenda(){
     if(modal.title.trim().length<2){setFormError({type:'warning',message:'Escribe un título de al menos 2 caracteres.'});return;}
     if(!modal.startAt||!Number.isFinite(new Date(modal.startAt).getTime())||(modal.endAt&&(!Number.isFinite(new Date(modal.endAt).getTime())||new Date(modal.endAt)<new Date(modal.startAt)))){setFormError({type:'warning',message:'Revisa las fechas: el término no puede ser anterior al inicio.'});return;}
     setSaving(true);setError('');
+    const notice=notify({type:'loading',title:'Guardando evento…',message:'Estamos guardando tus cambios en Calendario.'});
     try{
       const startAt=modal.allDay?new Date(`${modal.startAt}T12:00:00`).toISOString():new Date(modal.startAt).toISOString();
       const endAt=modal.endAt?(modal.allDay?new Date(`${modal.endAt}T23:59:00`).toISOString():new Date(modal.endAt).toISOString()):null;
@@ -239,10 +240,10 @@ export default function Agenda(){
         assigneeEmployeeId:modal.assigneeEmployeeId||null,status:modal.status||'ACTIVE',
       };
       await apiRequest(modal.id?`/agenda/events/${modal.id}`:'/agenda/events',{method:modal.id?'PUT':'POST',body});
-      notify({type:'success',title:modal.id?'Evento actualizado':'Evento creado',message:'Los cambios se guardaron en Calendario.'});setModal(null);
+      update(notice,{type:'success',title:modal.id?'Evento actualizado':'Evento creado',message:'Los cambios se guardaron en Calendario.'});setModal(null);
       const savedDate=new Date(startAt);
       if(savedDate<range.from||savedDate>range.to)setCursor(savedDate);else await load(true);
-    }catch(e){setFormError(e.message||'No fue posible guardar el evento');}
+    }catch(e){setFormError(e.message||'No fue posible guardar el evento');update(notice,{type:'error',title:'No se pudo guardar',message:'Revisa el formulario e intenta nuevamente.'});}
     finally{setSaving(false)}
   }
 
@@ -615,6 +616,7 @@ function EventModal({value,setValue,employees,saving,error,onClose,onSubmit,onDe
       </header>
       <form className={styles.editorForm} onSubmit={onSubmit}>
         <div className={styles.eventContent} data-ws-region="body" data-scroll-region="local">
+          {saving?<StatusMessage type="loading" title="Procesando…" message="Espera mientras se completa la operación."/>:null}
           {error?<StatusMessage type={error.type||'error'} title={error.type==='warning'?'Revisa la información':'No se pudo completar la operación'} message={error.message||error}/>:null}
           <section className={styles.editorSection} aria-label="Información del evento">
           <Input label="Título" required maxLength="180" value={value.title} onChange={e=>setValue(v=>({...v,title:e.target.value}))}/>
