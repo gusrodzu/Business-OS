@@ -82,9 +82,11 @@ function ToastCard({item,dismiss}){
       <span className={styles.symbol}><Icon size={28} strokeWidth={1.8} aria-hidden="true"/></span>
       <div className={styles.copy}><span className={styles.kind}>{label}</span><strong>{item.title}</strong>{item.message?<p>{item.message}</p>:null}</div>
     </div>
-    <button type="button" hidden={item.type==='loading'} disabled={item.type==='loading'} className={styles.close} aria-label={'Cerrar aviso: '+item.title} onClick={()=>dismiss(item.id)}><X size={18} aria-hidden="true"/></button>
-    {item.actionLabel&&item.onAction?<button type="button" className={styles.action} onClick={()=>{item.onAction();dismiss(item.id);}}>{item.actionLabel}</button>:null}
-    {item.type==='loading'?<div className={styles.operationTrack} aria-hidden="true"><span/></div>:null}
+    <button type="button" className={styles.close} aria-label={'Cerrar aviso: '+item.title} onClick={()=>dismiss(item.id)}><X size={18} aria-hidden="true"/></button>
+    <div className={styles.toastActions}>
+      {item.actionLabel&&item.onAction?<button type="button" className={styles.action} onClick={()=>{item.onAction();dismiss(item.id);}}>{item.actionLabel}</button>:null}
+      <button type="button" className={styles.acknowledge} data-os-toast-acknowledge onClick={()=>dismiss(item.id)}>{item.type==='error'?'Cerrar':'Entendido'}</button>
+    </div>
     {item.duration>0?<div className={styles.progress} aria-hidden="true"><span style={{animationDuration:item.duration+'ms',animationPlayState:paused?'paused':'running'}}/></div>:null}
   </article>;
 }

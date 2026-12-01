@@ -94,20 +94,10 @@
  .decisionSymbol{width:44px;height:44px}
 }
 
-.stack .toast[data-os-toast='loading']{--status-start:#40556e;--status-end:#29394d;transition:background-color .25s}
-.stack .toast[data-os-toast='loading'] .symbol svg{animation:operationSpin .9s linear infinite}
-.stack .toast[data-os-toast='loading'] button.close{display:none}
-.stack .toast[data-os-toast='success'] .symbol svg{animation:operationPop .35s ease-out}
-.operationTrack{height:4px;border-radius:8px;background:#ffffff35;overflow:hidden}
-.operationTrack span{display:block;width:35%;height:100%;background:#fff;border-radius:8px;animation:operationSlide 1.3s ease-in-out infinite}
-@keyframes operationSpin{to{transform:rotate(360deg)}}
-@keyframes operationPop{from{transform:scale(.65);opacity:.4}to{transform:scale(1);opacity:1}}
-@keyframes operationSlide{from{transform:translateX(-100%)}to{transform:translateX(300%)}}
-@media(prefers-reduced-motion:reduce){.stack .toast .symbol svg,.operationTrack span{animation:none!important}}
-:global([data-reduced-motion='true']) .stack .toast .symbol svg,:global([data-reduced-motion='true']) .operationTrack span{animation:none!important}
-
-.inline[data-os-status='loading']{--status-soft:#edf2f7;--status-text:#30465d;--status-border:#cbd6e2}
-.inline[data-os-status='loading'] .inlineBody>svg{animation:operationSpin .9s linear infinite}
-:global([data-theme='dark']) .inline[data-os-status='loading']{--status-soft:#283747;--status-text:#c6dbf0;--status-border:#4c637a}
-@media(prefers-reduced-motion:reduce){.inline[data-os-status='loading'] .inlineBody>svg{animation:none}}
-:global([data-reduced-motion='true']) .inline[data-os-status='loading'] .inlineBody>svg{animation:none}
+/* Explicit acknowledgement is available even for persistent notices. */
+.stack .toast .toastActions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;min-width:0}
+.stack .toast button.acknowledge{box-sizing:border-box;flex:1 1 120px;min-width:0;min-height:44px;padding:9px 14px!important;border:1px solid transparent!important;border-radius:9px!important;background:#fff!important;color:var(--status-text)!important;font:inherit;font-size:.86rem;font-weight:650;white-space:normal;overflow-wrap:anywhere;cursor:pointer;box-shadow:none!important}
+.stack .toast button.acknowledge:hover{background:var(--status-soft)!important}
+.stack .toast button.action{min-height:44px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.stack .toast button.close{width:44px;height:44px}
+@media(forced-colors:active){.stack .toast button.acknowledge{background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important}}
