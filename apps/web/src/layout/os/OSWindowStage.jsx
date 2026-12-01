@@ -239,6 +239,6 @@ export default function OSWindowStage({
           onPointerDown={event=>startResize(event,window)}/>:null}
       </div>;
     })}
-    {switcherOpen?<OSOpenWindows windows={windows} activeKey={activeKey} onActivate={onFocus} onDismiss={()=>setSwitcherOpen(false)}/>:null}
+    {switcherOpen?<OSOpenWindows windows={windows} activeKey={activeKey} onActivate={onFocus} onClose={onClose} onDismiss={()=>setSwitcherOpen(false)}/>:null}
   </div></MessengerDemoProvider>;
 }
