@@ -27,3 +27,12 @@
  .drawer>footer>*{min-width:0;max-width:100%}
  .drawer .body{overscroll-behavior:contain;scroll-padding-block:16px}
 }
+
+/* Shared HaibuOS subwindow roles; preserve side, focus and scroll ownership. */
+.drawer[data-ws-window-kind]{background:var(--ws-panel);color:var(--ws-ink);border:1px solid var(--ws-line)}
+.drawer>header[data-ws-region]{background:var(--ws-section);border-bottom:1px solid var(--ws-line);min-height:0;padding:var(--ws-subwindow-header-y) var(--ws-dialog-gutter)}
+.drawer>header h2{font-size:var(--ws-dialog-title);min-width:0}
+.drawer>header button{border-radius:var(--ws-control-radius);width:44px;height:44px;flex:none}
+.drawer>.body{padding:var(--ws-subwindow-body-y) var(--ws-dialog-gutter)}
+.drawer>footer[data-ws-region]{background:var(--ws-panel);border-top:1px solid var(--ws-line);padding:var(--ws-subwindow-footer-y) var(--ws-dialog-gutter);flex-wrap:wrap}
+@media(max-width:760px){.drawer[data-ws-window-kind]{border-radius:0}.drawer>header[data-ws-region]{padding-top:calc(var(--ws-subwindow-header-y) + env(safe-area-inset-top,0px))}.drawer>footer[data-ws-region]{padding-bottom:calc(var(--ws-subwindow-footer-y) + env(safe-area-inset-bottom,0px))}.drawer>header[data-ws-region],.drawer>.body,.drawer>footer[data-ws-region]{padding-left:max(var(--ws-dialog-gutter),env(safe-area-inset-left,0px));padding-right:max(var(--ws-dialog-gutter),env(safe-area-inset-right,0px))}}
