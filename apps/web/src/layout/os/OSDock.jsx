@@ -22,7 +22,7 @@ const ICONS = {
 };
 
 // Show system utilities and the same enabled business catalog as the app library.
-export default function OSDock({onOpenApps, onOpenCommand, onOpenAI, appsOpen=false, mobileAppsOpen=false,
+export default function OSDock({onOpenApps, onOpenCommand, onOpenAI, mobileAppsOpen=false,
   runningWindows=[],activeWindowKey=null,onActivateWindow,
   onMinimizeWindow,onForceCloseWindow}) {
   const {user,offlineDemo} = useAuth();
@@ -136,18 +136,6 @@ export default function OSDock({onOpenApps, onOpenCommand, onOpenAI, appsOpen=fa
     <>
       <nav className={styles.dock} data-business-os-dock="true" data-mobile-bottom-nav="true"
         aria-label="Dock de aplicaciones">
-        <button type="button" className={styles.item+' '+styles.launcherItem}
-          data-os-app-launcher="true" aria-label="Abrir menú de aplicaciones"
-          aria-haspopup="dialog" aria-controls={appsOpen ? 'business-os-app-launcher' : undefined}
-          aria-expanded={appsOpen} title="Todas las aplicaciones" onClick={onOpenApps}>
-          <OSSystemAppIcon appKey="apps" size={36}/><span>Apps</span>
-        </button>
-        <span className={styles.divider} aria-hidden="true"/>
-        <NavLink end to="/" className={({isActive})=>styles.item+' '+styles.homeItem+' '+(isActive?styles.active:'')}
-          aria-label="Escritorio" title="Escritorio">
-          <OSSystemAppIcon appKey="home" size={36}/><span>Inicio</span>
-        </NavLink>
-        <span className={styles.divider} aria-hidden="true"/>
         <div className={styles.pinnedShelf} role="group" aria-label="Aplicaciones disponibles de la empresa">
           {dockApps.filter(app=>app.key!=='settings').map(renderDockApp)}
         </div>

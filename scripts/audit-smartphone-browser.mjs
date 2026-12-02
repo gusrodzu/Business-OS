@@ -598,8 +598,8 @@ try{
       // #804: desktop Home is widget-first; applications exist only in the dock launcher.
       await until(()=>cdp.run("Boolean(document.querySelector('[data-business-os-desktop-home=true] [data-os-widget-board] #os-widget-control'))"),
         {label:'Widget-first desktop Home '+width});
-      const home=await cdp.run("(()=>({shelfOnHome:!!document.querySelector('[data-business-os-desktop-home=true] [data-workspace-app-shelf=true]'),widgets:!!document.querySelector('[data-business-os-desktop-home=true] [data-os-widget-board] #os-widget-activity'),overflow:document.documentElement.scrollWidth-innerWidth,firstDockAction:document.querySelector('[data-business-os-dock] button')?.getAttribute('data-os-app-launcher')}))()");
-      if(home.shelfOnHome||!home.widgets||home.overflow>3||home.firstDockAction!=='true')
+      const home=await cdp.run("(()=>({shelfOnHome:!!document.querySelector('[data-business-os-desktop-home=true] [data-workspace-app-shelf=true]'),widgets:!!document.querySelector('[data-business-os-desktop-home=true] [data-os-widget-board] #os-widget-activity'),overflow:document.documentElement.scrollWidth-innerWidth,desktopLauncher:!!document.querySelector('[data-business-os-dock] [data-os-app-launcher]'),desktopHome:!!document.querySelector('[data-business-os-dock] a[href=\"/\"]')}))()");
+      if(home.shelfOnHome||!home.widgets||home.overflow>3||home.desktopLauncher||home.desktopHome)
         throw Error('Widget-first desktop Home regression '+JSON.stringify(home));
       await cdp.run("document.querySelector('[data-os-app-launcher=true]').click()");
       await until(()=>cdp.run("Boolean(document.querySelector('#business-os-app-launcher [data-workspace-app-shelf=true] nav[aria-label=\\\"Aplicaciones disponibles\\\"] button[aria-label^=\\\"Abrir \\\"]'))"),
