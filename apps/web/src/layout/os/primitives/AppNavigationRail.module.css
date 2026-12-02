@@ -52,3 +52,9 @@
  :global([data-pocket-os='true']) .layout{display:flex;flex-direction:column;min-height:100%;gap:0}
  :global([data-pocket-os='true']) .layout>.content{flex:1 1 auto}
 }
+
+/* Consistent full-height contextual rail in wide application layouts. */
+@media(min-width:761px){
+ @container app-navigation (min-width:761px){.layout>.rail{position:relative;top:auto;align-self:stretch;min-height:0;max-height:none}}
+}
+.rail .item svg{stroke-width:1.8}
