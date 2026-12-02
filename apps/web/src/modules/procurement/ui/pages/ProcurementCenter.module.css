@@ -139,3 +139,8 @@
   }
   :global([data-visual-palette='mono-b']) .chart{gap:8px}
 }
+
+/* HaibuOS local window containment. */
+.page{min-width:0;max-width:100%}
+.page>*{min-width:0}
+.tableCard{min-width:0;max-width:100%}
