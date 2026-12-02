@@ -367,3 +367,10 @@
 .page [data-task-center].taskLayout{gap:var(--ws-context-gap,20px)}
 @container task-center (max-width:760px){.navigationWorkspace{gap:var(--ws-compact-gap,8px)}.page [data-task-center].taskLayout{gap:12px}}
 @media(horizontal-viewport-segments:2){.navigationWorkspace{gap:var(--ws-compact-gap,8px)}}
+
+/* Keep sorting readable in narrow workspace panes, not just phone viewports. */
+.sortControl>span{white-space:nowrap;flex:none}
+@container task-center (max-width:520px){
+ .sortControl{display:grid;grid-template-columns:auto auto minmax(0,1fr);width:100%;box-sizing:border-box;margin-inline-start:0;gap:8px}
+ .page [data-task-center] .sortControl select{width:100%;min-width:0}
+}
