@@ -39,3 +39,8 @@
 @media(max-width:360px){
   .actions>*{flex-basis:100%}
 }
+
+:global([data-os-surface-version='3']) .header{align-items:center;gap:8px;flex-wrap:wrap;padding-block:8px}
+:global([data-os-surface-version='3']) .eyebrow{display:none}
+:global([data-os-surface-version='3']) .title{font-size:1.125rem;line-height:1.4;letter-spacing:0;max-width:none;font-weight:650}
+:global([data-os-surface-version='3']) .description{font-size:.75rem;line-height:1.4}
