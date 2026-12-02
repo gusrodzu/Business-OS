@@ -114,6 +114,24 @@ export default function OSDock({onOpenApps, onOpenCommand, onOpenAI, appsOpen=fa
   const menuTitle=menuWindow?.app?.title||menuApp?.label||'Aplicación';
   const menuIsForeground=Boolean(menuWindow&&!menuWindow.minimized&&activeWindowKey===menuWindow.key);
 
+  function renderDockApp(app){
+            const Icon=ICONS[app.key]||app.icon||Grid2X2;
+            const opened=byKey.get(app.key);
+            const foreground=opened&&activeWindowKey===app.key&&!opened.minimized;
+            const status=opened?(opened.minimized?'minimized':foreground?'active':'background'):'closed';
+            return <NavLink key={app.key} to={app.to}
+              onClick={event=>{if(opened){event.preventDefault();toggleDockWindow(app.key,foreground);}}}
+              onContextMenu={event=>showContext(event,app.key)}
+              onKeyDown={event=>keyboardContext(event,app.key)}
+              data-os-window-status={status}
+              className={({isActive})=>styles.item+' '+(foreground||(!opened&&isActive)?styles.active:'')+' '+(opened?styles.runningPinned:'')}
+              aria-label={(opened?.minimized?'Restaurar ':foreground?'Minimizar ':opened?'Mostrar ':'Abrir ')+app.label}
+              aria-haspopup="menu" title={app.label}>
+              <OSSystemAppIcon appKey={app.key} size={36} fallback={Icon}/><span>{app.label}</span>
+              {opened ? <i className={styles.runningDot} data-os-running-dot={app.key} aria-hidden="true"/> : null}
+            </NavLink>;
+  }
+
   return (
     <>
       <nav className={styles.dock} data-business-os-dock="true" data-mobile-bottom-nav="true"
@@ -131,23 +149,7 @@ export default function OSDock({onOpenApps, onOpenCommand, onOpenAI, appsOpen=fa
         </NavLink>
         <span className={styles.divider} aria-hidden="true"/>
         <div className={styles.pinnedShelf} role="group" aria-label="Aplicaciones disponibles de la empresa">
-          {dockApps.map(app=>{
-            const Icon=ICONS[app.key]||app.icon||Grid2X2;
-            const opened=byKey.get(app.key);
-            const foreground=opened&&activeWindowKey===app.key&&!opened.minimized;
-            const status=opened?(opened.minimized?'minimized':foreground?'active':'background'):'closed';
-            return <NavLink key={app.key} to={app.to}
-              onClick={event=>{if(opened){event.preventDefault();toggleDockWindow(app.key,foreground);}}}
-              onContextMenu={event=>showContext(event,app.key)}
-              onKeyDown={event=>keyboardContext(event,app.key)}
-              data-os-window-status={status}
-              className={({isActive})=>styles.item+' '+(foreground||(!opened&&isActive)?styles.active:'')+' '+(opened?styles.runningPinned:'')}
-              aria-label={(opened?.minimized?'Restaurar ':foreground?'Minimizar ':opened?'Mostrar ':'Abrir ')+app.label}
-              aria-haspopup="menu" title={app.label}>
-              <OSSystemAppIcon appKey={app.key} size={36} fallback={Icon}/><span>{app.label}</span>
-              {opened ? <i className={styles.runningDot} data-os-running-dot={app.key} aria-hidden="true"/> : null}
-            </NavLink>;
-          })}
+          {dockApps.filter(app=>app.key!=='settings').map(renderDockApp)}
         </div>
         {additionalRunning.length ? <>
           <span className={styles.divider} aria-hidden="true"/>
@@ -173,6 +175,10 @@ export default function OSDock({onOpenApps, onOpenCommand, onOpenAI, appsOpen=fa
             })}
           </div>
         </> : null}
+        <span className={styles.systemDivider} aria-hidden="true"/>
+        <div className={styles.systemShelf} role="group" aria-label="Configuración del sistema">
+          {dockApps.filter(app=>app.key==='settings').map(renderDockApp)}
+        </div>
       </nav>
 
       {menu ? <div ref={menuRef} className={styles.contextMenu} role="menu"
