@@ -145,3 +145,6 @@ Use explicit route-to-icon mappings for route-owned rails; local view rails reta
 
 ## Matte window chrome
 Application titlebars must be opaque solid graphite (system Canvas in forced colors), with no gradients, gloss, inset shadows, blur or decorative pseudo-elements at any viewport or window state. Preserve external window elevation and accessible focus indicators. Verify computed styles and screenshots in floating, snapped and maximized windows.
+
+## Shared interior rollout
+Use the shared application surface and KPI primitives for consistent intrinsic geometry, compact metric cards, wrapping toolbars and local responsive grids. Keep desktop widgets unchanged. Mark module-specific toolbars and grids explicitly; do not globally restyle arbitrary business forms or tables. Verify each route and local overlay before certification, including 320px, split windows, zoom and fold segments. Preserve matte titlebars and semantic contextual navigation.
