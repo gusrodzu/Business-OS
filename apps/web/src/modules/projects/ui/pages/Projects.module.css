@@ -360,3 +360,23 @@
   }
   :global([data-visual-palette='mono-b']) .projectList>.projectItem{padding:11px!important}
 }
+
+/* Workspace-relative geometry, including desktop split and tablet windows. */
+:global([data-os-surface-version='3']) .page{min-width:0;gap:var(--ws-rail-gap,16px)}
+:global([data-os-surface-version='3']) .pageHeader{flex-wrap:wrap;align-items:center;gap:12px}
+:global([data-os-surface-version='3']) .pageHeader h1{font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.2;letter-spacing:-.035em}
+:global([data-os-surface-version='3']) .kpis>*{min-height:104px!important;min-width:0;overflow-wrap:anywhere}
+:global([data-os-surface-version='3']) .projectHeader{flex-wrap:wrap;gap:12px}
+.projectIdentity,.projectIdentity>div,.projectHeaderActions{min-width:0;max-width:100%}
+.projectHeaderActions,.toolbar,.financeBody footer{flex-wrap:wrap;gap:8px}
+.projectIdentity h2,.metric strong,.projectList>button>strong{overflow-wrap:anywhere}
+@container os-app-content (max-width:1100px){
+ :global([data-os-surface-version='3']) .portfolioGrid,:global([data-os-surface-version='3']) .costGrid,:global([data-os-surface-version='3']) .collaborationGrid{grid-template-columns:minmax(0,1fr)}
+}
+@container os-app-content (max-width:760px){
+ :global([data-os-surface-version='3']) .workspace{grid-template-columns:minmax(0,1fr);min-height:0;gap:12px}
+ .projectList{max-height:280px}.bigProgress{grid-template-columns:minmax(0,1fr);justify-items:center;gap:16px;padding:16px}.progressDial{width:145px;max-width:100%}
+ .memberForm,.linkForm,.uploadForm{grid-template-columns:minmax(0,1fr)}.costTotals{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kanban{grid-auto-columns:minmax(220px,80%);max-width:100%}.column{min-height:320px}
+}
+@container os-app-content (max-width:440px){.financeNumbers,.progressStats,.costTotals{grid-template-columns:minmax(0,1fr)}.headerActions{width:100%}.headerActions>*{flex:1 1 auto;max-width:100%}}
