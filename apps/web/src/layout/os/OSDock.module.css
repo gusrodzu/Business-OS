@@ -329,3 +329,10 @@
 
 .mobileLauncher{position:relative}
 .mobileRunningDot{position:absolute;bottom:1px;left:50%;width:5px;height:5px;border-radius:50%;transform:translateX(-50%);background:currentColor;pointer-events:none}
+
+/* Fixed system zone, outside the scrollable business and running shelves. */
+.dock .systemDivider{flex:0 0 1px;width:1px;height:42px;margin-inline:6px;background:currentColor;opacity:.28}
+.dock .systemShelf{display:flex;flex:0 0 auto;align-items:center;min-width:0}
+.dock .systemShelf .item{width:82px;flex-basis:82px}
+:global(html[data-os-dock-size='compact']) .dock .systemShelf .item{width:76px;flex-basis:76px}
+@media(max-width:1050px){.dock .systemDivider{margin-inline:3px}.dock .systemShelf .item{width:76px;flex-basis:76px}}
