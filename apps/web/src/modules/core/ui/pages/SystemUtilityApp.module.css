@@ -10,3 +10,6 @@
 .empty p{font-size:14px;line-height:1.6;max-width:490px;margin:0;color:#5b687b}
 .status{font-size:12px;font-weight:700;color:#425878;background:#eff3f9;border-radius:100px;padding:8px 12px}
 @media(max-width:600px){.heading{align-items:flex-start}.empty{min-height:230px}}
+
+.app{box-sizing:border-box;min-width:0;padding:16px;color:var(--ws-ink,var(--text-primary))}.heading{min-width:0;gap:12px}.heading>div{min-width:0;overflow-wrap:anywhere}.empty{background:var(--ws-window-frame,var(--color-surface));border-color:var(--ws-line,var(--color-border));border-radius:var(--ws-zone-radius,12px)}.empty p{color:var(--md-sys-color-on-surface-variant)}
+@container os-app-content (max-width:440px){.app{padding:8px}.heading{flex-wrap:wrap}.empty{padding:16px}}
