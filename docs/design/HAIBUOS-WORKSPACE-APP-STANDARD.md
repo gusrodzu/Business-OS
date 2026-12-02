@@ -163,3 +163,6 @@ Full-screen portal overlays for shared Dialog, Drawer, RecordModal and purchase 
 
 ## Native application content density
 Use compact 16–18px toolbar titles, no repeated route eyebrows or breadcrumbs inside application windows. Remove redundant introductory copy and navigation only after verifying it adds no unique information or action. Prefer flat list/detail panes, separators, compact summaries and structured fields over nested decorative cards. Preserve actionable guidance, actual metrics, status, search, filters, permissions and business operations. Purchase requests is the first reference implementation; both shared PageHeader variants adopt compact typography. Custom app layouts require explicit migration and browser verification; do not claim universal completion from shared CSS alone.
+
+## Native desktop home
+Widget-first desktop, compact greeting and tenant/demo identity, no decorative eyebrow or repeated widget title. One wallpaper customization action, compact flat metrics, 12px widget gaps and radii, intrinsic content height. Compact/medium/expanded widths remain user-controlled; preserve DOM order and keyboard reorder. Reserve scroll clearance for the dock; do not modify global bar, dock or Pocket home. True masonry packing and browser geometry verification remain follow-up work.

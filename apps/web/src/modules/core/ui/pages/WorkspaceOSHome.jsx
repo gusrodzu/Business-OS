@@ -17,8 +17,7 @@ export default function WorkspaceOSHome({
     <div className={styles.home} data-business-os-desktop-home="true">
       <header className={styles.welcome}>
         <div className={styles.welcomeCopy}>
-          <span className={styles.kicker}>TU ESPACIO DE TRABAJO</span>
-          <h1>Buenos días, {firstName || 'bienvenido'}</h1>
+          <h1>Hola, {firstName || 'bienvenido'}</h1>
           <p>{companyName || 'Empresa activa'}{offlineDemo ? ' · Modo demostración' : ''}</p>
         </div>
         <button type="button" className={styles.workspacePill} onClick={onOpenWallpaper}>
