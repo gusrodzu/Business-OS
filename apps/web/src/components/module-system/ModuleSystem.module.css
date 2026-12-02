@@ -92,3 +92,30 @@
 :global([data-os-surface-version='3']) :is(.modalSection,.modalFormSection,.attentionPanel){border-radius:var(--ws-zone-radius,12px)}
 :global([data-os-surface-version='3']) :is(.modalSectionBody,.modalFormSectionBody){padding:var(--ws-zone-padding,16px)}
 @container os-app-content (max-width:460px){.moduleHeader h1{font-size:1.35rem}.toolbar{padding:12px}}
+
+/* Universal record subwindow: explicit rows even when tabs/footer are absent. */
+.drawer{--record-gutter:20px;--record-panel-padding:16px;display:flex;flex-direction:column;min-width:0;border-radius:18px;background:var(--ws-panel,var(--md-sys-color-surface));color:var(--ws-ink,var(--md-sys-color-on-surface));border-color:var(--ws-line,var(--md-sys-color-outline-variant));background-image:none}
+.drawer>.recordModalHeader,.drawer>.tabs,.drawer>.drawerFooter{flex:0 0 auto}
+.drawer>.drawerBody{flex:1 1 auto;min-height:0;min-width:0;padding:var(--record-gutter);background:var(--ws-window-canvas,var(--md-sys-color-surface-container-low));background-image:none;overscroll-behavior:contain}
+.drawerBody>.modalSection+.modalSection,.drawerBody>.modalFormSection+.modalFormSection{margin-block-start:16px}
+.recordModalHeader,.drawerFooter{padding:12px var(--record-gutter);background:var(--ws-panel,var(--md-sys-color-surface));background-image:none;box-shadow:none}
+.recordModalHeader{min-height:0;align-items:center}
+.recordModalClose{border-radius:8px}
+.drawerFooter button{min-height:44px}
+.modalSection,.modalFormSection{border-radius:12px;background:var(--ws-panel,var(--md-sys-color-surface));background-image:none;box-shadow:none;min-width:0}
+.modalSectionHeader,.modalFormSection>header{padding:16px;gap:12px}
+.modalSectionHeader h3,.modalFormSection>header h3{font-size:.875rem;font-weight:700;overflow-wrap:anywhere}
+.drawer .modalSectionBody,.drawer .modalFormSectionBody{padding:0 var(--record-panel-padding) var(--record-panel-padding)}
+.drawer .modalFormSectionBody{padding-top:var(--record-panel-padding)}
+.modalInfoGrid{border-radius:8px;background:var(--ws-panel,var(--md-sys-color-surface));background-image:none;box-shadow:none}
+.modalInfoGrid>div{padding:12px;min-width:0;border-right:0;border-bottom:0;box-shadow:inset 0 -1px var(--ws-line,var(--md-sys-color-outline-variant))}
+.modalInfoGrid dt{font-size:.75rem;line-height:1.4}
+.modalInfoGrid dd{font-size:.875rem;line-height:1.5;font-variant-numeric:tabular-nums}
+.modalNote{border-radius:8px;box-shadow:none;background-image:none;overflow-wrap:anywhere}
+@media(max-width:760px){
+ .drawer{--record-gutter:12px;--record-panel-padding:12px;border-radius:0}
+ .recordModalHeader{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+ .drawerFooter{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+ .recordModalHeader,.drawerFooter,.drawer>.drawerBody{padding-inline:max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-right,0px))}
+ .modalSectionHeader,.modalFormSection>header{padding:12px}
+}
