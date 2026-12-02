@@ -106,10 +106,6 @@ function WidgetContent({
           aria-label="Abrir personalización del escritorio">
           <span className={styles.previewOverlay}>Personalizar fondo <ArrowRight size={15} aria-hidden="true"/></span>
         </button>
-        <p className={styles.wallpaperHint}>Tu espacio, tu fondo. Personaliza tu escritorio empresarial.</p>
-        <button type="button" className={styles.wallpaperAction} onClick={onOpenWallpaper}>
-          Personalizar escritorio <ArrowRight size={15} aria-hidden="true"/>
-        </button>
       </div>
     );
   }
@@ -317,10 +313,7 @@ export default function WorkspaceWidgetBoard({
   return (
     <div className={styles.studio} data-widget-editing={editing ? 'true' : 'false'}>
       <div className={styles.studioToolbar}>
-        <div className={styles.studioLabel}>
-          <span className={styles.studioEyebrow}>TU ESCRITORIO</span>
-          <span className={styles.studioTitle}>Widgets</span>
-        </div>
+        <div className={styles.studioLabel} aria-hidden="true"/>
         <div className={styles.studioActions}>
           {editing ? (
             <button type="button" className={styles.resetButton} onClick={resetLayout}>
