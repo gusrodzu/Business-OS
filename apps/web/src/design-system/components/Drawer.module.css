@@ -36,3 +36,8 @@
 .drawer>.body{padding:var(--ws-subwindow-body-y) var(--ws-dialog-gutter)}
 .drawer>footer[data-ws-region]{background:var(--ws-panel);border-top:1px solid var(--ws-line);padding:var(--ws-subwindow-footer-y) var(--ws-dialog-gutter);flex-wrap:wrap}
 @media(max-width:760px){.drawer[data-ws-window-kind]{border-radius:0}.drawer>header[data-ws-region]{padding-top:calc(var(--ws-subwindow-header-y) + env(safe-area-inset-top,0px))}.drawer>footer[data-ws-region]{padding-bottom:calc(var(--ws-subwindow-footer-y) + env(safe-area-inset-bottom,0px))}.drawer>header[data-ws-region],.drawer>.body,.drawer>footer[data-ws-region]{padding-left:max(var(--ws-dialog-gutter),env(safe-area-inset-left,0px));padding-right:max(var(--ws-dialog-gutter),env(safe-area-inset-right,0px))}}
+
+.drawer[data-ws-window-kind],.drawer>header[data-ws-region],.drawer>footer[data-ws-region]{background-image:none}
+.drawer>header[data-ws-region],.drawer>footer[data-ws-region]{box-shadow:none}
+.drawer>header button{border-radius:8px}
+.drawer>footer button{min-height:44px}

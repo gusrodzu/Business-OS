@@ -39,3 +39,9 @@
  .dialog[data-ws-window-kind="form"]>footer>*{min-width:0;max-width:100%}
  .dialog[data-ws-window-kind="form"] .body{overscroll-behavior:contain;scroll-padding-block:16px}
 }
+
+.dialog[data-ws-window-kind="form"]{background-image:none;border-radius:18px}
+.dialog[data-ws-window-kind="form"]>header,.dialog[data-ws-window-kind="form"]>footer{background-image:none;box-shadow:none}
+.dialog[data-ws-window-kind="form"] .close{border-radius:8px}
+.dialog[data-ws-window-kind="form"]>footer button{min-height:44px}
+@media(max-width:760px){.dialog[data-ws-window-kind="form"]{border-radius:0}}
