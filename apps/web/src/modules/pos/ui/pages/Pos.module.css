@@ -480,3 +480,15 @@
 .search input{min-width:0}
 .productCard,.cartCopy{min-width:0;overflow-wrap:anywhere}
 @container os-app-content (max-width:760px){.quantityControl button{min-width:44px;min-height:44px}}
+
+/* Native operational workspace: compact hierarchy, preserve specialized layout. */
+:global([data-os-surface-version='3']) .page .pageHeader{padding-block:8px;gap:8px;flex-wrap:wrap}
+:global([data-os-surface-version='3']) .page .pageHeader h1{font-size:1.125rem;line-height:1.4;letter-spacing:0;font-weight:650}
+:global([data-os-surface-version='3']) .page .pageHeader .eyebrow{display:none}
+:global([data-os-surface-version='3']) .page .pageHeader p{font-size:.75rem;line-height:1.4;margin-block:2px}
+:global([data-os-surface-version='3']) .page .headerActions{gap:8px;flex-wrap:wrap;min-width:0}
+:global([data-os-surface-version='3']) .page :global([data-kpi-card='true']){min-height:0;min-width:0;box-shadow:none}
+:global([data-os-surface-version='3']) .page :global([data-kpi-card='true']) strong{font-size:1rem;overflow-wrap:anywhere}
+:global([data-os-surface-version='3']) .page :is(.catalogPane,.liveTicket){border-radius:12px;box-shadow:none}
+:global([data-os-surface-version='3']) .page :is(.categorySelect,.filterButton,.search){border-radius:8px}
+:global([data-os-surface-version='3']) .page .moduleIcon{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);box-shadow:none;width:36px;height:36px;border-radius:8px}
