@@ -59,3 +59,11 @@
  :global([data-pocket-os='true']) .appNavigationWorkspace[data-has-app-rail=true]>:global([data-app-navigation-rail]){flex:0 0 auto;order:99}
  :global([data-pocket-os='true']) .surface[data-os-surface-version='3'] .body:not([data-messenger-workspace='true']){overflow:auto}
 }
+
+/* Shared interior geometry: scoped to application surfaces, not desktop widgets. */
+.surface[data-os-surface-version='3'] .body{box-sizing:border-box;max-inline-size:100%;min-inline-size:0}
+.surface[data-os-surface-version='3'] .body>*{min-inline-size:0;max-inline-size:100%}
+.surface[data-os-surface-version='3'] .body :global([data-os-responsive-toolbar]){align-items:center;flex-wrap:wrap;gap:8px}
+.surface[data-os-surface-version='3'] .body :global([data-os-responsive-toolbar])>*{min-inline-size:0;max-inline-size:100%}
+.surface[data-os-surface-version='3'] .body :global([data-os-responsive-grid])>*{min-inline-size:0;overflow-wrap:anywhere}
+@container os-app-content (max-width:460px){.body :global([data-os-responsive-toolbar]) :is(button,a,input,select){min-block-size:44px}}
