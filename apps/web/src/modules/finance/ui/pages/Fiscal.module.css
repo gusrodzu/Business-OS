@@ -163,3 +163,16 @@
  .modalFooter{justify-content:stretch}
 }
 @media(prefers-reduced-motion:reduce){.modal{animation:none!important}}
+
+/* HaibuOS fiscal interior: respond to window width, not device width. */
+.page{container: fiscal-workspace / inline-size;min-width:0;gap:16px}
+.pageHeader{gap:12px;align-items:center}
+.kpis>*{min-height:104px!important;min-width:0;overflow-wrap:anywhere}
+.overviewGrid,.paymentsGrid{gap:16px}
+.overviewGrid>*,.paymentsGrid>*,.tableCard,.customerGrid{min-width:0}
+.rows article,.issuerBody,.customerGrid article{grid-template-columns:auto minmax(0,1fr) auto auto}
+.issuerBody,.cancelCard .rows article{grid-template-columns:auto minmax(0,1fr) auto}
+.table{min-width:0;overflow-x:auto}
+@container fiscal-workspace (max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.overviewGrid,.paymentsGrid,.customerGrid{grid-template-columns:minmax(0,1fr)}.checks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container fiscal-workspace (max-width:760px){.pageHeader{align-items:flex-start}.pageHeader>div:first-child{flex-basis:100%}.headerActions{width:100%}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{align-items:stretch}.search{flex-basis:100%;width:100%;min-width:0}.grid2,.grid3,.checks{grid-template-columns:minmax(0,1fr)}.rows article,.paymentCard .rows article,.cancelCard .rows article,.customerGrid article,.issuerBody{grid-template-columns:auto minmax(0,1fr)}.rows article>*:nth-child(n+3),.customerGrid article>*:nth-child(n+3),.issuerBody>*:nth-child(n+3){grid-column:2}.actions button,.actions a,.linkButton{min-height:44px}}
+@container fiscal-workspace (max-width:440px){.kpis{grid-template-columns:minmax(0,1fr)}.headerActions>*{flex:1 1 auto;max-width:100%}.issuerBody,.rows article,.customerGrid article{padding:12px}.modalFooter>*{max-width:100%}}
