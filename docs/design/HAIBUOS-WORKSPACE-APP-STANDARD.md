@@ -136,3 +136,6 @@ Mobile app sections use an integrated edge-to-edge bottom navigation bar, not th
 
 ## Global window rollout — mandatory for every screen
 All existing and new routes, nested forms, details, settings and utilities must adopt the shared window contract. Audit each actual route and local overlay; do not add duplicate system controls to modal subwindows. Shared Drawer and inventory ProductFormDialog are the next migration targets; their browser certification is pending. Preserve existing handlers and authorization. Record route-level evidence before declaring full coverage.
+
+## Universal viewport window lifecycle
+All viewport widths share the mounted window registry and close guards. At 761–1180 CSS pixels use the single-foreground stage, preserving tablet navigation rather than forcing the phone launcher. At 1181+ retain desktop floating/snap; at 760 and below retain Pocket. These thresholds describe available geometry, not device brands. Verify live resize across boundaries, 320–1920 widths, portrait/landscape, short windows, zoom and reported fold segments before certification.
