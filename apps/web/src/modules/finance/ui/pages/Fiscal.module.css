@@ -176,3 +176,15 @@
 @container fiscal-workspace (max-width:1100px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.overviewGrid,.paymentsGrid,.customerGrid{grid-template-columns:minmax(0,1fr)}.checks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @container fiscal-workspace (max-width:760px){.pageHeader{align-items:flex-start}.pageHeader>div:first-child{flex-basis:100%}.headerActions{width:100%}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{align-items:stretch}.search{flex-basis:100%;width:100%;min-width:0}.grid2,.grid3,.checks{grid-template-columns:minmax(0,1fr)}.rows article,.paymentCard .rows article,.cancelCard .rows article,.customerGrid article,.issuerBody{grid-template-columns:auto minmax(0,1fr)}.rows article>*:nth-child(n+3),.customerGrid article>*:nth-child(n+3),.issuerBody>*:nth-child(n+3){grid-column:2}.actions button,.actions a,.linkButton{min-height:44px}}
 @container fiscal-workspace (max-width:440px){.kpis{grid-template-columns:minmax(0,1fr)}.headerActions>*{flex:1 1 auto;max-width:100%}.issuerBody,.rows article,.customerGrid article{padding:12px}.modalFooter>*{max-width:100%}}
+
+/* Native application density — scoped to application windows. */
+:global([data-os-surface-version='3']) .page .pageHeader{padding-block:8px;gap:8px;min-width:0}
+:global([data-os-surface-version='3']) .page .pageHeader h1{font-size:1.125rem;line-height:1.4;letter-spacing:0;font-weight:650}
+:global([data-os-surface-version='3']) .page .pageHeader .eyebrow{display:none}
+:global([data-os-surface-version='3']) .page .pageHeader p{font-size:.75rem;line-height:1.4;margin-block:2px}
+:global([data-os-surface-version='3']) .page .kpis{gap:0;border-block:1px solid var(--ws-line,var(--md-sys-color-outline-variant))}
+:global([data-os-surface-version='3']) .page .kpis > :global([data-kpi-card='true']){min-height:0;min-width:0;padding:10px 12px;border:0;border-radius:0;box-shadow:none;background:transparent;border-inline-end:1px solid var(--ws-line,var(--md-sys-color-outline-variant))}
+:global([data-os-surface-version='3']) .page .kpis > :global([data-kpi-card='true']) strong{font-size:1rem;overflow-wrap:anywhere}
+:global([data-os-surface-version='3']) .page .toolbar{gap:8px;padding-block:8px}
+:global([data-os-surface-version='3']) .page .toolbar :is(h2,h3){font-size:1rem;letter-spacing:0}
+@container os-app-content (max-width:440px){:global([data-os-surface-version='3']) .page .kpis > :global([data-kpi-card='true']){border-inline-end:0;border-bottom:1px solid var(--ws-line,var(--md-sys-color-outline-variant))}}

@@ -172,3 +172,6 @@ Use intrinsic widget heights measured by ResizeObserver, 4px row tracks and at l
 
 ### Native record workspace migration
 Sales documents, inventory balances and product catalog adopt flat list/detail panes, compact metrics where present, 18px toolbar headings, separators and 8px action corners. Preserve selection, bulk actions, valuation, document totals and all existing handlers. Shared ModuleHeader follows the same compact title rule. This is a CSS migration, not a full copy audit or browser certification. Remaining custom applications and production validation are pending.
+
+### Native module density — procurement, finance, CRM and HR
+Compact local headers and direct KPI strips in purchase orders, goods receipts, payable/receivable accounts, treasury, fiscal, CRM, HR and employee documents styles. Keep functional guidance and KPI help; do not remove fiscal disclosures or actions. Supplier view and custom desktop/mobile components require explicit audit. CSS coverage does not establish rendered adoption, accessibility or functional certification.

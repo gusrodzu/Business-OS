@@ -192,3 +192,15 @@
 @container hr-form (max-width:520px){.standardForm .grid2{grid-template-columns:minmax(0,1fr)}}
 @container os-app-content (max-width:760px){.page{gap:12px}.tableCard{max-inline-size:100%}.tableCard table{min-width:560px}}
 @container os-app-content (max-width:439px){:global([data-visual-palette='mono-b']) .page :global([data-kpi-grid='true']){grid-template-columns:minmax(0,1fr)!important}}
+
+/* Native application density — scoped to application windows. */
+:global([data-os-surface-version='3']) .page .header{padding-block:8px;gap:8px;min-width:0}
+:global([data-os-surface-version='3']) .page .header h1{font-size:1.125rem;line-height:1.4;letter-spacing:0;font-weight:650}
+:global([data-os-surface-version='3']) .page .header .eyebrow{display:none}
+:global([data-os-surface-version='3']) .page .header p{font-size:.75rem;line-height:1.4;margin-block:2px}
+:global([data-os-surface-version='3']) .page .metrics{gap:0;border-block:1px solid var(--ws-line,var(--md-sys-color-outline-variant))}
+:global([data-os-surface-version='3']) .page .metrics > :global([data-kpi-card='true']){min-height:0;min-width:0;padding:10px 12px;border:0;border-radius:0;box-shadow:none;background:transparent;border-inline-end:1px solid var(--ws-line,var(--md-sys-color-outline-variant))}
+:global([data-os-surface-version='3']) .page .metrics > :global([data-kpi-card='true']) strong{font-size:1rem;overflow-wrap:anywhere}
+:global([data-os-surface-version='3']) .page .toolbar{gap:8px;padding-block:8px}
+:global([data-os-surface-version='3']) .page .toolbar :is(h2,h3){font-size:1rem;letter-spacing:0}
+@container os-app-content (max-width:440px){:global([data-os-surface-version='3']) .page .metrics > :global([data-kpi-card='true']){border-inline-end:0;border-bottom:1px solid var(--ws-line,var(--md-sys-color-outline-variant))}}
