@@ -722,7 +722,7 @@
   .osWindowSubtitle{max-width:37vw;font-size:.73rem}
   .osWindowControls{gap:3px}
   .osWindowControls button{width:44px;height:44px;flex-basis:44px}
-  .osWindowControls button:nth-child(2){display:none}
+  .osWindowControls button:nth-child(2):not([aria-label='Ventanas abiertas']){display:none}
   .osWindowBody{padding:12px;overflow-x:hidden}
   .osAppsBackdrop{padding:8px}.osAppsDialog{padding:14px}
 }
@@ -833,7 +833,7 @@
   .shell[data-pocket-os='true'] .osPhoneHome:focus-visible{
     outline:3px solid #fff;outline-offset:2px;
   }
-  .shell[data-pocket-os='true'] .osWindowControls{display:none}
+  .shell[data-pocket-os='true'] .osWindowControls{display:flex}
 }
 
 /* Desktop-only multiwindow host: the actual workspace wallpaper stays behind
@@ -997,4 +997,12 @@
    padding-bottom:env(safe-area-inset-bottom,0px)!important;
    scroll-padding-bottom:env(safe-area-inset-bottom,0px);
  }
+}
+
+/* Pocket universal window actions must remain visible at every phone width. */
+@media(max-width:760px){
+ .shell[data-pocket-os='true'][data-os-app='true'] .osWindowControls{display:flex;flex:0 0 auto;gap:0;margin:0;align-items:center}
+ .shell[data-pocket-os='true'][data-os-app='true'] .osWindowControls>button{display:grid;place-items:center;width:44px;min-width:44px;height:44px;min-height:44px;flex:0 0 44px}
+ .shell[data-pocket-os='true'][data-os-app='true'] .osWindowName{min-width:0;flex:1 1 0;overflow:hidden;gap:6px}
+ .shell[data-pocket-os='true'][data-os-app='true'] .osWindowName strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
