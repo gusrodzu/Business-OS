@@ -68,3 +68,12 @@
     outline:2px solid var(--bo-mono-focus,#17191d);outline-offset:2px;
   }
 }
+
+/* Shared form surface, with a single scrolling body at every width. */
+.modal[data-ws-window-kind]{display:flex;flex-direction:column;max-height:calc(100dvh - 40px);background:var(--ws-panel);color:var(--ws-ink);border-radius:var(--ws-dialog-radius)}
+.modal[data-ws-window-kind] .modalHeader{background:var(--ws-section);border-color:var(--ws-line);padding:var(--ws-subwindow-header-y) var(--ws-dialog-gutter)}
+.modal[data-ws-window-kind] .modalHeader h2{font-size:var(--ws-dialog-title);color:var(--ws-ink)}
+.modal[data-ws-window-kind] .modalHeader span{color:var(--ws-muted)}
+.modalBody{flex:1 1 auto;min-height:0;min-width:0;overflow:auto}
+.modal[data-ws-window-kind] .modalFooter{background:var(--ws-panel);border-color:var(--ws-line);padding:var(--ws-subwindow-footer-y) var(--ws-dialog-gutter);gap:8px;flex-wrap:wrap}
+@media(max-width:700px){.modal[data-ws-window-kind]{max-height:100dvh;border-radius:0}.modal[data-ws-window-kind] .modalHeader{padding-top:calc(var(--ws-subwindow-header-y) + env(safe-area-inset-top,0px))}.modal[data-ws-window-kind] .modalFooter{padding-bottom:calc(var(--ws-subwindow-footer-y) + env(safe-area-inset-bottom,0px))}}
