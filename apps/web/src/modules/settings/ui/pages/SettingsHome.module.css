@@ -372,3 +372,13 @@
 .pageHeader{min-width:0;flex-wrap:wrap;gap:12px}
 .search{box-sizing:border-box;min-width:0;max-width:100%}
 .search input{min-width:0}
+
+/* Native settings: compact category context and flat preference rows. */
+.osSettings .pageHeader h1{font-size:1.125rem;line-height:1.4;letter-spacing:0}
+.osSettings .settingsCategoryHero{padding:12px 0;border:0;border-bottom:1px solid var(--ws-line,var(--color-border));border-radius:0;background:transparent;box-shadow:none;gap:12px}
+.osSettings .settingsCategoryHero h2{font-size:1rem;letter-spacing:0}
+.osSettings .settingsCategoryHero p{font-size:.75rem;line-height:1.4}
+.osSettings .settingsCategoryIcon{width:40px;height:40px;border-radius:8px;background:transparent;box-shadow:none}
+.osSettings .settingsCategoryIcon svg{width:24px;height:24px}
+.osSettings .rows{gap:0}
+.osSettings .rows .row{min-height:56px;border-radius:0;border:0;border-bottom:1px solid var(--ws-line,var(--color-border));box-shadow:none}
