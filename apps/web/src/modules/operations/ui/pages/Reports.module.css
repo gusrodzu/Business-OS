@@ -346,3 +346,10 @@
     padding:15px;
   }
 }
+
+/* HaibuOS local window containment. */
+.page{min-width:0;max-width:100%}
+.page>*{min-width:0}
+.header{min-width:0;flex-wrap:wrap;gap:12px}
+.headerActions{min-width:0;flex-wrap:wrap;gap:12px}
+.tableCard{min-width:0;max-width:100%}
