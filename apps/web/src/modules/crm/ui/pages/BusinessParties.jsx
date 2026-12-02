@@ -319,9 +319,7 @@ export default function BusinessParties(){
   return <div className={styles.page}>
     <header className={styles.header}>
       <div>
-        <span>BuzzBee Core · Business Data</span>
         <h1>Terceros 360</h1>
-        <p>Una sola identidad para clientes, proveedores, contactos, direcciones y relaciones empresariales.</p>
       </div>
       <div className={styles.actions}>
         <Button variant="secondary" onClick={scanDuplicates}><GitMerge size={16}/> Duplicados</Button>

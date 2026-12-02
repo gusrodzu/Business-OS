@@ -212,9 +212,7 @@ export default function Marketing() {
         ]}><div className={styles.page}>
       <header className={styles.pageHeader}>
         <div>
-          <span className={styles.eyebrow}>Growth · Demand · Attribution</span>
           <h1>Marketing</h1>
-          <p>Planea campañas, registra inversión, conecta leads del CRM y mide CPL, conversión, ROAS y retorno comercial desde el mismo ERP.</p>
         </div>
         <div className={styles.headerActions}>
           <Button variant="secondary" icon={Plus} onClick={() => setEventModal({campaignId: selectedId || '', title: '', type: 'CONTENT', startAt: new Date().toISOString().slice(0,10), endAt: '', channel: '', ownerName: '', description: ''})}>Nuevo evento</Button>

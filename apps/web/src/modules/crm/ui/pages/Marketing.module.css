@@ -340,3 +340,14 @@
 :global([data-os-surface-version='3']) .page .kpis{gap:0;border-block:1px solid var(--ws-line,var(--md-sys-color-outline-variant))}
 :global([data-os-surface-version='3']) .page .kpis > :global([data-kpi-card='true']){padding:10px 12px;border:0;border-radius:0;background:transparent;border-inline-end:1px solid var(--ws-line,var(--md-sys-color-outline-variant))}
 @container os-app-content (max-width:440px){:global([data-os-surface-version='3']) .page .kpis > :global([data-kpi-card='true']){border-inline-end:0;border-bottom:1px solid var(--ws-line,var(--md-sys-color-outline-variant))}}
+
+/* Native HaibuOS commercial workspace — preserve specialized views. */
+:global([data-os-surface-version='3']) .page{gap:12px;grid-template-columns:minmax(0,1fr)}
+:global([data-os-surface-version='3']) .page .pageHeader h1{font-size:1.125rem!important;margin:0!important;letter-spacing:0!important}
+:global([data-os-surface-version='3']) .page .sectionHeader{padding:10px 12px;gap:8px;flex-wrap:wrap}
+:global([data-os-surface-version='3']) .page .sectionHeader h3{font-size:1rem;margin:0}
+:global([data-os-surface-version='3']) .page :is(.performanceCard,.bestCard,.funnelCard,.upcomingCard,.heroCard,.budgetCard,.trackingCard,.contextCard,.leadCard,.expenseCard,.attributionTable,.calendarCard){min-width:0;border-radius:0;box-shadow:none}
+:global([data-os-surface-version='3']) .page .performanceTable{overflow-x:auto;overscroll-behavior-inline:contain}
+:global([data-os-surface-version='3']) .page :is(.heroMetrics,.budgetNumbers,.trackingStats)>*{min-width:0;overflow-wrap:anywhere}
+:global([data-os-surface-version='3']) .page .search{min-height:44px;border-radius:8px}
+@container os-app-content (max-width:760px){:global([data-os-surface-version='3']) .page :is(.overviewGrid,.attributionGrid,.detailGrid){grid-template-columns:minmax(0,1fr)}:global([data-os-surface-version='3']) .page .performanceCard{grid-row:auto}}
