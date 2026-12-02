@@ -989,3 +989,12 @@
  .osAppWindow[data-ws-window-kind="application"] .osWindowBar .osWindowSubtitle,
  .osAppWindow[data-ws-window-kind="application"] .osWindowBar button{color:CanvasText!important}
 }
+
+/* Pocket fullscreen: reclaim dock space while retaining the device safe area. */
+@media(max-width:760px){
+ .shell[data-pocket-os='true'][data-pocket-fullscreen='true'][data-design='premium-v2'][data-visual-palette='mono-b'] .content{
+   --pocket-dock-clearance:0px;
+   padding-bottom:env(safe-area-inset-bottom,0px)!important;
+   scroll-padding-bottom:env(safe-area-inset-bottom,0px);
+ }
+}
