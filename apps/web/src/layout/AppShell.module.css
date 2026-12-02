@@ -1016,3 +1016,16 @@
  .shell[data-pocket-fullscreen='true'] .osWindowControls>button{display:grid;place-items:center;min-width:44px;min-height:44px}
  .shell[data-pocket-fullscreen='true'] .osWindowName{min-width:0;flex:1}
 }
+
+/* Universal matte titlebar: no decorative gloss in any window geometry. */
+.osAppWindow[data-ws-window-kind='application'] > .osWindowBar{
+ background:var(--ws-titlebar-bg,#17191d)!important;
+ background-image:none!important;
+ box-shadow:none!important;
+ backdrop-filter:none!important;
+ -webkit-backdrop-filter:none!important;
+ filter:none!important;
+ opacity:1!important;
+}
+.osAppWindow[data-ws-window-kind='application'] > .osWindowBar::before,
+.osAppWindow[data-ws-window-kind='application'] > .osWindowBar::after{content:none!important;display:none!important}
