@@ -402,3 +402,21 @@
 :global([data-os-surface-version='3']) .page .toolbar{gap:8px;padding-block:8px}
 :global([data-os-surface-version='3']) .page .toolbar :is(h2,h3){font-size:1rem;letter-spacing:0}
 @container os-app-content (max-width:440px){:global([data-os-surface-version='3']) .page .metrics > :global([data-kpi-card='true']){border-inline-end:0;border-bottom:1px solid var(--ws-line,var(--md-sys-color-outline-variant))}}
+
+/* Native operational surfaces: preserve records and actions. */
+:global([data-os-surface-version='3']) .page{gap:12px;grid-template-columns:minmax(0,1fr)}
+:global([data-os-surface-version='3']) .page .header h1{font-size:1.125rem!important;letter-spacing:0!important;margin:0!important;line-height:1.4!important}
+:global([data-os-surface-version='3']) .page .tableCard{border:0;border-radius:0;box-shadow:none;background:transparent}
+:global([data-os-surface-version='3']) .page .toolbar{min-height:0;padding:8px 12px;background:transparent}
+:global([data-os-surface-version='3']) .page .toolbar h2{font-size:1rem!important}
+:global([data-os-surface-version='3']) .page .search{min-height:44px;border-radius:8px}
+:global([data-os-surface-version='3']) .page .tableWrap td{height:auto;padding-block:10px}
+:global([data-os-surface-version='3']) .page .metrics > :global([data-kpi-card='true']){min-height:0!important;gap:4px!important}
+:global([data-os-surface-version='3']) .page .metrics > :global([data-kpi-card='true']) strong{font-size:1rem!important}
+:global([data-os-surface-version='3']) .page .pendingCard{border:0;border-radius:0;box-shadow:none;background:transparent}
+:global([data-os-surface-version='3']) .page .sectionTitle{padding:8px 12px}
+:global([data-os-surface-version='3']) .page .sectionTitle h2{font-size:1rem}
+:global([data-os-surface-version='3']) .page .orderGrid{grid-template-columns:minmax(0,1fr);gap:0;padding:0}
+:global([data-os-surface-version='3']) .page .orderCard{min-height:64px;height:auto;border:0;border-bottom:1px solid var(--color-border);border-radius:0;background:transparent;box-shadow:none;padding:10px 12px}
+.drawerDetail .drawerGrid,.drawerDetail .drawerSection,.drawerDetail .drawerItems article{border-radius:0;box-shadow:none;background:transparent}
+.drawerDetail .drawerItems article{border:0;border-bottom:1px solid var(--color-border)}
