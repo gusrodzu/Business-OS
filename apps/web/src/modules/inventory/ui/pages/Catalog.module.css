@@ -238,3 +238,11 @@
     gap:10px!important;
   }
 }
+
+/* HaibuOS inventory containment */
+.page{min-width:0;max-width:100%}
+.tableWrap{min-width:0;max-width:100%;overflow-x:auto}
+.tableCard{min-width:0;max-width:100%}
+.header{min-width:0;max-width:100%}
+.toolbar{min-width:0;max-width:100%}
+.search{min-width:0;max-width:100%}
