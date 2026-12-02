@@ -157,3 +157,15 @@
     grid-template-columns:1fr;
   }
 }
+
+/* HaibuOS local window containment. */
+.page{min-width:0;max-width:100%}
+.page>*{min-width:0}
+.header{min-width:0;flex-wrap:wrap;gap:12px}
+.toolbar{min-width:0;flex-wrap:wrap;gap:12px}
+.headerActions{min-width:0;flex-wrap:wrap;gap:12px}
+.tableWrap{min-width:0;max-width:100%}
+.tableCard{min-width:0;max-width:100%}
+.tableWrap{overflow-x:auto;overscroll-behavior-inline:contain}
+.search{box-sizing:border-box;min-width:0;max-width:100%}
+.search input{min-width:0}

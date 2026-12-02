@@ -123,3 +123,7 @@
 @container (max-width:700px){.shell[data-business-messenger='prototype']{grid-template-columns:220px minmax(0,1fr)}.shell[data-business-messenger='prototype'] .chatHeader{padding:8px;gap:6px}}
 @container (max-width:620px){.shell[data-business-messenger='prototype']{grid-template-columns:minmax(0,1fr)}.shell[data-business-messenger='prototype'] .back{display:grid;place-items:center;min-width:44px;min-height:44px}}
 @media(max-width:620px){.shell[data-business-messenger='prototype']{grid-template-columns:minmax(0,1fr)}}
+
+/* HaibuOS local window containment. */
+.search{box-sizing:border-box;min-width:0;max-width:100%}
+.search input{min-width:0}

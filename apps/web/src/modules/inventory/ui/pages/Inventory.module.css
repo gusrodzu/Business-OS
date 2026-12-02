@@ -300,3 +300,11 @@
 .page :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--workspace-accent,#2563eb);outline-offset:2px}
 @media(pointer:coarse){.page :is(button,[role='button']){min-height:var(--workspace-touch-target,44px)}}
 @media(prefers-reduced-motion:reduce){.page :is(button,a,input,select,textarea){scroll-behavior:auto}}
+
+/* HaibuOS inventory containment */
+.page{min-width:0;max-width:100%}
+.tableWrap{min-width:0;max-width:100%;overflow-x:auto}
+.tableCard{min-width:0;max-width:100%}
+.header{min-width:0;max-width:100%}
+.toolbar{min-width:0;max-width:100%}
+.search{min-width:0;max-width:100%}

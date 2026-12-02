@@ -97,3 +97,9 @@
     grid-template-columns:minmax(0,1fr);
   }
 }
+
+/* HaibuOS local window containment. */
+.page{min-width:0;max-width:100%}
+.page>*{min-width:0}
+.header{min-width:0;flex-wrap:wrap;gap:12px}
+@container os-app-content (max-width:760px){.header{flex-direction:column;align-items:stretch}}

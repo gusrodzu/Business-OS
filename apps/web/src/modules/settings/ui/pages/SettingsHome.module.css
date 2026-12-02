@@ -367,3 +367,8 @@
 /* The shared AppNavigationRail is the only category navigation. */
 .osSettings[data-settings-version='3']{display:block;grid-template-columns:minmax(0,1fr);min-width:0}
 .osSettings[data-settings-version='3'] .main{width:100%;box-sizing:border-box;min-width:0}
+
+/* HaibuOS local window containment. */
+.pageHeader{min-width:0;flex-wrap:wrap;gap:12px}
+.search{box-sizing:border-box;min-width:0;max-width:100%}
+.search input{min-width:0}

@@ -374,3 +374,7 @@
  .sortControl{display:grid;grid-template-columns:auto auto minmax(0,1fr);width:100%;box-sizing:border-box;margin-inline-start:0;gap:8px}
  .page [data-task-center] .sortControl select{width:100%;min-width:0}
 }
+
+/* HaibuOS local window containment. */
+.page{min-width:0;max-width:100%}
+.page>*{min-width:0}

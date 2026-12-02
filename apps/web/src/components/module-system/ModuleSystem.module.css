@@ -60,3 +60,23 @@
 .recordModalCopy>strong{line-height:1.35;overflow-wrap:break-word}
 .drawerFooter button{min-height:44px}
 @media(max-width:760px){.toolbarCopy p{font-size:.8125rem}.tableScroller td{line-height:1.45}}
+
+/* HaibuOS: shared module interiors respond to available window width. */
+:global([data-os-surface-version='3']) :is(.moduleHeader,.toolbar){min-width:0;max-width:100%;flex-wrap:wrap;gap:12px}
+:global([data-os-surface-version='3']) :is(.headerCopy,.toolbarCopy,.headerSide,.headerActions,.toolbarActions){min-width:0;max-width:100%;overflow-wrap:anywhere}
+:global([data-os-surface-version='3']) .search{box-sizing:border-box;min-width:0;max-width:100%}
+.search input{min-width:0}
+.tableFrame,.tableBridgeV19,.tableBridgeScrollerV19,.tableScroller{box-sizing:border-box;min-width:0;max-width:100%}
+.tableScroller td{overflow-wrap:anywhere}
+.tableFooter,.drawerFooter,.recordModalHeaderActions{flex-wrap:wrap}
+.recordModalClose{flex:none;min-width:44px;min-height:44px}
+.recordModalIdentity,.recordModalCopy,.modalFormSectionBody>*{min-width:0}
+.drawerBody{container-type:inline-size;container-name:record-body}
+@container record-body (max-width:520px){.modalInfoGrid{grid-template-columns:minmax(0,1fr)!important}.modalInfoGrid>div{border-right:0}}
+@container os-app-content (max-width:760px){
+ .moduleHeader,.toolbar{flex-direction:column;align-items:stretch}
+ .headerSide,.headerActions,.toolbarActions{display:flex;justify-content:flex-start;flex-wrap:wrap;width:100%}
+ .search{width:100%;min-height:44px}
+ .utilityButton,.tab,.tabActive{min-height:44px}
+ .toolbarActions>*{max-width:100%;min-width:0}
+}
