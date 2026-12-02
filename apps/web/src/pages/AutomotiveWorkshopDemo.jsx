@@ -42,11 +42,11 @@ export default function AutomotiveWorkshopDemo(){
   setMessage('Orden completada. Inventario simulado actualizado.');
  }
  const input={padding:'10px',border:'1px solid var(--color-border,#d5dce7)',background:'var(--color-surface,#fff)',color:'var(--color-text,#17191d)',minHeight:44,borderRadius:8,width:'100%',boxSizing:'border-box'};
- const section={background:'var(--color-surface,#fff)',border:'1px solid var(--color-border,#dce2ed)',borderRadius:12,padding:16,marginBottom:16};
+ const section={background:'var(--color-surface,#fff)',border:'1px solid var(--color-border,#dce2ed)',borderRadius:0,padding:12,marginBottom:12};
  return <main style={{padding:'clamp(12px,2vw,20px)',background:'var(--color-surface-secondary,#f4f6fb)',color:'var(--color-text,#17191d)',minHeight:'100%'}}>
-  <header style={section}><small>Demo offline · Datos simulados</small><h1 style={{fontSize:18,marginBlock:8}}>Taller automotriz</h1><p>Consulta compatibilidad, crea órdenes de servicio y descuenta inventario al completarlas. Todos los datos permanecen en este navegador; no se modifican ventas, existencias ni clientes reales.</p><a href="/configuracion/giros">← Volver a tipos de empresa</a></header>
+  <header style={section}><small>Demo offline · Datos simulados</small><h1 style={{fontSize:18,marginBlock:4}}>Taller automotriz</h1><p>Consulta compatibilidad, crea órdenes de servicio y descuenta inventario al completarlas. Todos los datos permanecen en este navegador; no se modifican ventas, existencias ni clientes reales.</p><a href="/configuracion/giros">← Volver a tipos de empresa</a></header>
   {message&&<p role="status" style={{...section,background:'var(--color-surface-secondary,#f1f7ff)'}}>{message}</p>}
-  <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,340px),1fr))',gap:16}}>
+  <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,340px),1fr))',gap:12}}>
    <section style={section}><h2 style={{fontSize:16,lineHeight:1.4}}>1. Buscar refacciones compatibles</h2>
     <label>Marca<input style={input} value={make} onChange={e=>{setMake(e.target.value);setSku('')}} /></label>
     <label>Modelo<input style={input} value={model} onChange={e=>{setModel(e.target.value);setSku('')}} /></label>
@@ -59,13 +59,13 @@ export default function AutomotiveWorkshopDemo(){
     <label>Placas<input style={input} value={plate} onChange={e=>setPlate(e.target.value)} required /></label>
     <label>Servicio solicitado<input style={input} value={service} onChange={e=>setService(e.target.value)} required /></label>
     <label>Refacción (opcional)<select style={input} value={sku} onChange={e=>setSku(e.target.value)}><option value="">Sin refacción</option>{matches.filter(part=>part.stock>0).map(part=><option key={part.sku} value={part.sku}>{part.name} — {money(part.price)}</option>)}</select></label>
-    <button type="submit" style={{padding:12,background:'#2563eb',color:'white',border:0,borderRadius:10,cursor:'pointer'}}>Crear orden local</button>
+    <button type="submit" style={{padding:12,minHeight:44,background:'var(--md-sys-color-primary,#2563eb)',color:'var(--md-sys-color-on-primary,#fff)',border:0,borderRadius:8,cursor:'pointer'}}>Crear orden local</button>
    </form></section>
   </div>
   <section style={section}><h2 style={{fontSize:16,lineHeight:1.4}}>3. Órdenes de servicio ({data.orders.length})</h2>
    {data.orders.length===0?<p>Aún no hay órdenes en esta demo.</p>:data.orders.map(order=><article key={order.id} style={{borderTop:'1px solid var(--color-border,#dce2ed)',padding:'14px 0',display:'flex',gap:12,flexWrap:'wrap',alignItems:'center',justifyContent:'space-between'}}>
-    <div><strong>{order.id} · {order.customer}</strong><div>{order.make} {order.model} {order.year} · {order.plate}</div><div>{order.service}{order.partName?' · '+order.partName:''}</div><small>Estado: {order.status}</small></div>
-    {order.status==='abierta'&&<button type="button" onClick={()=>completeOrder(order.id)} style={{padding:10,borderRadius:9,cursor:'pointer'}}>Completar y descontar inventario demo</button>}
+    <div style={{minWidth:0,overflowWrap:'anywhere'}}><strong>{order.id} · {order.customer}</strong><div>{order.make} {order.model} {order.year} · {order.plate}</div><div>{order.service}{order.partName?' · '+order.partName:''}</div><small>Estado: {order.status}</small></div>
+    {order.status==='abierta'&&<button type="button" onClick={()=>completeOrder(order.id)} style={{padding:10,minHeight:44,borderRadius:8,cursor:'pointer'}}>Completar y descontar inventario demo</button>}
    </article>)}
   </section>
  </main>;
