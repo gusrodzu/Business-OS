@@ -480,3 +480,12 @@
 .search input{min-width:0}
 .productCard,.cartCopy{min-width:0;overflow-wrap:anywhere}
 @container os-app-content (max-width:760px){.quantityControl button{min-width:44px;min-height:44px}}
+
+/* Native application hierarchy, scoped to OS windows. */
+:global([data-os-surface-version='3']) .page .pageHeader{gap:8px;padding-block:8px;margin-block:0;min-width:0}
+:global([data-os-surface-version='3']) .page .pageHeader h1{font-size:1.125rem!important;font-weight:650!important;letter-spacing:0!important;line-height:1.4!important;margin:0}
+:global([data-os-surface-version='3']) .page .pageHeader p{font-size:.75rem!important;line-height:1.4!important;margin-block:2px}
+:global([data-os-surface-version='3']) .page{gap:12px}
+:global([data-os-surface-version='3']) .page .pageHeader .eyebrow{display:none}
+:global([data-os-surface-version='3']) .page .moduleIcon{background:var(--color-surface);box-shadow:none;width:32px;height:32px;border-radius:8px}
+:global([data-os-surface-version='3']) .page .iconAction{min-width:44px;min-height:44px;border-radius:8px}
