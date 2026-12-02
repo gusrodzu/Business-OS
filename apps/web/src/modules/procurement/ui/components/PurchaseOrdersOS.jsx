@@ -15,9 +15,7 @@ export default function PurchaseOrdersOS({
   return <>
     {message ? <FeedbackMessage tone={message.type}>{message.text}</FeedbackMessage> : null}
     <WorkspaceOSRecordExplorer
-      eyebrow="Compras / Órdenes"
       title="Órdenes de compra"
-      description="Consulta solicitudes, proveedores y mercancía por recibir desde una sola vista."
       records={records}
       selectedRecord={selectedOrder}
       onSelect={onSelect}
