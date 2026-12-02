@@ -378,3 +378,5 @@
 /* HaibuOS local window containment. */
 .page{min-width:0;max-width:100%}
 .page>*{min-width:0}
+
+.page [data-task-center] .taskSidebar .summaryGrid{gap:0}.page [data-task-center] .taskSidebar .summaryGrid>button{min-height:48px;border-radius:0;box-shadow:none;transform:none}.page [data-task-center] .taskSidebar .summaryGrid>button strong{font-size:1rem}.page [data-task-center] .taskSidebar .summaryGrid>button[aria-pressed='true']{border-color:var(--task-selected)}

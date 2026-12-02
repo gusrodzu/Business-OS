@@ -202,3 +202,5 @@
 .tableWrap{overflow-x:auto;overscroll-behavior-inline:contain}
 .search{box-sizing:border-box;min-width:0;max-width:100%}
 .search input{min-width:0}
+
+.page .header h1{font-size:1.125rem;line-height:1.4;letter-spacing:0}.page .header .eyebrow{display:none}.page .list article{padding:12px 16px;min-width:0;overflow-wrap:anywhere}.page .requestTop h3{font-size:1rem}.page .actions button{min-height:44px}.page .step{border-radius:8px}

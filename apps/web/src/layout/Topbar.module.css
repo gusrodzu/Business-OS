@@ -590,3 +590,5 @@
 @media(forced-colors:active){
  .topbar.osTopbar{--osbar-bg:Canvas;--osbar-text:CanvasText;--osbar-muted:CanvasText;--osbar-border:CanvasText;--osbar-focal:Highlight}
 }
+
+.topbar .notificationCenter .centerHeader{padding:12px}.topbar .notificationCenter .centerHeader strong{font-size:1rem}.topbar .notificationCenter .centerList{padding:0}.topbar .notificationCenter .centerItem{margin:0;border:0;border-bottom:1px solid var(--workspace-divider,var(--color-border,#d8e0ea));border-radius:0;min-height:44px}.topbar .notificationCenter :is(.centerTools button,.centerIcon){min-height:44px;min-width:44px}.topbar .notificationCenter .centerTools{flex-wrap:wrap}
