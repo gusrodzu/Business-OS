@@ -309,3 +309,22 @@
     gap:4px;
   }
 }
+
+/* HaibuOS window interior: adapt to the actual available workspace, including split windows. */
+.page{min-width:0;gap:var(--ws-rail-gap,16px)}
+.pageHeader{flex-wrap:wrap;gap:12px;align-items:center}
+.pageHeader>div{min-width:0;max-width:100%}
+.pageHeader h1{font-size:clamp(1.5rem,2.2vw,2rem);letter-spacing:-.035em;line-height:1.2}
+.headerActions{flex-wrap:wrap;max-width:100%}
+.kpis>*{min-height:104px!important;min-width:0;overflow-wrap:anywhere}
+.overviewGrid{grid-template-columns:minmax(0,1.4fr) minmax(0,.8fr);gap:var(--ws-rail-gap,16px)}
+.overviewGrid>*,.detailGrid>*,.workspace>*{min-width:0}
+.performanceTable,.table{overflow-x:auto;max-width:100%}
+.performanceTable>header,.performanceTable>button{min-width:530px}
+.table>header,.table>button{min-width:520px}
+.sectionHeader,.campaignHero,.calendarHeader{flex-wrap:wrap;gap:8px}
+.rankList button,.eventList article{grid-template-columns:auto minmax(0,1fr) auto}
+.rankList strong,.eventList strong,.metric strong{overflow-wrap:anywhere}
+@container os-app-content (max-width:1100px){.overviewGrid{grid-template-columns:minmax(0,1fr)}.performanceCard{grid-row:auto}}
+@container os-app-content (max-width:760px){.workspace,.detailGrid{grid-template-columns:minmax(0,1fr);min-height:0}.heroMetrics,.budgetNumbers,.trackingStats{grid-template-columns:repeat(2,minmax(0,1fr))}.headerActions{width:100%}.headerActions>*{max-width:100%}.campaignList{max-height:300px}}
+@container os-app-content (max-width:440px){.pageHeader h1{font-size:1.5rem}.headerActions>*{flex:1 1 auto}.heroMetrics,.budgetNumbers,.trackingStats{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:minmax(0,1fr)}}
