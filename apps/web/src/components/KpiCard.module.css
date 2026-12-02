@@ -8,3 +8,6 @@
 /* Shared application metrics: intrinsic height and predictable box geometry. */
 :global([data-os-surface-version='3']) .card{box-sizing:border-box;max-inline-size:100%;overflow-wrap:anywhere;border-radius:var(--ws-zone-radius,12px)}
 :global([data-os-surface-version='3']) .card>strong,:global([data-os-surface-version='3']) .card>div>strong{line-height:1.2}
+
+:global([data-os-surface-version='3']) .card{padding:var(--ws-zone-padding,16px);background:var(--ws-window-frame);border-color:var(--ws-line);color:var(--ws-ink)}
+:global([data-os-surface-version='3']) .card>strong,:global([data-os-surface-version='3']) .card>div>strong{color:var(--ws-ink);font-size:1.4rem;font-weight:700}

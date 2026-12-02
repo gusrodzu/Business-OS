@@ -80,3 +80,15 @@
  .utilityButton,.tab,.tabActive{min-height:44px}
  .toolbarActions>*{max-width:100%;min-width:0}
 }
+
+/* Shared record anatomy, using the window surface's semantic tokens. */
+:global([data-os-surface-version='3']) .moduleHeader{gap:var(--os-content-gap,16px)}
+:global([data-os-surface-version='3']) .moduleHeader h1{color:var(--ws-ink);font-size:1.5rem;font-weight:700}
+:global([data-os-surface-version='3']) .toolbar{padding:var(--ws-zone-padding,16px);gap:8px}
+:global([data-os-surface-version='3']) :is(.search,.utilityButton){min-height:44px;border-radius:var(--os-control-radius,8px)}
+:global([data-os-surface-version='3']) .tableFrame{border-radius:0 0 var(--ws-zone-radius,12px) var(--ws-zone-radius,12px)}
+:global([data-os-surface-version='3']) .tableScroller th{height:44px}
+:global([data-os-surface-version='3']) .tableScroller td{height:52px;color:var(--ws-ink)}
+:global([data-os-surface-version='3']) :is(.modalSection,.modalFormSection,.attentionPanel){border-radius:var(--ws-zone-radius,12px)}
+:global([data-os-surface-version='3']) :is(.modalSectionBody,.modalFormSectionBody){padding:var(--ws-zone-padding,16px)}
+@container os-app-content (max-width:460px){.moduleHeader h1{font-size:1.35rem}.toolbar{padding:12px}}

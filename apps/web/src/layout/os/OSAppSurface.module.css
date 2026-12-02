@@ -67,3 +67,26 @@
 .surface[data-os-surface-version='3'] .body :global([data-os-responsive-toolbar])>*{min-inline-size:0;max-inline-size:100%}
 .surface[data-os-surface-version='3'] .body :global([data-os-responsive-grid])>*{min-inline-size:0;overflow-wrap:anywhere}
 @container os-app-content (max-width:460px){.body :global([data-os-responsive-toolbar]) :is(button,a,input,select){min-block-size:44px}}
+
+/* Universal application interior tokens; no effect on desktop widgets. */
+.surface[data-os-surface-version='3']{
+ --ws-window-gutter:20px;--ws-rail-gap:16px;--ws-context-gap:20px;
+ --ws-zone-radius:12px;--ws-zone-padding:16px;--ws-compact-gap:8px;
+ --os-control-radius:8px;--os-panel-radius:var(--ws-zone-radius);--os-content-gap:16px;
+ --ws-window-canvas:#f3f4f6;--ws-window-frame:#fff;--ws-ink:#17191d;--ws-line:#e5e7eb;
+ --bb-workspace-surface:var(--ws-window-frame);--bb-workspace-soft:var(--ws-window-canvas);--bb-workspace-line:var(--ws-line);
+}
+:global(html[data-theme='dark']) .surface[data-os-surface-version='3']{
+ --ws-window-canvas:#17191d;--ws-window-frame:#22252b;--ws-ink:#f5f7fa;--ws-line:#363b44;
+}
+@container os-surface (max-width:760px){
+ .surface[data-os-surface-version='3'] .body:not([data-messenger-workspace='true']){padding:12px}
+ .appNavigationWorkspace[data-has-app-rail=true]{padding-block:0;gap:8px}
+}
+@media(max-width:760px){
+ .surface[data-os-surface-version='3']{--ws-window-gutter:12px;--ws-zone-padding:12px;--os-content-gap:12px;--ws-context-gap:12px}
+ .surface[data-os-app-surface='agenda'][data-os-surface-version='3'] .body{padding:0}
+}
+@media(forced-colors:active){
+ .surface[data-os-surface-version='3']{--ws-window-canvas:Canvas;--ws-window-frame:Canvas;--ws-ink:CanvasText;--ws-line:CanvasText}
+}
