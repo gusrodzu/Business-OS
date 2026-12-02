@@ -160,3 +160,6 @@ RecordModal, ModalSection, ModalInfoGrid, ModalFormSection, Dialog and Drawer sh
 
 ## Modal focus mode
 Full-screen portal overlays for shared Dialog, Drawer, RecordModal and purchase request editor hide global system bar, app titlebar and dock while mounted. Preserve underlying geometry and application state; restore chrome automatically when the last marked overlay unmounts. Keep the subwindow's own title and close action. Audit remaining local overlays, focus containment, nested dialogs, mobile safe areas and fold geometry before certification.
+
+## Native application content density
+Use compact 16–18px toolbar titles, no repeated route eyebrows or breadcrumbs inside application windows. Remove redundant introductory copy and navigation only after verifying it adds no unique information or action. Prefer flat list/detail panes, separators, compact summaries and structured fields over nested decorative cards. Preserve actionable guidance, actual metrics, status, search, filters, permissions and business operations. Purchase requests is the first reference implementation; both shared PageHeader variants adopt compact typography. Custom app layouts require explicit migration and browser verification; do not claim universal completion from shared CSS alone.
