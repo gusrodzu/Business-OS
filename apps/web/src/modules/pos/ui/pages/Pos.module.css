@@ -480,3 +480,13 @@
 .search input{min-width:0}
 .productCard,.cartCopy{min-width:0;overflow-wrap:anywhere}
 @container os-app-content (max-width:760px){.quantityControl button{min-width:44px;min-height:44px}}
+
+/* Native operational workspace density. */
+:global([data-os-surface-version='3']) .page .pageHeader{gap:8px;padding-block:8px;min-width:0}
+:global([data-os-surface-version='3']) .page .pageHeader h1{font-size:1.125rem!important;line-height:1.4!important;letter-spacing:0!important;font-weight:650!important;margin:0}
+:global([data-os-surface-version='3']) .page .pageHeader p{font-size:.75rem!important;line-height:1.4!important;margin-block:2px}
+:global([data-os-surface-version='3']) .page .pageHeader .eyebrow{display:none}
+:global([data-os-surface-version='3']) .page .headerActions{gap:8px;flex-wrap:wrap;min-width:0}
+:global([data-os-surface-version='3']) .page .moduleIcon{width:32px;height:32px;border-radius:8px;background:var(--color-surface-secondary);box-shadow:none}
+:global([data-os-surface-version='3']) .page :is(.catalogPane,.liveTicket){border-radius:8px;box-shadow:none}
+:global([data-os-surface-version='3']) .page .iconAction{min-width:44px;min-height:44px;border-radius:8px}
