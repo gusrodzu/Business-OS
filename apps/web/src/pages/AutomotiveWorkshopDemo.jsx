@@ -41,20 +41,20 @@ export default function AutomotiveWorkshopDemo(){
   }));
   setMessage('Orden completada. Inventario simulado actualizado.');
  }
- const input={padding:'10px',border:'1px solid #d5dce7',borderRadius:8,width:'100%',boxSizing:'border-box'};
- const section={background:'#fff',border:'1px solid #dce2ed',borderRadius:16,padding:20,marginBottom:16};
- return <main style={{padding:'clamp(12px,3vw,32px)',background:'#f4f6fb',minHeight:'100%'}}>
-  <header style={section}><small>BUSINESS OS / DEMO OFFLINE / AUTOMOTRIZ</small><h1>Refacciones y taller automotriz</h1><p>Consulta compatibilidad, crea órdenes de servicio y descuenta inventario al completarlas. Todos los datos permanecen en este navegador; no se modifican ventas, existencias ni clientes reales.</p><a href="/configuracion/giros">← Volver a tipos de empresa</a></header>
-  {message&&<p role="status" style={{...section,background:'#f1f7ff'}}>{message}</p>}
+ const input={padding:'10px',minHeight:44,border:'1px solid var(--color-border,#d5dce7)',borderRadius:8,width:'100%',boxSizing:'border-box',background:'var(--color-surface,#fff)',color:'var(--color-text,#202b3a)'};
+ const section={minWidth:0,borderBottom:'1px solid var(--color-border,#dce2ed)',padding:'12px 0',marginBottom:12,overflowWrap:'anywhere'};
+ return <main style={{padding:'clamp(12px,3vw,32px)',background:'var(--color-surface,#fff)',color:'var(--color-text,#202b3a)',minHeight:'100%'}}>
+  <header style={section}><h1 style={{fontSize:'1.125rem',margin:'0 0 6px'}}>Refacciones y taller automotriz</h1><small>Demo offline</small><p>Consulta compatibilidad, crea órdenes de servicio y descuenta inventario al completarlas. Todos los datos permanecen en este navegador; no se modifican ventas, existencias ni clientes reales.</p><a href="/configuracion/giros">← Volver a tipos de empresa</a></header>
+  {message&&<p role="status" style={{...section,background:'var(--color-primary-soft,#f1f7ff)'}}>{message}</p>}
   <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(min(100%,340px),1fr))',gap:16}}>
-   <section style={section}><h2>1. Buscar refacciones compatibles</h2>
+   <section style={section}><h2 style={{fontSize:'1rem',margin:'0 0 12px'}}>1. Buscar refacciones compatibles</h2>
     <label>Marca<input style={input} value={make} onChange={e=>{setMake(e.target.value);setSku('')}} /></label>
     <label>Modelo<input style={input} value={model} onChange={e=>{setModel(e.target.value);setSku('')}} /></label>
     <label>Año<input style={input} type="number" min="1950" max="2100" value={year} onChange={e=>{setYear(e.target.value);setSku('')}} /></label>
     <h3>Coincidencias ({matches.length})</h3>
     {matches.length?matches.map(part=><div key={part.sku} style={{padding:'9px 0',borderBottom:'1px solid #e5e8ee'}}><strong>{part.name}</strong><div>{part.sku} · {money(part.price)} · Disponibles: {part.stock}</div></div>):<p>No hay coincidencias en el catálogo de ejemplo. La compatibilidad debe validarse con datos técnicos reales antes de vender.</p>}
    </section>
-   <section style={section}><h2>2. Crear orden de servicio</h2><form onSubmit={createOrder} style={{display:'grid',gap:12}}>
+   <section style={section}><h2 style={{fontSize:'1rem',margin:'0 0 12px'}}>2. Crear orden de servicio</h2><form onSubmit={createOrder} style={{display:'grid',gap:12}}>
     <label>Cliente<input style={input} value={customer} onChange={e=>setCustomer(e.target.value)} required /></label>
     <label>Placas<input style={input} value={plate} onChange={e=>setPlate(e.target.value)} required /></label>
     <label>Servicio solicitado<input style={input} value={service} onChange={e=>setService(e.target.value)} required /></label>
@@ -62,7 +62,7 @@ export default function AutomotiveWorkshopDemo(){
     <button type="submit" style={{padding:12,background:'#2563eb',color:'white',border:0,borderRadius:10,cursor:'pointer'}}>Crear orden local</button>
    </form></section>
   </div>
-  <section style={section}><h2>3. Órdenes de servicio ({data.orders.length})</h2>
+  <section style={section}><h2 style={{fontSize:'1rem',margin:'0 0 12px'}}>3. Órdenes de servicio ({data.orders.length})</h2>
    {data.orders.length===0?<p>Aún no hay órdenes en esta demo.</p>:data.orders.map(order=><article key={order.id} style={{borderTop:'1px solid #dce2ed',padding:'14px 0',display:'flex',gap:12,flexWrap:'wrap',alignItems:'center',justifyContent:'space-between'}}>
     <div><strong>{order.id} · {order.customer}</strong><div>{order.make} {order.model} {order.year} · {order.plate}</div><div>{order.service}{order.partName?' · '+order.partName:''}</div><small>Estado: {order.status}</small></div>
     {order.status==='abierta'&&<button type="button" onClick={()=>completeOrder(order.id)} style={{padding:10,borderRadius:9,cursor:'pointer'}}>Completar y descontar inventario demo</button>}
