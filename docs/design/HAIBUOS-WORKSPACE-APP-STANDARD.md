@@ -175,3 +175,6 @@ Sales documents, inventory balances and product catalog adopt flat list/detail p
 
 ### Native module density — procurement, finance, CRM and HR
 Compact local headers and direct KPI strips in purchase orders, goods receipts, payable/receivable accounts, treasury, fiscal, CRM, HR and employee documents styles. Keep functional guidance and KPI help; do not remove fiscal disclosures or actions. Supplier view and custom desktop/mobile components require explicit audit. CSS coverage does not establish rendered adoption, accessibility or functional certification.
+
+### Native operational app density
+Projects, Production and Marketing use compact KPI strips and headings; POS retains catalog and ticket layout; Reports retains analytical context; Settings uses flat preference rows. Automotive Workshop is currently an offline demo, not a certified live module; preserve that disclosure and local data behavior. Browser, build, production and custom view verification remain pending.
