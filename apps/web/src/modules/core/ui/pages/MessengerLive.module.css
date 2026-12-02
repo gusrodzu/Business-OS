@@ -86,3 +86,5 @@
  }
 }
 @container app-navigation (max-width:760px){.shell{row-gap:var(--ws-compact-gap,8px)}}
+
+.shell[data-business-messenger] .sidebar{padding:12px 8px 8px;gap:8px}.shell[data-business-messenger] .sidebar h2{font-size:1rem}.shell[data-business-messenger] .contacts button{border-radius:0;border-bottom:1px solid var(--msg-line)}.shell[data-business-messenger] .primary{min-width:44px;min-height:44px;border-radius:8px}.shell[data-business-messenger] .search{min-height:44px}
