@@ -364,3 +364,11 @@
 :global([data-os-surface-version='3']) .page :global([data-kpi-card='true']) strong{font-size:1rem;overflow-wrap:anywhere}
 :global([data-os-surface-version='3']) .page .cardHeader :is(h2,h3){font-size:1rem;letter-spacing:0}
 :global([data-os-surface-version='3']) .page .tableScroll{min-width:0;max-width:100%;overflow-x:auto}
+
+/* Native administrative workspace refinement. */
+:global([data-os-surface-version='3']) .page{gap:12px;grid-template-columns:minmax(0,1fr)}
+:global([data-os-surface-version='3']) .page .header{padding-block:8px;gap:8px;flex-wrap:wrap}
+:global([data-os-surface-version='3']) .page .header h1{font-size:1.125rem!important;line-height:1.4!important;letter-spacing:0!important;margin:0!important;font-weight:650!important}
+:global([data-os-surface-version='3']) .page .header p{font-size:.75rem!important;line-height:1.4!important}
+:global([data-os-surface-version='3']) .page .header .eyebrow{display:none}
+:global([data-os-surface-version='3']) .page .cardHeader{padding:10px 12px;gap:8px;flex-wrap:wrap}:global([data-os-surface-version='3']) .page .filters{gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}:global([data-os-surface-version='3']) .page .tableScroll{overscroll-behavior-inline:contain}:global([data-os-surface-version='3']) .page .freshness{margin-top:4px}:global([data-os-surface-version='3']) .page .kpiTrend{margin-top:4px!important}

@@ -11,3 +11,6 @@
 /* HaibuOS local window containment. */
 .page{min-width:0;max-width:100%}
 .page>*{min-width:0}
+
+/* Native administrative workspace refinement. */
+:global([data-os-surface-version='3']) .page{gap:12px}:global([data-os-surface-version='3']) .page :is(.controlGrid,.secondaryGrid){gap:12px}:global([data-os-surface-version='3']) .page :is(.healthCard,.processCard,.upcomingCard,.activityCard,.queueCard){border-radius:0;box-shadow:none}:global([data-os-surface-version='3']) .page :is(.healthTop,.sectionHead,.queueHeader){padding:10px 12px;gap:8px;flex-wrap:wrap}:global([data-os-surface-version='3']) .page .healthTop h2{font-size:1rem!important}:global([data-os-surface-version='3']) .page .healthFacts strong{font-size:1rem;overflow-wrap:anywhere}:global([data-os-surface-version='3']) .page .healthFacts span{white-space:normal}:global([data-os-surface-version='3']) .page .healthFacts>div{padding:10px 12px}@container os-app-content (max-width:760px){:global([data-os-surface-version='3']) .page :is(.controlGrid,.secondaryGrid){grid-template-columns:minmax(0,1fr)}:global([data-os-surface-version='3']) .page .healthFacts{grid-template-columns:repeat(2,minmax(0,1fr))}}
