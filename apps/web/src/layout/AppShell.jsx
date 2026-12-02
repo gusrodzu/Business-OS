@@ -110,6 +110,7 @@ export default function AppShell() {
   const foregroundWindow=desktopOS && !windowManager.showDesktop
     ? windowManager.windows.find((item)=>item.key===windowManager.activeKey&&!item.minimized)
     : null;
+  const pocketAppFullscreen=pocketOS && !windowManager.showDesktop && windowManager.windows.some(item=>item.key===windowManager.activeKey&&!item.minimized);
   const activeOSApp=foregroundWindow
     ? {...resolveOSApplication(foregroundWindow.path),
       path:foregroundWindow.path,windowKey:foregroundWindow.key,
@@ -290,7 +291,7 @@ export default function AppShell() {
   }, [toolsOpen]);
 
   return (
-    <div className={styles.shell} data-design="premium-v2" data-os-appearance={safeAppearance} data-visual-palette="mono-b" data-navigation-mode="two-level" data-collapsed={collapsed} data-responsive-shell="true" data-passport-mode={passportMode ? 'true' : 'false'} data-mobile-menu-open={mobileOpen ? 'true' : 'false'} data-pocket-os={pocketOS ? 'true' : 'false'} data-os-screen={osScreen} data-os-app={osApplication ? 'true' : 'false'} data-os-window-manager={desktopOS ? 'true' : 'false'}>
+    <div className={styles.shell} data-design="premium-v2" data-os-appearance={safeAppearance} data-visual-palette="mono-b" data-navigation-mode="two-level" data-collapsed={collapsed} data-responsive-shell="true" data-passport-mode={passportMode ? 'true' : 'false'} data-mobile-menu-open={mobileOpen ? 'true' : 'false'} data-pocket-fullscreen={pocketAppFullscreen ? 'true' : 'false'} data-pocket-os={pocketOS ? 'true' : 'false'} data-os-screen={osScreen} data-os-app={osApplication ? 'true' : 'false'} data-os-window-manager={desktopOS ? 'true' : 'false'}>
       {(osApplication || osScreen === 'home' || pocketOS) ? <div className={styles.osWallpaper} aria-hidden="true" style={{backgroundImage: wallpaperBackground(wallpaper)}}/> : null}
       <Sidebar
         collapsed={collapsed}
@@ -381,7 +382,7 @@ export default function AppShell() {
         </div>
       </div>
 
-      {(!foregroundWindow?.maximized && (osApplication || osScreen === 'home' || pocketOS)) ? <OSDock onOpenApps={openOSApps} appsOpen={appsOpen} mobileAppsOpen={appsPhoneOpen}
+      {(!pocketAppFullscreen && !foregroundWindow?.maximized && (osApplication || osScreen === 'home' || pocketOS)) ? <OSDock onOpenApps={openOSApps} appsOpen={appsOpen} mobileAppsOpen={appsPhoneOpen}
         runningWindows={desktopOS || pocketOS ? windowManager.windows : []}
         activeWindowKey={desktopOS || pocketOS ? windowManager.activeKey : null}
         onActivateWindow={windowManager.focus}
