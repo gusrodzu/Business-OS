@@ -287,3 +287,24 @@
     grid-template-columns:repeat(2,minmax(0,1fr));
   }
 }
+
+/* Shared HaibuOS finance geometry for floating, split and full windows. */
+.page{min-width:0;grid-template-columns:minmax(0,1fr);gap:16px}
+.page>*{min-width:0}
+.header,.toolbar{flex-wrap:wrap;gap:12px}
+.tableCard{min-width:0;max-width:100%;border-radius:var(--ws-zone-radius,12px)}
+.tableWrap{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.search{box-sizing:border-box;min-width:0;max-width:100%}
+.search input{min-width:0}
+.detailGrid>div,.balanceBox,.paymentRow>*{min-width:0;overflow-wrap:anywhere}
+.paymentRow,.modalFooter{flex-wrap:wrap}
+@container os-app-content (max-width:760px){
+ .page{gap:12px}
+ .header,.toolbar{align-items:stretch;flex-direction:column}
+ .search{width:100%;min-height:44px}
+ .detailButton{min-height:44px!important}
+ .grid3,.grid2,.detailGrid{grid-template-columns:minmax(0,1fr)}
+}
+@container os-app-content (max-width:439px){
+ :global([data-visual-palette='mono-b']) .metrics{grid-template-columns:minmax(0,1fr)}
+}
