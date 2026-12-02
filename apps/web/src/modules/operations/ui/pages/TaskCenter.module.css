@@ -368,10 +368,9 @@
 @container task-center (max-width:760px){.navigationWorkspace{gap:var(--ws-compact-gap,8px)}.page [data-task-center].taskLayout{gap:12px}}
 @media(horizontal-viewport-segments:2){.navigationWorkspace{gap:var(--ws-compact-gap,8px)}}
 
-/* Keep sort label intact and allocate the remaining width to its native select. */
-.page [data-task-center] .sortControl>span{white-space:nowrap;flex:none;overflow-wrap:normal}
+/* Keep sorting readable in narrow workspace panes, not just phone viewports. */
+.sortControl>span{white-space:nowrap;flex:none}
 @container task-center (max-width:520px){
- .page [data-task-center] .inboxToolbar{display:grid;grid-template-columns:minmax(0,1fr)}
- .page [data-task-center] .sortControl{display:grid;grid-template-columns:17px max-content minmax(0,1fr);width:100%;max-width:100%;box-sizing:border-box;margin:0;gap:8px}
- .page [data-task-center] .sortControl select{width:100%;box-sizing:border-box}
+ .sortControl{display:grid;grid-template-columns:auto auto minmax(0,1fr);width:100%;box-sizing:border-box;margin-inline-start:0;gap:8px}
+ .page [data-task-center] .sortControl select{width:100%;min-width:0}
 }
