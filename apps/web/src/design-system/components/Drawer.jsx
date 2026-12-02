@@ -49,13 +49,13 @@ export function Drawer({open,onClose,title,children,footer,side='right'}) {
   return createPortal(
     <div className={styles.layer}>
       <button type="button" className={styles.scrim} aria-label="Cerrar panel" onClick={onClose}/>
-      <aside ref={ref} tabIndex={-1} className={`${styles.drawer} ${side === 'left' ? styles.left : ''}`} role="dialog" aria-modal="true" aria-label={title || 'Panel lateral'}>
-        <header>
+      <aside ref={ref} tabIndex={-1} className={`${styles.drawer} ${side === 'left' ? styles.left : ''}`} data-ws-window-kind="detail" role="dialog" aria-modal="true" aria-label={title || 'Panel lateral'}>
+        <header data-ws-region="header">
           <h2>{title}</h2>
-          <button type="button" onClick={onClose} aria-label="Cerrar"><X size={20} aria-hidden="true"/></button>
+          <button type="button" onClick={onClose} data-ws-close="true" aria-label="Cerrar"><X size={20} aria-hidden="true"/></button>
         </header>
-        <div className={styles.body}>{children}</div>
-        {footer ? <footer>{footer}</footer> : null}
+        <div className={styles.body} data-ws-region="body">{children}</div>
+        {footer ? <footer data-ws-region="footer">{footer}</footer> : null}
       </aside>
     </div>,
     document.body,
