@@ -496,3 +496,32 @@ button.activityRow:hover{color:#344f82}
 :global([data-theme='dark']) .panel[data-widget-id='activity'] .activityRow{
   color:#f8fafc;
 }
+
+/* Dashboard 2.0: intrinsic content tracks, explicit width preferences.
+   Keep DOM order (including keyboard reorder) and avoid dense backfilling. */
+.studio .board{grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:auto;align-items:start;gap:16px}
+.studio .board>.panel{grid-column:span 6;grid-row:auto;height:auto;min-height:0;align-self:start;padding:16px;gap:12px}
+.studio .board>.panel[data-widget-size='compact']{grid-column:span 6;grid-row:auto;min-height:0}
+.studio .board>.panel[data-widget-size='expanded']{grid-column:1/-1;grid-row:auto;min-height:0;padding:20px}
+.studio .panel .widgetBody{flex:none;overflow:visible;min-height:0}
+.studio .panel .textAction{margin-top:0;min-height:44px}
+.studio .panel .activityList{flex:none;overflow:visible}
+.studio .panel .metric{padding:14px;background:#f4f6fa}
+.studio .panel .metric strong{font-size:clamp(1.5rem,2.3vw,2.25rem)}
+.studio .panel .quickGrid{flex:none;grid-auto-rows:auto}
+.studio .panel .quickGrid button{min-height:48px;border-radius:12px}
+.studio .panel .wallpaperPreview{flex:none;height:112px;min-height:112px;max-height:none}
+.studio .panel[data-widget-size='expanded'] .wallpaperPreview{height:180px}
+.studio .panel .sparkline{flex:none;height:100px}
+.studio .panel .activityRow{align-items:center;overflow-wrap:anywhere}
+.studio .panel .activityBullet{background:color-mix(in srgb,var(--tile-accent) 12%,transparent)}
+.studio .panel .sizeControl>summary{width:44px;height:44px}
+.studio .panel[data-editing='true']{padding-bottom:56px}
+:global([data-theme='dark']) .studio .panel .metric{background:#233448;border-color:#405166}
+:global([data-theme='dark']) .studio .panel .metric :is(span,strong,small){color:#f1f5f9}
+@container(max-width:570px){
+ .studio .board{grid-template-columns:minmax(0,1fr);gap:12px}
+ .studio .board>.panel,.studio .board>.panel[data-widget-size='compact'],.studio .board>.panel[data-widget-size='expanded']{grid-column:1/-1;min-height:0;padding:14px}
+ .studio .panel[data-editing='true']{padding-bottom:56px}
+ .studio .panel[data-widget-size='expanded'] .quickGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
