@@ -177,3 +177,18 @@
  :global([data-visual-palette='mono-b']) .page :global([data-kpi-card='true'])>svg{color:var(--bo-mono-ink,#17191d)}
 }
 @media(min-width:390px) and (max-width:760px){:global([data-visual-palette='mono-b']) .page :global([data-kpi-grid='true']){grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}}
+
+/* HaibuOS HR: local window geometry, including snapped desktop windows. */
+.page{gap:16px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.page>*{min-width:0}
+.tableCard{min-width:0;max-width:100%;border-radius:var(--ws-zone-radius,12px)}
+.tableCard :is(td,th){overflow-wrap:anywhere}
+.tableCard td small{overflow-wrap:anywhere}
+.actions button{min-height:44px;white-space:nowrap}
+.standardForm{min-width:0;container-type:inline-size;container-name:hr-form}
+.standardForm .grid2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.standardForm :is(input,select,textarea){box-sizing:border-box;min-width:0;max-width:100%;min-height:44px}
+.standardForm select{background:var(--color-surface);color:var(--color-text)}
+@container hr-form (max-width:520px){.standardForm .grid2{grid-template-columns:minmax(0,1fr)}}
+@container os-app-content (max-width:760px){.page{gap:12px}.tableCard{max-inline-size:100%}.tableCard table{min-width:560px}}
+@container os-app-content (max-width:439px){:global([data-visual-palette='mono-b']) .page :global([data-kpi-grid='true']){grid-template-columns:minmax(0,1fr)!important}}
