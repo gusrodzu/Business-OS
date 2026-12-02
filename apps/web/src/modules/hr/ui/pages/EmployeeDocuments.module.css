@@ -183,3 +183,27 @@
 :global([data-os-surface-version='3']) .page .toolbar{gap:8px;padding-block:8px}
 :global([data-os-surface-version='3']) .page .toolbar :is(h2,h3){font-size:1rem;letter-spacing:0}
 @container os-app-content (max-width:440px){:global([data-os-surface-version='3']) .page .metrics > :global([data-kpi-card='true']){border-inline-end:0;border-bottom:1px solid var(--ws-line,var(--md-sys-color-outline-variant))}}
+
+/* Native HR workspace — preserve records, permissions and operations. */
+:global([data-os-surface-version='3']) .page{gap:12px;grid-template-columns:minmax(0,1fr)}
+:global([data-os-surface-version='3']) .page .header{padding-block:8px;gap:8px;align-items:center}
+:global([data-os-surface-version='3']) .page .header h1{font-size:1.125rem!important;line-height:1.4!important;letter-spacing:0!important;margin:0!important;font-weight:650!important}
+:global([data-os-surface-version='3']) .page .header .eyebrow{display:none}
+:global([data-os-surface-version='3']) .page .header p{font-size:.75rem!important;line-height:1.4!important}
+:global([data-os-surface-version='3']) .page .metrics{gap:0!important;border-block:1px solid var(--color-border)}
+:global([data-os-surface-version='3']) .page .metrics > :global([data-kpi-card='true']){min-width:0;min-height:0!important;padding:10px 12px!important;gap:4px!important;border:0;border-radius:0!important;box-shadow:none!important;background:transparent!important;border-inline-end:1px solid var(--color-border)}
+:global([data-os-surface-version='3']) .page .metrics > :global([data-kpi-card='true']) strong{font-size:1rem!important;overflow-wrap:anywhere}
+:global([data-os-surface-version='3']) .page .tableCard{border:0;border-radius:0;box-shadow:none;background:transparent}
+:global([data-os-surface-version='3']) .page .toolbar{padding:8px 12px;gap:8px;min-height:0;flex-wrap:wrap}
+:global([data-os-surface-version='3']) .page .toolbar h2{font-size:1rem!important;letter-spacing:0}
+:global([data-os-surface-version='3']) .page .search{min-width:0;min-height:44px;border-radius:8px}
+:global([data-os-surface-version='3']) .page .tableWrap td{height:auto;padding-block:10px}
+:global([data-os-surface-version='3']) .page .actions button{min-height:44px;border-radius:8px}
+:global([data-os-surface-version='3']) .page .modal{border-radius:12px;min-width:0}
+:global([data-os-surface-version='3']) .page :is(.modalHeader,.modalFooter){padding:12px 16px;gap:8px;flex-wrap:wrap}
+:global([data-os-surface-version='3']) .page .modalBody{padding:16px;gap:12px}
+:global([data-os-surface-version='3']) .page .modalHeader button{min-width:44px;min-height:44px}
+@container os-app-content (max-width:760px){:global([data-os-surface-version='3']) .page :is(.header,.toolbar){flex-direction:column;align-items:stretch}:global([data-os-surface-version='3']) .page .search{width:100%}:global([data-os-surface-version='3']) .page .metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@container os-app-content (max-width:440px){:global([data-os-surface-version='3']) .page .metrics{grid-template-columns:minmax(0,1fr)!important}:global([data-os-surface-version='3']) .page .metrics > :global([data-kpi-card='true']){border-inline-end:0;border-bottom:1px solid var(--color-border)}}
+:global([data-os-surface-version='3']) .page .filters{min-width:0;justify-content:flex-start}
+:global([data-os-surface-version='3']) .page .filters select{min-height:44px;border-radius:8px;max-width:100%}
