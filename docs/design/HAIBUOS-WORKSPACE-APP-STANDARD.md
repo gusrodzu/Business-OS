@@ -169,3 +169,6 @@ Widget-first desktop, compact greeting and tenant/demo identity, no decorative e
 
 ### Measured desktop widget packing
 Use intrinsic widget heights measured by ResizeObserver, 4px row tracks and at least 12px vertical clearance. Keep sparse placement to preserve forward reading order; mixed widths may leave unavoidable gaps. Single-column and unsupported-browser fallback use normal grid. Preserve widget order, sizing, keyboard controls and dock clearance. Browser geometry and contrast verification required.
+
+### Native record workspace migration
+Sales documents, inventory balances and product catalog adopt flat list/detail panes, compact metrics where present, 18px toolbar headings, separators and 8px action corners. Preserve selection, bulk actions, valuation, document totals and all existing handlers. Shared ModuleHeader follows the same compact title rule. This is a CSS migration, not a full copy audit or browser certification. Remaining custom applications and production validation are pending.
