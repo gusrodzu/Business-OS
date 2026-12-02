@@ -8,7 +8,7 @@ import styles from './WorkspaceOSRecordExplorer.module.css';
  * No API calls or record mutations happen inside this component.
  */
 export default function WorkspaceOSRecordExplorer({
-  title, description, eyebrow, records = [], selectedRecord,
+  title, description, records = [], selectedRecord,
   onSelect, renderListItem, renderDetail, query = '', onQueryChange,
   searchPlaceholder = 'Buscar registros', filters, actions, summary,
   emptyMessage = 'No hay registros con estos filtros.',
@@ -26,7 +26,6 @@ export default function WorkspaceOSRecordExplorer({
       data-mobile-detail={mobileDetail ? 'true' : 'false'}>
       <header className={styles.header}>
         <div className={styles.heading}>
-          <span className={styles.eyebrow}>{eyebrow || 'Espacio de trabajo'}</span>
           <h1>{title}</h1>
           {description ? <p>{description}</p> : null}
         </div>
