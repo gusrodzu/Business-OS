@@ -113,7 +113,7 @@ export function RecordModal({
   eyebrow='Detalle',icon:Icon=FileText,status,meta=[]
 }){
   if(!open)return null;
-  return <div className={styles.drawerLayer}>
+  return createPortal(<div className={styles.drawerLayer} data-haibu-modal-focus="true">
     <button type="button" className={styles.drawerBackdrop} aria-label="Cerrar modal" onClick={onClose}/>
     <section
       className={`${styles.drawer} ${size==='lg'?styles.modalLarge:size==='sm'?styles.modalSmall:''}`}
@@ -140,7 +140,7 @@ export function RecordModal({
       <div className={styles.drawerBody}>{children}</div>
       {footer?<footer className={styles.drawerFooter}>{footer}</footer>:null}
     </section>
-  </div>;
+  </div>, document.body);
 }
 
 
