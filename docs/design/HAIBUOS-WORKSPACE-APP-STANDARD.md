@@ -133,3 +133,6 @@ The five global mobile shortcuts (Inicio, Buscar, Apps, Asistente, Perfil) use t
 
 ## Pocket OS contextual bottom navigation
 Mobile app sections use an integrated edge-to-edge bottom navigation bar, not the system dock. Preserve existing authorized destinations, centered glyphs and labels, red count badges, active top indicator and 44px touch targets. Desktop retains its rail. Target at most five visible options with an accessible More overflow; initial rollout uses horizontal overflow until More is implemented. Validate direct rail consumers, independent scrolling, safe areas, keyboard, fold segments and both themes before certification.
+
+## Global window rollout — mandatory for every screen
+All existing and new routes, nested forms, details, settings and utilities must adopt the shared window contract. Audit each actual route and local overlay; do not add duplicate system controls to modal subwindows. Shared Drawer and inventory ProductFormDialog are the next migration targets; their browser certification is pending. Preserve existing handlers and authorization. Record route-level evidence before declaring full coverage.
