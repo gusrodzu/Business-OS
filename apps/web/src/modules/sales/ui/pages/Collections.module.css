@@ -153,3 +153,15 @@
  .modal>footer{flex-wrap:wrap;gap:8px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px))}
  .modal>footer>button{flex:1 1 120px;min-height:44px}
 }
+
+/* HaibuOS local window containment. */
+.page{min-width:0;max-width:100%}
+.page>*{min-width:0}
+.header{min-width:0;flex-wrap:wrap;gap:12px}
+.toolbar{min-width:0;flex-wrap:wrap;gap:12px}
+.headerActions{min-width:0;flex-wrap:wrap;gap:12px}
+.tableWrap{min-width:0;max-width:100%}
+.tableWrap{overflow-x:auto;overscroll-behavior-inline:contain}
+.search{box-sizing:border-box;min-width:0;max-width:100%}
+.search input{min-width:0}
+@container os-app-content (max-width:760px){.header{flex-direction:column;align-items:stretch}.toolbar{flex-direction:column;align-items:stretch}}
