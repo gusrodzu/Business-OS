@@ -235,3 +235,11 @@
 .tableWrap{overflow-x:auto;overscroll-behavior-inline:contain}
 .search{box-sizing:border-box;min-width:0;max-width:100%}
 .search input{min-width:0}
+
+/* Native administrative workspace refinement. */
+:global([data-os-surface-version='3']) .page{gap:12px;grid-template-columns:minmax(0,1fr)}
+:global([data-os-surface-version='3']) .page .header{padding-block:8px;gap:8px;flex-wrap:wrap}
+:global([data-os-surface-version='3']) .page .header h1{font-size:1.125rem!important;line-height:1.4!important;letter-spacing:0!important;margin:0!important;font-weight:650!important}
+:global([data-os-surface-version='3']) .page .header p{font-size:.75rem!important;line-height:1.4!important}
+:global([data-os-surface-version='3']) .page .header .eyebrow{display:none}
+:global([data-os-surface-version='3']) .page .insightGrid{gap:12px}:global([data-os-surface-version='3']) .page .insight{min-width:0;padding:12px;gap:12px;border-radius:0;box-shadow:none}:global([data-os-surface-version='3']) .page .insightHead{flex-wrap:wrap}:global([data-os-surface-version='3']) .page .insight h3{font-size:1rem;overflow-wrap:anywhere}:global([data-os-surface-version='3']) .page .metricContext>*{min-width:0;overflow-wrap:anywhere}:global([data-os-surface-version='3']) .page .recommendation{border-radius:8px}@container os-app-content (max-width:760px){:global([data-os-surface-version='3']) .page .insightGrid{grid-template-columns:minmax(0,1fr)}:global([data-os-surface-version='3']) .page .metricContext{grid-template-columns:minmax(0,1fr)}}
