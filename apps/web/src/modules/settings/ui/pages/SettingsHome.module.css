@@ -382,3 +382,6 @@
 .osSettings .settingsCategoryIcon svg{width:24px;height:24px}
 .osSettings .rows{gap:0}
 .osSettings .rows .row{min-height:56px;border-radius:0;border:0;border-bottom:1px solid var(--ws-line,var(--color-border));box-shadow:none}
+
+/* Native administrative workspace refinement. */
+:global([data-os-surface-version='3']) .osSettings .pageHeader h1{font-size:1.125rem!important;line-height:1.4;letter-spacing:0}:global([data-os-surface-version='3']) .osSettings .search{border-radius:8px;min-height:44px;margin-bottom:16px}:global([data-os-surface-version='3']) .osSettings .rows .row{height:auto;min-width:0;gap:12px}:global([data-os-surface-version='3']) .osSettings .rows .row>*{min-width:0;overflow-wrap:anywhere}
