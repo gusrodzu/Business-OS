@@ -250,3 +250,11 @@ dialog.entityLayer::backdrop{background:transparent}
 .drawerHeaderActions>button[data-ws-close]{width:44px;height:44px;border-radius:var(--ws-control-radius)}
 @container entity-detail (max-width:520px){.entityHeading[data-ws-region="header"],.entityContent[data-ws-region="body"],.entityActions[data-ws-region="footer"]{padding:12px}.entityTitle h2{font-size:1.1rem}}
 @media(max-height:500px){.entityHeading[data-ws-region="header"],.entityActions[data-ws-region="footer"]{padding-block:6px}}
+
+/* Native application toolbar, not a web page hero. */
+:global([data-os-surface-version='3']) .pageHeader{align-items:center;gap:8px;padding:8px 0;flex-wrap:wrap}
+:global([data-os-surface-version='3']) .pageHeaderMain{flex:1 1 160px;width:auto;gap:0}
+:global([data-os-surface-version='3']) .pageHeaderMain>:is(.eyebrow,.breadcrumbs){display:none}
+:global([data-os-surface-version='3']) .titleRow h1{font-size:1.125rem;line-height:1.4;letter-spacing:0;font-weight:650}
+:global([data-os-surface-version='3']) .pageHeaderMain>p{font-size:.75rem;line-height:1.4;margin:0}
+:global([data-os-surface-version='3']) .favoriteButton{min-width:44px;min-height:44px}
