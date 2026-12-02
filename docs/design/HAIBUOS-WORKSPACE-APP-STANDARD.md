@@ -148,3 +148,6 @@ Application titlebars must be opaque solid graphite (system Canvas in forced col
 
 ## Shared interior rollout
 Use the shared application surface and KPI primitives for consistent intrinsic geometry, compact metric cards, wrapping toolbars and local responsive grids. Keep desktop widgets unchanged. Mark module-specific toolbars and grids explicitly; do not globally restyle arbitrary business forms or tables. Verify each route and local overlay before certification, including 320px, split windows, zoom and fold segments. Preserve matte titlebars and semantic contextual navigation.
+
+## Consolidated interior sweep
+Shared module headers, toolbars, table frames and record dialogs follow local window width. Module-specific containment supplements shared primitives; existing transactions and routes remain unchanged. Directory remains a utility placeholder until an authorized service is available. This sweep is not visual or functional certification; test each route, local overlay, theme, narrow window and physical fold separately.
