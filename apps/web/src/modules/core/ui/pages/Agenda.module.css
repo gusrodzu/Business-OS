@@ -928,3 +928,5 @@
 .page>*{min-width:0}
 .toolbar{min-width:0;flex-wrap:wrap;gap:12px}
 .headerActions{min-width:0;flex-wrap:wrap;gap:12px}
+
+.page .pageHeader h1{font-size:1.125rem;line-height:1.4;letter-spacing:0;margin:0}.page .pageHeader .eyebrow{display:none}.page .stats{gap:0;border-block:1px solid var(--color-border)}.page .stats article:not(.statAlert){padding:10px 12px;border:0;border-inline-end:1px solid var(--color-border);border-radius:0;background:transparent;box-shadow:none}.page .stats strong{font-size:1rem;overflow-wrap:anywhere}
