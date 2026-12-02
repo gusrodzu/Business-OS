@@ -157,3 +157,6 @@ Application surfaces share 20px outer gutter (12px compact), 16px content gap (1
 
 ## Universal subwindow interior
 RecordModal, ModalSection, ModalInfoGrid, ModalFormSection, Dialog and Drawer share matte semantic surfaces, 20px desktop record gutter / 12px mobile, 16px section padding / 12px mobile, 12px section radius, 8px field and close radius, and 44px footer actions. Preserve actual title, status, metadata, optional tabs, independently scrolling body and reachable footer. Labels use 12px and values 14px in record grids; wrap long data, collapse to one column on narrow panels. No decorative gradients or nested elevation; retain external overlay elevation and semantic warnings. Custom overlays and EntityDrawer compatibility bridge require separate audit; preserve focus, Escape, close guards, safe areas and actual data. Browser certification pending.
+
+## Modal focus mode
+Full-screen portal overlays for shared Dialog, Drawer, RecordModal and purchase request editor hide global system bar, app titlebar and dock while mounted. Preserve underlying geometry and application state; restore chrome automatically when the last marked overlay unmounts. Keep the subwindow's own title and close action. Audit remaining local overlays, focus containment, nested dialogs, mobile safe areas and fold geometry before certification.
