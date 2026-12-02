@@ -353,3 +353,10 @@
 .header{min-width:0;flex-wrap:wrap;gap:12px}
 .headerActions{min-width:0;flex-wrap:wrap;gap:12px}
 .tableCard{min-width:0;max-width:100%}
+
+/* Native application hierarchy, scoped to OS windows. */
+:global([data-os-surface-version='3']) .page .header{gap:8px;padding-block:8px;margin-block:0;min-width:0}
+:global([data-os-surface-version='3']) .page .header h1{font-size:1.125rem!important;font-weight:650!important;letter-spacing:0!important;line-height:1.4!important;margin:0}
+:global([data-os-surface-version='3']) .page .header p{font-size:.75rem!important;line-height:1.4!important;margin-block:2px}
+:global([data-os-surface-version='3']) .page{gap:12px}
+:global([data-os-surface-version='3']) .page .header .eyebrow{display:none}
