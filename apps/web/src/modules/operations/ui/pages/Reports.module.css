@@ -354,9 +354,13 @@
 .headerActions{min-width:0;flex-wrap:wrap;gap:12px}
 .tableCard{min-width:0;max-width:100%}
 
-/* Native application hierarchy, scoped to OS windows. */
-:global([data-os-surface-version='3']) .page .header{gap:8px;padding-block:8px;margin-block:0;min-width:0}
-:global([data-os-surface-version='3']) .page .header h1{font-size:1.125rem!important;font-weight:650!important;letter-spacing:0!important;line-height:1.4!important;margin:0}
-:global([data-os-surface-version='3']) .page .header p{font-size:.75rem!important;line-height:1.4!important;margin-block:2px}
-:global([data-os-surface-version='3']) .page{gap:12px}
+/* Native operational workspace: compact hierarchy, preserve specialized layout. */
+:global([data-os-surface-version='3']) .page .header{padding-block:8px;gap:8px;flex-wrap:wrap}
+:global([data-os-surface-version='3']) .page .header h1{font-size:1.125rem;line-height:1.4;letter-spacing:0;font-weight:650}
 :global([data-os-surface-version='3']) .page .header .eyebrow{display:none}
+:global([data-os-surface-version='3']) .page .header p{font-size:.75rem;line-height:1.4;margin-block:2px}
+:global([data-os-surface-version='3']) .page .headerActions{gap:8px;flex-wrap:wrap;min-width:0}
+:global([data-os-surface-version='3']) .page :global([data-kpi-card='true']){min-height:0;min-width:0;box-shadow:none}
+:global([data-os-surface-version='3']) .page :global([data-kpi-card='true']) strong{font-size:1rem;overflow-wrap:anywhere}
+:global([data-os-surface-version='3']) .page .cardHeader :is(h2,h3){font-size:1rem;letter-spacing:0}
+:global([data-os-surface-version='3']) .page .tableScroll{min-width:0;max-width:100%;overflow-x:auto}
