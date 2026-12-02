@@ -1,7 +1,7 @@
 import {useState} from 'react';
 import {
   ArrowLeft, ArrowRight, CalendarDays, CheckCircle2, ChevronRight,
-  ClipboardList, FileText, Package, Plus, Send, ShoppingCart, Users, Warehouse,
+  ClipboardList, FileText, Package, Plus, Send, ShoppingCart, Warehouse,
 } from 'lucide-react';
 import {Badge} from '../../../../design-system/components';
 import {OSFilterRail, OSWorkspaceSearch, OSWorkspaceSplit} from '../../../../layout/os/primitives/OSWorkspaceControls';
@@ -21,7 +21,7 @@ export default function PurchaseRequestsOSWorkspace({
   query = '', statusFilter = '', priorityFilter = '',
   onViewChange, onQueryChange, onStatusChange, onPriorityChange,
   onClearFilters, onCreate, onOpenFullDetail, onSubmitDraft,
-  onOpenOrders, onOpenSuppliers, statusMap = {}, priorityMap = {},
+  onOpenOrders, statusMap = {}, priorityMap = {},
   money, dateTime,
 }) {
   const [selectedId, setSelectedId] = useState(null);
@@ -56,17 +56,9 @@ export default function PurchaseRequestsOSWorkspace({
       aria-label="Espacio de trabajo de Solicitudes de compra">
       <header className={styles.header}>
         <div className={styles.title}>
-          <span className={styles.eyebrow}>COMPRAS / SOLICITUDES</span>
-          <h1>Solicitudes de compra</h1>
-          <p>Revisa necesidades, autoriza solicitudes y continúa con las órdenes de compra.</p>
+          <h1>Solicitudes</h1>
         </div>
         <div className={styles.headerActions}>
-          <button type="button" onClick={onOpenOrders}>
-            <ShoppingCart size={18} aria-hidden="true"/> Órdenes
-          </button>
-          <button type="button" onClick={onOpenSuppliers}>
-            <Users size={18} aria-hidden="true"/> Proveedores
-          </button>
           <button type="button" className={styles.primaryAction} onClick={onCreate}>
             <Plus size={18} aria-hidden="true"/> Nueva solicitud
           </button>
@@ -177,14 +169,7 @@ export default function PurchaseRequestsOSWorkspace({
 
           {selected ? (
             <div className={styles.detailBody}>
-              <section className={styles.summary} aria-label="Resumen de solicitud">
-                <div className={styles.summaryIcon}><FileText size={25} aria-hidden="true"/></div>
-                <div>
-                  <span>Solicitud · {priorityMap[selected.priority] || selected.priority || 'Normal'}</span>
-                  <strong>{selected.title || 'Solicitud sin título'}</strong>
-                  <small>{selected.folio || 'Sin folio'} · {selected.warehouse?.name || 'Sin almacén'}</small>
-                </div>
-              </section>
+              <div className={styles.priorityLine}>Prioridad: {priorityMap[selected.priority] || selected.priority || 'Normal'}</div>
               <div className={styles.statGrid}>
                 <div><span>Valor estimado</span><strong>{money(totalOf(selected))}</strong></div>
                 <div><span>Partidas</span><strong>{(selected.items || []).length}</strong></div>
