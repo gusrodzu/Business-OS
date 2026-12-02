@@ -166,3 +166,6 @@ Use compact 16–18px toolbar titles, no repeated route eyebrows or breadcrumbs 
 
 ## Native desktop home
 Widget-first desktop, compact greeting and tenant/demo identity, no decorative eyebrow or repeated widget title. One wallpaper customization action, compact flat metrics, 12px widget gaps and radii, intrinsic content height. Compact/medium/expanded widths remain user-controlled; preserve DOM order and keyboard reorder. Reserve scroll clearance for the dock; do not modify global bar, dock or Pocket home. True masonry packing and browser geometry verification remain follow-up work.
+
+### Measured desktop widget packing
+Use intrinsic widget heights measured by ResizeObserver, 4px row tracks and at least 12px vertical clearance. Keep sparse placement to preserve forward reading order; mixed widths may leave unavoidable gaps. Single-column and unsupported-browser fallback use normal grid. Preserve widget order, sizing, keyboard controls and dock clearance. Browser geometry and contrast verification required.

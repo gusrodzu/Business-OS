@@ -552,3 +552,15 @@ button.activityRow:hover{color:#344f82}
 @container(max-width:1100px){.studio .board>.panel[data-widget-size='compact']{grid-column:span 6}}
 @container(max-width:570px){.studio .board>.panel[data-widget-size]{grid-column:1/-1}}
 @container(max-width:300px){.studio .panel .quickGrid,.studio .panel .metrics{grid-template-columns:minmax(0,1fr)}.studio .panel .metric{border-inline-end:0}.studio .panel .trendTitle{flex-wrap:wrap}}
+
+/* Measured masonry tracks: intrinsic tile heights, 12px vertical clearance.
+   Sparse placement preserves forward reading order; no dense backfill. */
+@container (min-width:571px){
+ .studio .board[data-masonry-ready='true']{grid-auto-rows:4px;row-gap:0;column-gap:12px;grid-auto-flow:row}
+ .studio .board[data-masonry-ready='true']>.panel[data-widget-size]{grid-row:span var(--widget-row-span,60);align-self:start;height:auto}
+}
+.studio .panel .heading{flex-wrap:wrap}
+.studio .panel .headingActions{max-width:100%;flex-wrap:wrap}
+.studio .panel .orderControls button,.studio .panel .dragHandle,.studio .panel .resizeHandle{min-width:44px;min-height:44px}
+:global([data-theme='dark']) .studio .panel :is(.empty,.trendTitle small,.sizeControl>summary,.dragHandle,.orderControls button){color:#dce4f0}
+:global([data-theme='dark']) .studio .panel .heading{border-color:#363b44}
