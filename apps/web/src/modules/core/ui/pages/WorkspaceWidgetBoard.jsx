@@ -179,6 +179,26 @@ export default function WorkspaceWidgetBoard({
   const [draggingId, setDraggingId] = useState(null);
   const [dropTargetId, setDropTargetId] = useState(null);
   const [status, setStatus] = useState('');
+  const boardRef = useRef(null);
+  useEffect(() => {
+    const board = boardRef.current;
+    if (!board || typeof ResizeObserver === 'undefined') return;
+    const panels = Array.from(board.children);
+    const measure = () => {
+      for (const panel of panels) {
+        const span = Math.ceil((panel.offsetHeight + 12) / 4);
+        const value = String(Math.max(1, span));
+        if (panel.style.getPropertyValue('--widget-row-span') !== value) {
+          panel.style.setProperty('--widget-row-span', value);
+        }
+      }
+      board.dataset.masonryReady = 'true';
+    };
+    const observer = new ResizeObserver(measure);
+    panels.forEach(panel => observer.observe(panel));
+    measure();
+    return () => observer.disconnect();
+  }, [order, sizes, editing]);
   const activeDragId = useRef(null);
   const touchReorder = useRef(null);
   const resizeGesture = useRef(null);
@@ -341,7 +361,7 @@ export default function WorkspaceWidgetBoard({
           También puedes usar las flechas.
         </p>
       ) : null}
-      <section className={styles.board} data-os-widget-board="true" aria-label="Widgets del escritorio">
+      <section ref={boardRef} className={styles.board} data-os-widget-board="true" aria-label="Widgets del escritorio">
         {order.map((id) => {
           const widget = WIDGETS.find((item) => item.id === id);
           if (!widget) return null;
