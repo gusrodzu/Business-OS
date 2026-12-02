@@ -1,12 +1,12 @@
 /* Business OS — cache only public application shell; never cache ERP/API responses. */
-const SHELL_CACHE = 'business-os-shell-v2';
-const ASSETS_CACHE = 'business-os-assets-v2';
+const SHELL_CACHE = 'business-os-shell-v3';
+const ASSETS_CACHE = 'business-os-assets-v3';
 const PREFIX = 'business-os-';
 const SHELL_FILES = ['/index.html', '/manifest.webmanifest', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_FILES)));
-  self.skipWaiting();
+  event.waitUntil(caches.open(SHELL_CACHE).then((cache) => cache.addAll(SHELL_FILES)).catch(() => {}));
+  event.waitUntil(self.skipWaiting());
 });
 self.addEventListener('activate', (event) => {
   event.waitUntil(
@@ -14,7 +14,7 @@ self.addEventListener('activate', (event) => {
       .filter((key) => key.startsWith(PREFIX) && ![SHELL_CACHE, ASSETS_CACHE].includes(key))
       .map((key) => caches.delete(key)))),
   );
-  self.clients.claim();
+  event.waitUntil(self.clients.claim());
 });
 self.addEventListener('fetch', (event) => {
   const request = event.request;
@@ -42,7 +42,7 @@ self.addEventListener('fetch', (event) => {
   // Vite hashes CSS and JS in /assets/. Only those immutable public bundles are cached.
   if (!url.pathname.startsWith('/assets/') || !/\.(?:js|css)$/.test(url.pathname)) return;
   event.respondWith(caches.open(ASSETS_CACHE).then(async (cache) => {
-    const cached = await cache.match(request);
+    const cached = await cache.match(request).catch(() => null);
     if (cached) return cached;
     const response = await fetch(request);
     const mime = response.headers.get('content-type') || '';
@@ -52,5 +52,5 @@ self.addEventListener('fetch', (event) => {
       try { await cache.put(request, response.clone()); } catch { /* Cache quota must not block loading. */ }
     }
     return response;
-  }));
+  }).catch(() => fetch(request, {cache: 'no-cache'})));
 });
