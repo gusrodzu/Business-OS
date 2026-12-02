@@ -1029,3 +1029,9 @@
 }
 .osAppWindow[data-ws-window-kind='application'] > .osWindowBar::before,
 .osAppWindow[data-ws-window-kind='application'] > .osWindowBar::after{content:none!important;display:none!important}
+
+/* Modal focus: hide chrome without changing workspace geometry or mounted state. */
+:global(body:has(> [data-haibu-modal-focus="true"])) :global([data-business-os-topbar="true"]),
+:global(body:has(> [data-haibu-modal-focus="true"])) :global([data-business-os-dock="true"]),
+:global(body:has(> [data-haibu-modal-focus="true"])) .osWindowBar{visibility:hidden!important;pointer-events:none!important}
+:global(body > [data-haibu-modal-focus="true"]){z-index:2147483001!important}
