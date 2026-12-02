@@ -175,3 +175,6 @@ Sales documents, inventory balances and product catalog adopt flat list/detail p
 
 ### Native module density — procurement, finance, CRM and HR
 Compact local headers and direct KPI strips in purchase orders, goods receipts, payable/receivable accounts, treasury, fiscal, CRM, HR and employee documents styles. Keep functional guidance and KPI help; do not remove fiscal disclosures or actions. Supplier view and custom desktop/mobile components require explicit audit. CSS coverage does not establish rendered adoption, accessibility or functional certification.
+
+### Operational app density
+Projects, Production and Marketing compact oversized local headings and KPI strips. POS preserves catalog/ticket workflow; Reports preserves charts and freshness; Settings preserves preference navigation. Keep functional descriptions, controls and data. Workshop route must be located and audited separately; browser and build verification pending.
