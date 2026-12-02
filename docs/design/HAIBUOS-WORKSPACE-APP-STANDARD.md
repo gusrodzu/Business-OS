@@ -139,3 +139,6 @@ All existing and new routes, nested forms, details, settings and utilities must 
 
 ## Universal viewport window lifecycle
 All viewport widths share the mounted window registry and close guards. At 761–1180 CSS pixels use the single-foreground stage, preserving tablet navigation rather than forcing the phone launcher. At 1181+ retain desktop floating/snap; at 760 and below retain Pocket. These thresholds describe available geometry, not device brands. Verify live resize across boundaries, 320–1920 widths, portrait/landscape, short windows, zoom and reported fold segments before certification.
+
+## Contextual icon semantics
+Use explicit route-to-icon mappings for route-owned rails; local view rails retain their own semantic icons. Do not use repeated generic document glyphs for unrelated financial or HR actions. Use consistent 22px monochrome glyphs and accessible labels; app launcher artwork remains unchanged. Wide contextual rails stretch with the workspace. Audit local views and all viewport sizes separately.
