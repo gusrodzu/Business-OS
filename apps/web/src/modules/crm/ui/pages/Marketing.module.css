@@ -328,3 +328,16 @@
 @container os-app-content (max-width:1100px){.overviewGrid{grid-template-columns:minmax(0,1fr)}.performanceCard{grid-row:auto}}
 @container os-app-content (max-width:760px){.workspace,.detailGrid{grid-template-columns:minmax(0,1fr);min-height:0}.heroMetrics,.budgetNumbers,.trackingStats{grid-template-columns:repeat(2,minmax(0,1fr))}.headerActions{width:100%}.headerActions>*{max-width:100%}.campaignList{max-height:300px}}
 @container os-app-content (max-width:440px){.pageHeader h1{font-size:1.5rem}.headerActions>*{flex:1 1 auto}.heroMetrics,.budgetNumbers,.trackingStats{grid-template-columns:minmax(0,1fr)}.info{grid-template-columns:minmax(0,1fr)}}
+
+/* Native application hierarchy, scoped to OS windows. */
+:global([data-os-surface-version='3']) .page .pageHeader{gap:8px;padding-block:8px;margin-block:0;min-width:0}
+:global([data-os-surface-version='3']) .page .pageHeader h1{font-size:1.125rem!important;font-weight:650!important;letter-spacing:0!important;line-height:1.4!important;margin:0}
+:global([data-os-surface-version='3']) .page .pageHeader p{font-size:.75rem!important;line-height:1.4!important;margin-block:2px}
+:global([data-os-surface-version='3']) .page{gap:12px}
+:global([data-os-surface-version='3']) .page .pageHeader .eyebrow{display:none}
+:global([data-os-surface-version='3']) .page .kpis{gap:0;border-block:1px solid var(--color-border)}
+:global([data-os-surface-version='3']) .page .kpis>*{min-height:0!important;padding:10px 12px!important;gap:4px!important;border:0;border-inline-end:1px solid var(--color-border);border-radius:0;box-shadow:none;background:transparent;min-width:0}
+:global([data-os-surface-version='3']) .page .kpis strong{font-size:1rem;letter-spacing:0;overflow-wrap:anywhere}
+:global([data-os-surface-version='3']) .page .kpis small{margin-top:0;overflow-wrap:anywhere}
+@container os-app-content (max-width:760px){:global([data-os-surface-version='3']) .page .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container os-app-content (max-width:360px){:global([data-os-surface-version='3']) .page .kpis{grid-template-columns:minmax(0,1fr)}}
