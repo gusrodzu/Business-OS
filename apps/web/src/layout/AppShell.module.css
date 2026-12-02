@@ -1006,3 +1006,13 @@
  .shell[data-pocket-os='true'][data-os-app='true'] .osWindowName{min-width:0;flex:1 1 0;overflow:hidden;gap:6px}
  .shell[data-pocket-os='true'][data-os-app='true'] .osWindowName strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+
+/* Intermediate viewport: shared single-foreground stage, not legacy window chrome. */
+@media(min-width:761px) and (max-width:1180px){
+ .shell[data-pocket-fullscreen='true'] .businessLayout{min-height:0;flex:1 1 auto;overflow:hidden}
+ .shell[data-pocket-fullscreen='true'] .content{min-height:0;height:100%;padding:0;overflow:hidden}
+ .shell[data-pocket-fullscreen='true'] .osAppWindow{height:100%;min-height:0;max-width:none;margin:0;border-radius:0}
+ .shell[data-pocket-fullscreen='true'] .osWindowControls{display:flex;flex:none;margin:0;gap:0}
+ .shell[data-pocket-fullscreen='true'] .osWindowControls>button{display:grid;place-items:center;min-width:44px;min-height:44px}
+ .shell[data-pocket-fullscreen='true'] .osWindowName{min-width:0;flex:1}
+}
