@@ -180,3 +180,17 @@
  .root .recordMain small,.root .recordRight small{font-size:.75rem}
  .root[data-mobile-detail='true'] > :is(.toolbar,.filters){display:none}
 }
+
+/* Native record workspace: flat panes, intrinsic rows, shared semantic surfaces. */
+.root{border:0;border-radius:0;background:var(--os-surface,var(--md-sys-color-surface))}
+.root :is(.master,.detail){border-radius:0;box-shadow:none;background:transparent}
+.root .rows{gap:0;padding:0}
+.root .rows .record{margin:0;border:0;border-bottom:1px solid var(--os-line);border-radius:0!important;background:transparent;box-shadow:none;min-height:64px;height:auto}
+.root .paneHeading :is(h1,h2){font-size:1rem;letter-spacing:0}
+.root .detailActions button{border-radius:8px;min-height:44px}
+
+.root .toolbar,.root .filters{padding:8px 16px;gap:8px}
+.root .rows .recordSelected{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}
+.root .detailBody{gap:12px}
+.root .customer{border:0;border-bottom:1px solid var(--os-line);border-radius:0;background:transparent;padding:10px 0}
+.root :is(.topTabs button,.newButton,.primaryAction,.secondaryAction){border-radius:8px}

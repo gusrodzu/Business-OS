@@ -119,3 +119,7 @@
  .recordModalHeader,.drawerFooter,.drawer>.drawerBody{padding-inline:max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-right,0px))}
  .modalSectionHeader,.modalFormSection>header{padding:12px}
 }
+
+:global([data-os-surface-version='3']) .moduleHeader h1{font-size:1.125rem;line-height:1.4;letter-spacing:0;font-weight:650}
+:global([data-os-surface-version='3']) .moduleHeader .eyebrow{display:none}
+:global([data-os-surface-version='3']) .moduleHeader p{font-size:.75rem;line-height:1.4}

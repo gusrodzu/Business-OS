@@ -143,3 +143,29 @@
   .chevron{display:none}
   .headerActions button{flex:1 1 100%}
 }
+
+/* Native record workspace: flat panes, intrinsic rows, shared semantic surfaces. */
+.root{border:0;border-radius:0;background:var(--os-surface,var(--md-sys-color-surface))}
+.root :is(.master,.detail){border-radius:0;box-shadow:none;background:transparent}
+.root .rows{gap:0;padding:0}
+.root .rows .record{margin:0;border:0;border-bottom:1px solid var(--os-line);border-radius:0!important;background:transparent;box-shadow:none;min-height:64px;height:auto}
+.root .paneHeading :is(h1,h2){font-size:1rem;letter-spacing:0}
+.root .detailActions button{border-radius:8px;min-height:44px}
+
+.root .header{padding:8px 16px;gap:8px;border-bottom:1px solid var(--os-line)}
+.root .metrics{gap:0;padding:8px 16px}
+.root .metrics>div{padding:8px 10px;border:0;border-inline-end:1px solid var(--os-line);border-radius:0;background:transparent}
+.root .metrics>div:last-child{border-inline-end:0}
+.root .metrics strong{font-size:1rem}
+.root .statGrid{gap:0;border-block:1px solid var(--os-line)}
+.root .statGrid>div{padding:10px;border:0;border-radius:0;background:transparent}
+.root .statGrid strong{font-size:.875rem}
+@container os-app-content (max-width:650px){.root .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.root .header{padding-inline:12px}}
+
+.root .title h1{font-size:1.125rem;letter-spacing:0}
+.root .controls{padding:8px 16px}
+.root .rows .selectedRecord{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}
+.root .detailBody{gap:12px}
+.root .productOverview{border:0;border-bottom:1px solid var(--os-line);border-radius:0;background:transparent;padding:10px 0}
+.root .valuation{border:0;border-top:1px solid var(--os-line);border-radius:0}
+.root .headerActions button,.root .warehouseFilter select{border-radius:8px}
