@@ -47,7 +47,7 @@ export function Drawer({open,onClose,title,children,footer,side='right'}) {
 
   if (!open) return null;
   return createPortal(
-    <div className={styles.layer}>
+    <div className={styles.layer} data-haibu-modal-focus="true">
       <button type="button" className={styles.scrim} aria-label="Cerrar panel" onClick={onClose}/>
       <aside ref={ref} tabIndex={-1} className={`${styles.drawer} ${side === 'left' ? styles.left : ''}`} data-ws-window-kind="detail" role="dialog" aria-modal="true" aria-label={title || 'Panel lateral'}>
         <header data-ws-region="header">
