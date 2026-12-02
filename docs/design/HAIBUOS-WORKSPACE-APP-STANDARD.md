@@ -142,3 +142,6 @@ All viewport widths share the mounted window registry and close guards. At 761â€
 
 ## Contextual icon semantics
 Use explicit route-to-icon mappings for route-owned rails; local view rails retain their own semantic icons. Do not use repeated generic document glyphs for unrelated financial or HR actions. Use consistent 22px monochrome glyphs and accessible labels; app launcher artwork remains unchanged. Wide contextual rails stretch with the workspace. Audit local views and all viewport sizes separately.
+
+## Matte window chrome
+Application titlebars must be opaque solid graphite (system Canvas in forced colors), with no gradients, gloss, inset shadows, blur or decorative pseudo-elements at any viewport or window state. Preserve external window elevation and accessible focus indicators. Verify computed styles and screenshots in floating, snapped and maximized windows.
