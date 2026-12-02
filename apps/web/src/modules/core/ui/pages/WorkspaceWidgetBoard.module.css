@@ -525,3 +525,30 @@ button.activityRow:hover{color:#344f82}
  .studio .panel[data-editing='true']{padding-bottom:56px}
  .studio .panel[data-widget-size='expanded'] .quickGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Native widget density. Maintain DOM order and explicit size preferences. */
+.studio .board{gap:12px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.studio .board>.panel{padding:12px;gap:8px;border-radius:12px;box-shadow:0 4px 14px rgb(0 0 0 / 10%);background:#fff;color:#17191d}
+.studio .board>.panel[data-widget-size='compact']{grid-column:span 3}
+.studio .board>.panel[data-widget-size='medium']{grid-column:span 6}
+.studio .board>.panel[data-widget-size='expanded']{grid-column:1/-1;padding:16px}
+.studio .panel .heading{padding-bottom:4px;gap:6px}
+.studio .panel .headingTitle h2{font-size:.875rem;letter-spacing:0}
+.studio .panel .widgetBody{gap:8px}
+.studio .panel .metric{background:transparent;border:0;border-radius:0;padding:6px 8px;border-inline-end:1px solid #e5e7eb}
+.studio .panel .metric:last-child{border-inline-end:0}
+.studio .panel .metric strong{font-size:1.5rem}
+.studio .panel .sparkline{height:76px;max-height:76px}
+.studio .panel .wallpaperPreview{height:96px;min-height:96px;border-radius:8px}
+.studio .panel[data-widget-size='expanded'] .wallpaperPreview{height:160px}
+.studio .panel .quickGrid button{border-radius:8px;min-height:44px;padding:8px;overflow-wrap:anywhere}
+.studio .panel .activityRow{min-height:36px;padding:6px 0}
+.studio .panel .textAction{padding:4px 0}
+.studio .panel[data-editing='true']{padding-bottom:56px}
+.studio .studioToolbar{justify-content:flex-end}
+.studio .editButton,.studio .resetButton{border-radius:8px;min-height:44px}
+:global([data-theme='dark']) .studio .board>.panel{background:#22252b;color:#f5f7fa;border-color:#363b44}
+:global([data-theme='dark']) .studio .panel .metric{background:transparent;border-color:#363b44}
+@container(max-width:1100px){.studio .board>.panel[data-widget-size='compact']{grid-column:span 6}}
+@container(max-width:570px){.studio .board>.panel[data-widget-size]{grid-column:1/-1}}
+@container(max-width:300px){.studio .panel .quickGrid,.studio .panel .metrics{grid-template-columns:minmax(0,1fr)}.studio .panel .metric{border-inline-end:0}.studio .panel .trendTitle{flex-wrap:wrap}}
