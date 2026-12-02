@@ -922,3 +922,9 @@
  .page .calendarCard [data-calendar-event-card="month"]>span{display:none}
 }
 @media(forced-colors:active){.page .calendarCard [data-calendar-event-card]{--event-accent:Highlight;background:Canvas!important;color:CanvasText!important;border:1px solid CanvasText!important;border-inline-start:3px solid Highlight!important}.page .calendarCard [data-calendar-event-card]>:is(strong,span,small){color:CanvasText}}
+
+/* HaibuOS local window containment. */
+.page{min-width:0;max-width:100%}
+.page>*{min-width:0}
+.toolbar{min-width:0;flex-wrap:wrap;gap:12px}
+.headerActions{min-width:0;flex-wrap:wrap;gap:12px}
