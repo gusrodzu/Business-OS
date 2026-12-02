@@ -51,3 +51,11 @@
 .appNavigationWorkspace[data-has-app-rail=true]{padding-block:var(--ws-window-gutter,12px)}
 .appNavigationWorkspace[data-has-app-rail=true]>.body:not([data-messenger-workspace='true']){padding-block:0}
 @container os-surface (max-width:760px){.appNavigationWorkspace[data-has-app-rail=true]{padding-block:8px}}
+
+@media(max-width:760px){
+ :global([data-pocket-os='true']) .surface[data-os-surface-version='3']{height:100%;min-height:0}
+ :global([data-pocket-os='true']) .appNavigationWorkspace[data-has-app-rail=true]{flex-direction:column;gap:0;padding:0;min-height:0}
+ :global([data-pocket-os='true']) .appNavigationWorkspace[data-has-app-rail=true]>.body{flex:1 1 0;min-height:0;overflow:auto}
+ :global([data-pocket-os='true']) .appNavigationWorkspace[data-has-app-rail=true]>:global([data-app-navigation-rail]){flex:0 0 auto;order:99}
+ :global([data-pocket-os='true']) .surface[data-os-surface-version='3'] .body:not([data-messenger-workspace='true']){overflow:auto}
+}
