@@ -178,3 +178,8 @@ Compact local headers and direct KPI strips in purchase orders, goods receipts, 
 
 ### Native operational workspace migration
 Projects, Production, Marketing, POS and Reports adopt compact local header and KPI hierarchy while preserving specialized boards, catalog/cart and charts. Settings uses compact category context and flat preference rows. AutomotiveWorkshopDemo retains explicit offline simulated-data disclosure and local-only operations; this is not a production workshop module. Visual, responsive, build and functional verification remain pending.
+
+
+### Productivity and communication density
+Compact calendar statistics without suppressing alert emphasis; preserve event geometry. Messenger live/demo uses flat conversation rows and 44px controls. Tasks retain selected filters; approvals retain decisions and status. Directory remains explicitly unavailable until its authorized data service exists. Notification center remains a system utility, not an application window. Browser and functional QA pending.
+
