@@ -380,3 +380,15 @@
  .kanban{grid-auto-columns:minmax(220px,80%);max-width:100%}.column{min-height:320px}
 }
 @container os-app-content (max-width:440px){.financeNumbers,.progressStats,.costTotals{grid-template-columns:minmax(0,1fr)}.headerActions{width:100%}.headerActions>*{flex:1 1 auto;max-width:100%}}
+
+/* Native operational workspace: compact hierarchy, preserve specialized layout. */
+:global([data-os-surface-version='3']) .page .pageHeader{padding-block:8px;gap:8px;flex-wrap:wrap}
+:global([data-os-surface-version='3']) .page .pageHeader h1{font-size:1.125rem;line-height:1.4;letter-spacing:0;font-weight:650}
+:global([data-os-surface-version='3']) .page .pageHeader .eyebrow{display:none}
+:global([data-os-surface-version='3']) .page .pageHeader p{font-size:.75rem;line-height:1.4;margin-block:2px}
+:global([data-os-surface-version='3']) .page .headerActions{gap:8px;flex-wrap:wrap;min-width:0}
+:global([data-os-surface-version='3']) .page :global([data-kpi-card='true']){min-height:0;min-width:0;box-shadow:none}
+:global([data-os-surface-version='3']) .page :global([data-kpi-card='true']) strong{font-size:1rem;overflow-wrap:anywhere}
+:global([data-os-surface-version='3']) .page .kpis{gap:0;border-block:1px solid var(--ws-line,var(--md-sys-color-outline-variant))}
+:global([data-os-surface-version='3']) .page .kpis > :global([data-kpi-card='true']){padding:10px 12px;border:0;border-radius:0;background:transparent;border-inline-end:1px solid var(--ws-line,var(--md-sys-color-outline-variant))}
+@container os-app-content (max-width:440px){:global([data-os-surface-version='3']) .page .kpis > :global([data-kpi-card='true']){border-inline-end:0;border-bottom:1px solid var(--ws-line,var(--md-sys-color-outline-variant))}}
