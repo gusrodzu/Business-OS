@@ -6,7 +6,7 @@ export const SYSTEM_DOCK_APPS = Object.freeze([
   {key:'messages',label:'Mensajes',to:'/mensajes'},
   {key:'approvals',label:'Aprobaciones',to:'/aprobaciones'},
   {key:'directory',label:'Directorio',to:'/directorio'},
-  {key:'settings',label:'Administración',to:'/configuracion'},
+  {key:'settings',label:'Configuración',to:'/configuracion'},
 ].map(item=>Object.freeze(item)));
 
 export const SYSTEM_DOCK_KEYS = new Set(SYSTEM_DOCK_APPS.map(item=>item.key));
