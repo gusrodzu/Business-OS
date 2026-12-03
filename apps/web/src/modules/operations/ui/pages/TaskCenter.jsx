@@ -183,7 +183,7 @@ export default function TaskCenter() {
     <section className={styles.workspace} aria-label={viewLabels[view]}>
       <header className={styles.workspaceHead}>
         <div><span className={styles.workspaceEyebrow}>CENTRO DE TAREAS</span><h2>{viewLabels[view]}</h2><p role="status" data-task-result-count={filtered.length}>{filtered.length} {filtered.length===1?'tarea':'tareas'}{query.trim()?' de '+counts[view]+' en esta vista':' en esta vista'}</p></div>
-        
+        <Button variant="secondary" icon={RefreshCw} disabled={loading||saving} onClick={load}>{loading?'Actualizando…':'Actualizar'}</Button>
       </header>
       <div className={styles.inboxToolbar}>
         <FilterBar query={query} onQueryChange={setQuery} placeholder="Buscar por folio, tarea o proceso…"/>
@@ -204,7 +204,7 @@ export default function TaskCenter() {
     </section>
     </div></div></div>
 
-    <OSAppActionBar summary={<><span>{filtered.length} tareas en esta vista</span><span>{counts.approvals} aprobaciones</span><span>{stockTasks.length} alertas</span></>} action={{label:loading?'Actualizando…':'Actualizar',Icon:RefreshCw,onClick:load,disabled:loading||saving}}/>
+    <OSAppActionBar summary={<><span>{filtered.length} tareas en esta vista</span><span>{counts.approvals} aprobaciones</span><span>{stockTasks.length} alertas</span></>} action={counts.approvals>0&&view!=='approvals'?{label:'Revisar aprobaciones',Icon:ShieldCheck,onClick:()=>selectView('approvals'),disabled:loading||saving}:undefined}/>
 
     <EntityDrawer
       open={Boolean(selected)}
