@@ -44,3 +44,29 @@
 :global([data-os-surface-version='3']) .eyebrow{display:none}
 :global([data-os-surface-version='3']) .title{font-size:1.125rem;line-height:1.4;letter-spacing:0;max-width:none;font-weight:650}
 :global([data-os-surface-version='3']) .description{font-size:.75rem;line-height:1.4}
+
+/* Anna 2026: shared Pocket app header, not desktop or OS chrome. */
+@media(max-width:760px) and (forced-colors:none){
+  :global([data-pocket-os='true'][data-os-app='true']) .header{
+    --anna-header-ink:#142b46;--anna-header-muted:#48617b;--anna-header-line:#bdcfe2;
+    align-items:stretch;flex-direction:column;gap:10px;
+    padding-block:8px 12px;border-block-end:1px solid var(--anna-header-line);
+  }
+  :global(html[data-theme='dark'] [data-pocket-os='true'][data-os-app='true']) .header{
+    --anna-header-ink:#f3f8ff;--anna-header-muted:#c0d2e6;--anna-header-line:#38546e;
+  }
+  :global([data-pocket-os='true'][data-os-app='true']) .header .copy{gap:4px}
+  :global([data-pocket-os='true'][data-os-app='true']) .header .title{
+    color:var(--anna-header-ink);font-size:1.125rem;line-height:1.35;
+    font-weight:700;max-width:100%;text-wrap:wrap;
+  }
+  :global([data-pocket-os='true'][data-os-app='true']) .header .description{
+    color:var(--anna-header-muted);font-size:.8125rem;line-height:1.45;
+  }
+  :global([data-pocket-os='true'][data-os-app='true']) .header .actions{
+    width:100%;justify-content:flex-start;align-items:stretch;gap:8px;
+  }
+  :global([data-pocket-os='true'][data-os-app='true']) .header .actions>*{
+    min-width:0;max-width:100%;min-height:44px;
+  }
+}
