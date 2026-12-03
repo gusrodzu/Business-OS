@@ -27,3 +27,17 @@
  :global([data-pocket-os='true'][data-os-app='true']) .control{min-height:max(44px,var(--workspace-touch-target,44px))}
  :global([data-pocket-os='true'][data-os-app='true']) .control input:not([type='checkbox']):not([type='radio']):not([type='range']){font-size:16px!important;min-height:44px!important;box-sizing:border-box}
 }
+
+/* Anna 2026 — Pocket form fields; preserve native controls and semantic errors. */
+@media(max-width:760px) and (forced-colors:none){
+ :global([data-pocket-os='true'][data-os-app='true']) .field{--anna-field-surface:#f7fbff;--anna-field-line:#7894b0;--anna-field-ink:#142b46;--anna-field-muted:#48617b;--anna-field-focus:#185a96;color-scheme:light}
+ :global(html[data-theme='dark'] [data-pocket-os='true'][data-os-app='true']) .field{--anna-field-surface:#102841;--anna-field-line:#7894b0;--anna-field-ink:#f3f8ff;--anna-field-muted:#c0d2e6;--anna-field-focus:#83c8ff;color-scheme:dark}
+ :global([data-pocket-os='true'][data-os-app='true']) .field .label{color:var(--anna-field-ink)}
+ :global([data-pocket-os='true'][data-os-app='true']) .field .hint{color:var(--anna-field-muted)}
+ :global([data-pocket-os='true'][data-os-app='true']) .field .control{background:var(--anna-field-surface);border-color:var(--anna-field-line);border-radius:10px;color:var(--anna-field-ink)}
+ :global([data-pocket-os='true'][data-os-app='true']) .field .control input{color:var(--anna-field-ink)}
+ :global([data-pocket-os='true'][data-os-app='true']) .field .control:focus-within{border-color:var(--anna-field-focus);outline:2px solid var(--anna-field-focus);outline-offset:2px;box-shadow:none}
+ :global([data-pocket-os='true'][data-os-app='true']) .field .control.hasError{border-color:var(--md-sys-color-error)}
+ :global([data-pocket-os='true'][data-os-app='true']) .field .control.hasError:focus-within{outline-color:var(--md-sys-color-error);border-color:var(--md-sys-color-error)}
+ :global([data-pocket-os='true'][data-os-app='true']) .field .control input::placeholder{color:var(--anna-field-muted);opacity:1}
+}
