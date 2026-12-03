@@ -1205,6 +1205,8 @@ try{
         return {
           width:innerWidth,route:location.pathname,
           pageGap:parseFloat(pageStyle.rowGap),
+          expectedGap:parseFloat(pageStyle.getPropertyValue('--os-content-gap')),
+          nativeSurface:Boolean(page.closest('[data-os-surface-version="3"]')),
           pageWidth:Math.round(page.getBoundingClientRect().width),
           mainWidth:Math.round(main.getBoundingClientRect().width),
           horizontalOverflow:Math.round(document.documentElement.scrollWidth-innerWidth),
@@ -1212,7 +1214,7 @@ try{
           windowPadding
         };
       })()`);
-      if(space.error || !Number.isFinite(space.pageGap) || space.pageGap<14
+      if(space.error || !Number.isFinite(space.pageGap) || (space.nativeSurface ? (!Number.isFinite(space.expectedGap)||Math.abs(space.pageGap-space.expectedGap)>1||![12,16].includes(space.expectedGap)) : space.pageGap<14)
          || (width>=1181?space.windowPadding<10:space.mainPadding<10)
          || space.pageWidth>space.mainWidth+4
          || space.horizontalOverflow>3){
