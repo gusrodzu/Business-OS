@@ -183,3 +183,14 @@ Projects, Production, Marketing, POS and Reports adopt compact local header and 
 ### Productivity and communication density
 Compact calendar statistics without suppressing alert emphasis; preserve event geometry. Messenger live/demo uses flat conversation rows and 44px controls. Tasks retain selected filters; approvals retain decisions and status. Directory remains explicitly unavailable until its authorized data service exists. Notification center remains a system utility, not an application window. Browser and functional QA pending.
 
+
+## Pocket OS — Anna 2026 visual direction (approved v1)
+
+Pocket OS evolves the approved Symbian Anna inspiration into a 2026 mobile workspace: matte HaibuOS artwork, direct navigation, compact rows, deep navy surfaces in dark mode, clear blue selection states and a readable light counterpart. This is a mobile presentation contract, not a new business application or a replacement for Desktop OS.
+
+- Home remains a widget dashboard; no full app grid. Keep personalization and real data.
+- The phone app drawer is a searchable, categorized vertical list with official icons, text and existing directional affordances. Preserve entitlement checks, favorites, recents and native dialog behavior.
+- Retain exactly five existing dock actions and Apps in position three. Explicit fullscreen, modal and keyboard behavior retain their established contracts; do not replace working actions with conceptual mockup labels.
+- App headers, contextual navigation, cards, lists, dialogs and notifications should adopt the same visual language in subsequent scoped changes. Do not duplicate OS chrome or the local rail. Red/white notification counts remain unchanged.
+- Preserve light/dark, high contrast, focus, touch targets, safe areas and measured fold clearance. Unreported folds use the existing fallback. Tablets and wider foldable layouts must be validated separately, not assumed from a phone mockup.
+- V1 initial implementation: mobile drawer list and palette, dock color treatment (max-width 760px). Home/app interiors and full visual/functional verification remain pending.
