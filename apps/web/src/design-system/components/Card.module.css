@@ -27,3 +27,19 @@
  :global([data-pocket-os='true'][data-os-app='true']) .md{padding:14px}
  :global([data-pocket-os='true'][data-os-app='true']) .lg{padding:16px}
 }
+
+/* Anna 2026: Pocket app surfaces only; retain variant semantics and overflow. */
+@media(max-width:760px) and (forced-colors:none){
+ :global([data-pocket-os='true'][data-os-app='true']) .card{
+   --anna-card-panel:#f7fbff;--anna-card-soft:#eaf2fc;--anna-card-line:#bdcfe2;
+   --anna-card-ink:#142b46;color:var(--anna-card-ink);border-radius:14px;
+ }
+ :global(html[data-theme='dark'] [data-pocket-os='true'][data-os-app='true']) .card{
+   --anna-card-panel:#102841;--anna-card-soft:#15314c;--anna-card-line:#38546e;--anna-card-ink:#f3f8ff;
+ }
+ :global([data-pocket-os='true'][data-os-app='true']) .card:is(.elevated,.outlined){
+   background:var(--anna-card-panel);border-color:var(--anna-card-line);
+ }
+ :global([data-pocket-os='true'][data-os-app='true']) .card.filled{background:var(--anna-card-soft)}
+ :global([data-pocket-os='true'][data-os-app='true']) .card.elevated{box-shadow:0 1px 2px rgb(0 0 0 / 8%)}
+}
