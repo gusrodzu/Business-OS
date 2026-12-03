@@ -380,3 +380,19 @@
 .page>*{min-width:0}
 
 .page [data-task-center] .taskSidebar .summaryGrid{gap:0}.page [data-task-center] .taskSidebar .summaryGrid>button{min-height:48px;border-radius:0;box-shadow:none;transform:none}.page [data-task-center] .taskSidebar .summaryGrid>button strong{font-size:1rem}.page [data-task-center] .taskSidebar .summaryGrid>button[aria-pressed='true']{border-color:var(--task-selected)}
+
+/* Persistent task chrome: only the records scroll in the bounded window. */
+:global([data-os-app-surface]) .page[data-ux-v19='task-center']{display:flex;flex-direction:column;height:100%;min-height:0;box-sizing:border-box;gap:var(--os-content-gap,16px);overflow:hidden}
+.page[data-ux-v19='task-center'] .navigationWorkspace{flex:1 1 0;min-height:0;grid-template-rows:minmax(0,1fr)}
+.page[data-ux-v19='task-center'] .navigationContent{min-height:0;overflow:hidden}
+.page[data-ux-v19='task-center'] [data-task-center].taskLayout{height:100%;min-height:0;grid-template-rows:minmax(0,1fr)}
+.page[data-ux-v19='task-center'] [data-task-center] .workspace{display:flex;flex-direction:column;min-height:0}
+.page[data-ux-v19='task-center'] [data-task-center] .workspace>*{flex-shrink:0}
+.page[data-ux-v19='task-center'] [data-task-center] .taskList{flex:1 1 0;min-height:0;overflow:auto;overscroll-behavior:contain}
+.page[data-ux-v19='task-center'] [data-task-center] .taskSidebar{min-height:0;overflow:auto}
+.page[data-ux-v19='task-center'] > :global([data-os-action-bar]){flex:0 0 auto}
+@container os-app-content (max-width:760px){
+ .page[data-ux-v19='task-center'] .navigationWorkspace{display:flex;flex-direction:column}
+ .page[data-ux-v19='task-center'] .navigationContent{flex:1 1 0}
+ .page[data-ux-v19='task-center'] .navigationWorkspace>:global([data-app-navigation-rail]){flex:0 0 auto;position:static}
+}
