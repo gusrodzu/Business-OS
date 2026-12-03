@@ -126,7 +126,6 @@ export default function AppShell() {
     globalThis.window.addEventListener('business-os:open-messenger-chat',openConversation);
     return ()=>globalThis.window.removeEventListener('business-os:open-messenger-chat',openConversation);
   },[desktopOS,windowManager.openChild]);
-  const [windowMaximized, setWindowMaximized] = useState(false);
   const [pocketSwitcherScope,setPocketSwitcherScope]=useState(null);
   const [wallpaperStudioOpen, setWallpaperStudioOpen] = useState(false);
   const [appsOpen, setAppsOpen] = useState(false);
@@ -373,7 +372,7 @@ export default function AppShell() {
         </div>
       </div>
 
-      {(!pocketAppFullscreen && !foregroundWindow?.maximized && (osApplication || osScreen === 'home' || pocketOS)) ? <OSDock onOpenApps={openOSApps} appsOpen={appsOpen} mobileAppsOpen={appsPhoneOpen}
+      {(!pocketAppFullscreen && (osApplication || osScreen === 'home' || pocketOS)) ? <OSDock onOpenApps={openOSApps} appsOpen={appsOpen} mobileAppsOpen={appsPhoneOpen}
         runningWindows={windowManager.windows}
         activeWindowKey={windowManager.activeKey}
         onActivateWindow={windowManager.focus}
