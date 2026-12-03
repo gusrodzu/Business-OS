@@ -148,3 +148,19 @@ test('Pocket OS opens the complete app catalog from the center dock action, not 
   assert.match(shell, /<WorkspaceOSAppDrawer open=\{appsPhoneOpen\}/);
   assert.match(drawer, /<WorkspaceAppShelf variant="drawer" includeSystemApps onLaunch=\{onClose\}/);
 });
+
+test('Anna 2026 Pocket Home retains live clock, official shortcut artwork and widget-only layout', () => {
+  const home = read('apps/web/src/modules/core/ui/pages/WorkspacePocketHome.jsx');
+  const css = read('apps/web/src/modules/core/ui/pages/WorkspacePocketHome.module.css');
+  assert.match(home, /useState\(\(\) => new Date\(\)\)/);
+  assert.ok(home.includes('window.clearInterval(timer)'));
+  assert.ok(home.includes('window.removeEventListener(\'focus\', refresh)'));
+  for (const key of ['agenda', 'tasks', 'settings']) {
+    assert.ok(home.includes('<OSSystemAppIcon appKey="' + key + '"'));
+  }
+  assert.doesNotMatch(home, /WorkspaceAppShelf/);
+  assert.ok(home.includes('metrics.slice(0, 2)'));
+  assert.ok(css.includes('@media(max-width:760px) and (forced-colors:none)'));
+  assert.ok(css.includes("--anna-home-panel:#102841"));
+  assert.ok(css.includes("--anna-home-panel:#f7fbff"));
+});
