@@ -194,3 +194,10 @@ Pocket OS evolves the approved Symbian Anna inspiration into a 2026 mobile works
 - App headers, contextual navigation, cards, lists, dialogs and notifications should adopt the same visual language in subsequent scoped changes. Do not duplicate OS chrome or the local rail. Red/white notification counts remain unchanged.
 - Preserve light/dark, high contrast, focus, touch targets, safe areas and measured fold clearance. Unreported folds use the existing fallback. Tablets and wider foldable layouts must be validated separately, not assumed from a phone mockup.
 - V1 initial implementation: mobile drawer list and palette, dock color treatment (max-width 760px). Home/app interiors and full visual/functional verification remain pending.
+
+
+## Shell scroll containment — mandatory across Desktop, Pocket and Hub OS
+- Regression 2026-12-03: Pocket home Demo Local screenshot shows header/search covering upper widgets, dock covering lower content, critical-stock label overflow and excessive card radii. Root cause and fix remain unverified.
+- Reserve actual layout space for persistent chrome and safe-area insets; the scroll owner must expose the first and last widget and focused controls without obstruction. Compact demo identity without removing actions or simulated-data disclosure. Use intrinsic widget height, min-width:0, wrapping and shared moderate radii; do not clip business labels or values.
+- Verify independent content bounding boxes and hit targets against visible scroll bounds at start/end and after keyboard focus. Intentional modal overlays are exempt only while focus and dismissal remain accessible. Test 320/360/390/430 CSS px, landscape, 200% zoom, narrow/split desktop, tablet/passport and verified fold segments, both themes. Record screenshots, viewport, route, scroll state and actual versus simulated device. No PASS if content is obscured, clipped or inaccessible.
+- Coverage: Pocket home pending; Desktop home and Hub shell pending; inventory catalog remains pending. This documentation does not implement or certify a fix. P0 runtime and security retain precedence.
