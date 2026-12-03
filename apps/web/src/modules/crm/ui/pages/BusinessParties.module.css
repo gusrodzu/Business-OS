@@ -172,7 +172,7 @@
 .search input{min-width:0}
 
 /* Native HaibuOS commercial workspace — preserve specialized views. */
-:global([data-os-surface-version='3']) .page{gap:12px;grid-template-columns:minmax(0,1fr)}
+:global([data-os-surface-version='3']) .page{gap:var(--os-content-gap,16px);grid-template-columns:minmax(0,1fr)}
 :global([data-os-surface-version='3']) .page .header{padding-block:8px;gap:8px;align-items:center}
 :global([data-os-surface-version='3']) .page .header h1{font-size:1.125rem!important;margin:0!important;letter-spacing:0}
 :global([data-os-surface-version='3']) .page .toolbar{padding:8px 12px;gap:8px;flex-wrap:wrap;border-radius:0;box-shadow:none}
