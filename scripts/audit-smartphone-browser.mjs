@@ -1177,6 +1177,30 @@ try{
     }
   }
 
+  // Tasks: prevent collapsed workspace, compressed rows and moving action bar.
+  for(const [width,height] of [[1440,900],[1440,600],[390,844],[320,568]]){
+    await cdp.send('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<760});
+    await cdp.send('Page.navigate',{url:origin+'/tareas'});
+    await until(()=>cdp.run("Boolean(document.querySelector('[data-task-record]')&&document.querySelector('[data-os-action-bar]'))"),{label:'Tasks persistent chrome '+width+'x'+height});
+    const geometry=await cdp.run(`(()=>{
+      const page=document.querySelector('[data-ux-v19="task-center"]');
+      const bar=page.querySelector('[data-os-action-bar]');
+      const rows=[...page.querySelectorAll('[data-task-record]')];
+      const list=rows[0].parentElement;
+      const before=bar.getBoundingClientRect();
+      const listRect=list.getBoundingClientRect();
+      const original=list.scrollTop;
+      list.scrollTop=list.scrollHeight;
+      const after=bar.getBoundingClientRect();
+      list.scrollTop=original;
+      return {width:innerWidth,height:innerHeight,rows:rows.length,listHeight:listRect.height,barTop:before.top,barBottom:before.bottom,barHeight:before.height,stable:Math.abs(before.top-after.top)<=1,nonOverlap:listRect.bottom<=before.top+2,recordsFit:rows.every(r=>r.getBoundingClientRect().height>=75&&r.scrollHeight<=r.clientHeight+2&&r.scrollWidth<=r.clientWidth+2),refreshAbove:[...page.querySelectorAll('button')].some(b=>b.textContent.trim()==='Actualizar'&&!bar.contains(b))};
+    })()`);
+    const shot=await cdp.send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+    await writeFile(path.join(outDir,'tasks-chrome-'+width+'x'+height+'.png'),Buffer.from(shot.data,'base64'));
+    console.log('Tasks persistent chrome: '+JSON.stringify(geometry));
+    if(geometry.listHeight<44||geometry.barHeight<1||geometry.barTop<0||geometry.barBottom>height+2||!geometry.stable||!geometry.nonOverlap||!geometry.recordsFit||!geometry.refreshAbove)throw Error('Tasks geometry regression '+JSON.stringify(geometry));
+  }
+
   // Reference-image regression: measure page rhythm in the five workflows
   // at a smartphone width and a desktop width, not only on the home screen.
   const moduleSpacing=[];
