@@ -30,3 +30,24 @@
  :global([data-pocket-os='true'][data-os-app='true']) .frame th{white-space:normal;overflow-wrap:normal}
  :global([data-pocket-os='true'][data-os-app='true']) .frame td{overflow-wrap:normal}
 }
+
+/* Anna 2026: readable Pocket data surfaces; preserve columns and scroll behavior. */
+@media(max-width:760px) and (forced-colors:none){
+ :global([data-pocket-os='true'][data-os-app='true']) .frame{
+   --anna-table-panel:#f7fbff;--anna-table-soft:#eaf2fc;--anna-table-line:#bdcfe2;
+   --anna-table-ink:#142b46;--anna-table-muted:#48617b;--anna-table-focus:#185a96;--anna-table-hover:#dceafa;
+   background:var(--anna-table-panel);border-color:var(--anna-table-line);border-radius:14px;
+ }
+ :global(html[data-theme='dark'] [data-pocket-os='true'][data-os-app='true']) .frame{
+   --anna-table-panel:#102841;--anna-table-soft:#15314c;--anna-table-line:#38546e;
+   --anna-table-ink:#f3f8ff;--anna-table-muted:#c0d2e6;--anna-table-focus:#83c8ff;--anna-table-hover:#204766;
+ }
+ :global([data-pocket-os='true'][data-os-app='true']) .frame table{color:var(--anna-table-ink)}
+ :global([data-pocket-os='true'][data-os-app='true']) .frame th{
+   background:var(--anna-table-soft);color:var(--anna-table-muted);border-bottom-color:var(--anna-table-line);
+ }
+ :global([data-pocket-os='true'][data-os-app='true']) .frame td{border-bottom-color:var(--anna-table-line)}
+ :global([data-pocket-os='true'][data-os-app='true']) .frame tbody tr:hover td{background:var(--anna-table-hover)}
+ :global([data-pocket-os='true'][data-os-app='true']) .frame .scroller:focus-visible,
+ :global([data-pocket-os='true'][data-os-app='true']) .frame :is(a,button,input,select,[tabindex]):focus-visible{outline-color:var(--anna-table-focus)}
+}
