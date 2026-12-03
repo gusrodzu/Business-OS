@@ -1474,3 +1474,39 @@
   text-wrap:balance;overflow-wrap:anywhere;line-height:1.3;
   min-height:2.6em;
 }
+
+/* Anna 2026: one-column native-style app list, only in the phone drawer.
+   Preserve the actual app catalog, search, filters, favorites and artwork. */
+@media(max-width:760px){
+ :global(#workspace-os-app-drawer) .shelf.shelf[data-variant='drawer']{
+   --app-text:var(--anna-ink);--app-muted:var(--anna-muted);--app-surface:var(--anna-panel);
+   --app-soft:var(--anna-row);--app-hover:var(--anna-hover);--app-stroke:var(--anna-line);--app-focus:var(--anna-focus);
+   background:transparent;color:var(--app-text);padding:0;gap:10px;
+ }
+ :global(#workspace-os-app-drawer) .shelf.shelf[data-variant='drawer'] :is(.heading p,.count){color:var(--app-muted)}
+ :global(#workspace-os-app-drawer) .shelf.shelf[data-variant='drawer'] .drawerSearch{background:var(--app-soft);border-color:var(--app-stroke)}
+ :global(#workspace-os-app-drawer) .shelf.shelf[data-variant='drawer'] .drawerSearch input{color:var(--app-text)}
+ :global(#workspace-os-app-drawer) .shelf.shelf[data-variant='drawer'] .drawerSearch input::placeholder{color:var(--app-muted)}
+ :global(#workspace-os-app-drawer) .shelf.shelf[data-variant='drawer'] .category{border-radius:9px;background:var(--app-surface);color:var(--app-text);border-color:var(--app-stroke)}
+ :global(#workspace-os-app-drawer) .shelf.shelf[data-variant='drawer'] .category[aria-pressed='true']{background:var(--anna-selected);color:var(--anna-selected-ink);border-color:var(--anna-selected)}
+ :global(#workspace-os-app-drawer) .shelf.shelf[data-variant='drawer'] .apps{grid-template-columns:minmax(0,1fr);gap:6px}
+ :global(#workspace-os-app-drawer) .shelf.shelf[data-variant='drawer'] .apps .appTile .app{
+   display:grid;grid-template-columns:36px minmax(0,1fr) 18px;grid-template-rows:auto;
+   align-items:center;align-content:center;justify-items:start;min-height:54px;
+   padding:8px 11px;gap:12px;border:1px solid var(--app-stroke);border-radius:11px;
+   background:var(--app-soft);color:var(--app-text);text-align:start;
+ }
+ :global(#workspace-os-app-drawer) .shelf.shelf[data-variant='drawer'] .apps .appTile .app:hover{background:var(--app-hover);border-color:var(--app-stroke);transform:none}
+ :global(#workspace-os-app-drawer) .shelf.shelf[data-variant='drawer'] .apps .appTile .appIcon[data-os-app-icon]{
+   grid-column:1;grid-row:1;width:36px;height:36px;align-self:center;margin:0;
+ }
+ :global(#workspace-os-app-drawer) .shelf.shelf[data-variant='drawer'] .apps .appTile .appName[data-launcher-app-label]{
+   grid-column:2;grid-row:1;align-self:center;min-height:0;text-align:start;
+   text-wrap:wrap;font-size:.92rem;color:var(--app-text);font-weight:650;
+ }
+ :global(#workspace-os-app-drawer) .shelf.shelf[data-variant='drawer'] .apps .appTile .appArrow{
+   display:block;grid-column:3;grid-row:1;align-self:center;color:var(--app-muted);
+ }
+ :global(#workspace-os-app-drawer) .shelf.shelf[data-variant='drawer'] .quickAccess{grid-template-columns:minmax(0,1fr)}
+ :global(#workspace-os-app-drawer) .shelf.shelf[data-variant='drawer'] :is(button,a):focus-visible{outline:2px solid var(--app-focus);outline-offset:-2px}
+}
