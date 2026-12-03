@@ -220,7 +220,7 @@
 @container os-app-content (max-width:440px){:global([data-os-surface-version='3']) .page .metrics > :global([data-kpi-card='true']){border-inline-end:0;border-bottom:1px solid var(--ws-line,var(--md-sys-color-outline-variant))}}
 
 /* Native HaibuOS commercial workspace — preserve specialized views. */
-:global([data-os-surface-version='3']) .page{gap:12px;grid-template-columns:minmax(0,1fr)}
+:global([data-os-surface-version='3']) .page{gap:var(--os-content-gap,16px);grid-template-columns:minmax(0,1fr)}
 :global([data-os-surface-version='3']) .page .overviewGrid{gap:12px;min-width:0}
 :global([data-os-surface-version='3']) .page .cardHeader{padding:10px 12px;gap:8px;flex-wrap:wrap}
 :global([data-os-surface-version='3']) .page .cardHeader h2{font-size:1rem;margin:0}

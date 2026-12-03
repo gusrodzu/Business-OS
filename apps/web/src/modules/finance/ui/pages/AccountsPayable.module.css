@@ -212,7 +212,7 @@
 @container os-app-content (max-width:440px){:global([data-os-surface-version='3']) .page .metrics > :global([data-kpi-card='true']){border-inline-end:0;border-bottom:1px solid var(--ws-line,var(--md-sys-color-outline-variant))}}
 
 /* Native operational surfaces: preserve records and actions. */
-:global([data-os-surface-version='3']) .page{gap:12px;grid-template-columns:minmax(0,1fr)}
+:global([data-os-surface-version='3']) .page{gap:var(--os-content-gap,16px);grid-template-columns:minmax(0,1fr)}
 :global([data-os-surface-version='3']) .page .header h1{font-size:1.125rem!important;letter-spacing:0!important;margin:0!important;line-height:1.4!important}
 :global([data-os-surface-version='3']) .page .tableCard{border:0;border-radius:0;box-shadow:none;background:transparent}
 :global([data-os-surface-version='3']) .page .toolbar{min-height:0;padding:8px 12px;background:transparent}
