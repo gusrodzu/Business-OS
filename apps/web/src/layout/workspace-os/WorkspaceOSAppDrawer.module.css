@@ -75,3 +75,25 @@
    height:max(0px,calc(env(viewport-segment-height 0 0,100dvh) - var(--os-fold-crease-clearance,16px)));
  }
 }
+
+/* Pocket Anna 2026 v1 — mobile library, honoring the selected system theme. */
+@media(max-width:760px){
+ .drawer[id='workspace-os-app-drawer']{
+   --anna-bg:#eef4fc;--anna-panel:#fff;--anna-row:#f7fbff;--anna-hover:#dceafa;
+   --anna-ink:#142b46;--anna-muted:#48617b;--anna-line:#bdcfe2;
+   --anna-selected:#185a96;--anna-selected-ink:#fff;--anna-focus:#185a96;
+   background:var(--anna-bg)!important;color:var(--anna-ink)!important;
+ }
+ :global(html[data-theme='dark']) .drawer[id='workspace-os-app-drawer']{
+   --anna-bg:#071a30;--anna-panel:#102841;--anna-row:#15314c;--anna-hover:#204766;
+   --anna-ink:#f3f8ff;--anna-muted:#c0d2e6;--anna-line:#38546e;
+   --anna-selected:#83c8ff;--anna-selected-ink:#092540;--anna-focus:#83c8ff;
+ }
+ .drawer[id='workspace-os-app-drawer'] .surface{background:var(--anna-bg)!important;color:var(--anna-ink)!important}
+ .drawer[id='workspace-os-app-drawer'] .header{background:var(--anna-panel)!important;color:var(--anna-ink)!important;border-bottom-color:var(--anna-line)}
+ .drawer[id='workspace-os-app-drawer'] .brand h1{color:var(--anna-ink)!important}
+ .drawer[id='workspace-os-app-drawer'] :is(.eyebrow,.brandIcon){color:var(--anna-muted)!important}
+ .drawer[id='workspace-os-app-drawer'] .close{background:var(--anna-row)!important;color:var(--anna-ink)!important;border-color:var(--anna-line)!important}
+ .drawer[id='workspace-os-app-drawer'] .close:focus-visible{outline-color:var(--anna-focus)}
+ .drawer[id='workspace-os-app-drawer'] .scroll{padding-inline:max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-right,0px))}
+}
