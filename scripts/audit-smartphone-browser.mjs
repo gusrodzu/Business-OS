@@ -60,6 +60,38 @@ class CDP {
   send(method,params={}) {return Promise.race([new Promise((resolve,reject)=>{const id=this.nextId++;this.pending.set(id,{resolve,reject});this.socket.send(JSON.stringify({id,method,params}));}),timeout(15000,method)]);}
   async run(js){const r=await this.send('Runtime.evaluate',{expression:js,returnByValue:true,awaitPromise:true});if(r.exceptionDetails){const details=r.exceptionDetails;const exception=details.exception;const description=exception?.description||exception?.value||details.text||'Unknown browser exception';throw new Error('Browser evaluation failed: '+description+'; expression: '+js.slice(0,220));}return r.result?.value;}
 }
+
+// Read-only geometry diagnostics. Intentional scroll containers and ellipsis
+// are excluded; candidates require screenshot review, not automatic PASS.
+async function inspectOverlap(cdp){
+  return cdp.run(`(()=>{
+    const roots=[...document.querySelectorAll('[data-os-app-surface],dialog[open]')].filter(e=>e.getBoundingClientRect().width>0&&!e.closest('[inert],[aria-hidden="true"]'));
+    const findings=[];let checked=0;
+    const visible=e=>{const r=e.getBoundingClientRect(),s=getComputedStyle(e);return r.width>0&&r.height>0&&s.visibility!=='hidden'&&s.display!=='none'&&!e.closest('[inert],[aria-hidden="true"]')};
+    const identify=e=>({tag:e.tagName,classes:typeof e.className==='string'?e.className.slice(0,120):'',role:e.getAttribute('role')});
+    for(const root of roots){
+      for(const e of root.querySelectorAll('button,a,input,select,textarea,td,th,[data-os-record=true]')){
+        if(!visible(e))continue;
+        checked++;
+        const s=getComputedStyle(e);
+        if(e.clientWidth>0&&e.scrollWidth>e.clientWidth+3&&!['auto','scroll'].includes(s.overflowX)&&s.textOverflow!=='ellipsis'){
+          findings.push({kind:'horizontal-content',element:identify(e),excess:e.scrollWidth-e.clientWidth});
+        }
+      }
+      for(const row of root.querySelectorAll('[data-os-record=true],tr')){
+        if(!visible(row))continue;
+        const cells=[...row.children].filter(e=>visible(e)&&!['absolute','fixed'].includes(getComputedStyle(e).position));
+        for(let i=0;i<cells.length;i++)for(let j=i+1;j<cells.length;j++){
+          const a=cells[i].getBoundingClientRect(),b=cells[j].getBoundingClientRect();
+          const x=Math.min(a.right,b.right)-Math.max(a.left,b.left),y=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);
+          if(x>2&&y>2)findings.push({kind:'sibling-intersection',element:identify(row),first:identify(cells[i]),second:identify(cells[j]),width:Math.round(x),height:Math.round(y)});
+        }
+      }
+    }
+    return {roots:roots.length,checked,total:findings.length,candidates:findings.slice(0,40),status:!checked?'NOT_MEASURED':findings.length?'REVIEW':'NO_CANDIDATES'};
+  })()`);
+}
+
 await mkdir(outDir,{recursive:true});
 const chromeBinary = process.env.CHROME_BIN || 'google-chrome';
 const port = 20000 + (process.pid % 30000);
@@ -201,7 +233,8 @@ try{
       const shot=await cdp.send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
       const file=width+'-'+route.slug+'.png';
       await writeFile(path.join(outDir,file),Buffer.from(shot.data,'base64'));
-      const record={width,file,...data};
+      const overlap=await inspectOverlap(cdp);
+      const record={width,file,...data,overlap};
       report.push(record);
       console.log(JSON.stringify(record));
       if(!record.navVisible||record.dockActions!==5||record.dockOrder!=='home,search,apps,assistant,profile'||!record.appsCentered||!record.profileTarget||!record.dockFits||!record.clearanceFits||record.navHeight>68||record.smallTouch.length||record.offscreen.length||record.scrollWidth>width+3||record.errorVisible)
@@ -692,6 +725,7 @@ try{
   // Verify a centered application window, hidden legacy tool rail and no
   // horizontal clipping in both desktop widths.
   const desktopSpacing=[];
+  const overlapDesktop=[];
   await cdp.send('Emulation.setTouchEmulationEnabled',{enabled:false});
   for(const width of [1280,1440]){
     await cdp.send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
@@ -717,6 +751,7 @@ try{
           osApp:shell.getAttribute('data-os-app'),
           overflow:document.documentElement.scrollWidth-innerWidth};
       })()`);
+      overlapDesktop.push({width,route:route.url,...await inspectOverlap(cdp)});
       if(metrics.error||!metrics.windowVisible||!metrics.centered||!metrics.toolsHidden
         ||!metrics.wallpaperVisible||metrics.osApp!=='true'||metrics.overflow>3){
         throw Error('Desktop OS canvas and window geometry regression: '+JSON.stringify(metrics));
@@ -1208,7 +1243,7 @@ try{
       console.log('Module spacing: '+JSON.stringify(space));
     }
   }
-  await writeFile(path.join(outDir,'audit.json'),JSON.stringify({generatedAt:new Date().toISOString(),source:'local Vite build',screens:report,desktopSpacing,moduleSpacing,navigationJourneys},null,2));
+  await writeFile(path.join(outDir,'audit.json'),JSON.stringify({generatedAt:new Date().toISOString(),source:'local Vite build',screens:report,desktopSpacing,moduleSpacing,navigationJourneys,overlapDesktop},null,2));
   const failed=report.filter(r=>r.innerWidth!==r.width||r.scrollWidth>r.width+3||r.offscreen.length||r.smallTouch.length||!r.navVisible);
   console.log('Mobile browser audit: '+report.length+' screenshots at 320/360/390/430px. Screen-level findings: '+failed.length);
   // Audit is observational until human visual review has accepted screenshots.
