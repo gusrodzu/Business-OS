@@ -1,4 +1,6 @@
-import {ArrowRight, CalendarDays, CheckCircle2, ClipboardList, PackageX, Settings2} from 'lucide-react';
+import {ArrowRight, CalendarDays, ClipboardList, PackageX} from 'lucide-react';
+import {useEffect, useState} from 'react';
+import OSSystemAppIcon from '../../../../layout/os/OSSystemAppIcon';
 import {useNavigate} from 'react-router-dom';
 import styles from './WorkspacePocketHome.module.css';
 
@@ -9,9 +11,17 @@ export default function WorkspacePocketHome({
   formatMoney, onOpenWallpaperStudio, onOpenDashboard,
 }) {
   const navigate = useNavigate();
-  const hour = new Date().getHours();
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const refresh = () => setNow(new Date());
+    const timer = window.setInterval(refresh, 15000);
+    window.addEventListener('focus', refresh);
+    return () => { window.clearInterval(timer); window.removeEventListener('focus', refresh); };
+  }, []);
+  const hour = now.getHours();
   const greeting = hour < 12 ? 'Buenos días' : hour < 19 ? 'Buenas tardes' : 'Buenas noches';
-  const today = new Intl.DateTimeFormat('es-MX', {weekday: 'long', day: 'numeric', month: 'long'}).format(new Date());
+  const today = new Intl.DateTimeFormat('es-MX', {weekday: 'long', day: 'numeric', month: 'long'}).format(now);
+  const clock = new Intl.DateTimeFormat('es-MX', {hour: '2-digit', minute: '2-digit', hour12: false}).format(now);
   const pending = Number(data?.kpis?.pendingRequests) || 0;
   const critical = Number(data?.kpis?.criticalStock) || 0;
   const notices = Array.isArray(data?.notifications) ? data.notifications.slice(0, 2) : [];
@@ -20,7 +30,8 @@ export default function WorkspacePocketHome({
   return (
     <div className={styles.pocket} data-business-os-pocket-home="true" data-pocket-widget-home="true">
       <header className={styles.hero} data-pocket-hero="true">
-        <span className={styles.eyebrow}>HAIBUOS · POCKET WORKSPACE</span>
+        <span className={styles.eyebrow}>HAIBUOS · POCKET OS</span>
+        <time className={styles.clock} dateTime={now.toISOString()} aria-label={`Hora local: ${clock}`}>{clock}</time>
         <div className={styles.heroContent}>
           <h1>{greeting}, {firstName || 'bienvenido'}</h1>
           <div className={styles.heroMeta}>
@@ -32,13 +43,13 @@ export default function WorkspacePocketHome({
 
       <section className={styles.quickAccess} aria-label="Accesos rápidos de Pocket OS">
         <button type="button" onClick={() => navigate('/agenda')}>
-          <CalendarDays size={19} aria-hidden="true"/><span>Agenda</span>
+          <OSSystemAppIcon appKey="agenda" size={32}/><span>Agenda</span>
         </button>
         <button type="button" onClick={() => navigate('/tareas')}>
-          <CheckCircle2 size={19} aria-hidden="true"/><span>Tareas</span>
+          <OSSystemAppIcon appKey="tasks" size={32}/><span>Tareas</span>
         </button>
         <button type="button" onClick={onOpenWallpaperStudio} aria-label="Personalizar escritorio">
-          <Settings2 size={19} aria-hidden="true"/><span>Personalizar</span>
+          <OSSystemAppIcon appKey="settings" size={32}/><span>Personalizar</span>
         </button>
       </section>
 
