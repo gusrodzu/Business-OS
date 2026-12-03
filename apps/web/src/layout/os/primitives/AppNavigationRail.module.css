@@ -58,3 +58,28 @@
  @container app-navigation (min-width:761px){.layout>.rail{position:relative;top:auto;align-self:stretch;min-height:0;max-height:none}}
 }
 .rail .item svg{stroke-width:1.8}
+
+/* Anna 2026: app-local navigation, separate from the five-action system dock. */
+@media(max-width:760px) and (forced-colors:none){
+ :global([data-pocket-os='true']) .rail[data-app-navigation-rail]{
+  --anna-rail-surface:#f7fbff;--anna-rail-ink:#142b46;--anna-rail-line:#bdcfe2;
+  --anna-rail-selected:#dceafa;--anna-rail-accent:#185a96;
+  background:var(--anna-rail-surface);color:var(--anna-rail-ink);
+  border-top-color:var(--anna-rail-line);
+  scroll-padding-inline:8px;
+ }
+ :global(html[data-theme='dark'] [data-pocket-os='true']) .rail[data-app-navigation-rail]{
+  --anna-rail-surface:#102841;--anna-rail-ink:#f3f8ff;--anna-rail-line:#38546e;
+  --anna-rail-selected:#204766;--anna-rail-accent:#83c8ff;
+ }
+ :global([data-pocket-os='true']) .rail[data-app-navigation-rail] .item[data-app-navigation-item]{
+  color:var(--anna-rail-ink)!important;
+ }
+ :global([data-pocket-os='true']) .rail[data-app-navigation-rail] .item[data-app-navigation-item]:is([aria-pressed=true],[aria-current=page]){
+  background:var(--anna-rail-selected)!important;color:var(--anna-rail-accent)!important;
+  border-top-color:var(--anna-rail-accent)!important;
+ }
+ :global([data-pocket-os='true']) .rail[data-app-navigation-rail] .item[data-app-navigation-item]:focus-visible{
+  outline-color:var(--anna-rail-accent)!important;
+ }
+}
