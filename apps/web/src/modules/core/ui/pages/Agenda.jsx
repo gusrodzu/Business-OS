@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useCallback,useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {
   Bell,CalendarDays,CalendarRange,Calendar, List,Check,ChevronLeft,ChevronRight,Clock3,Edit3,Plus,RefreshCw,
@@ -304,7 +305,7 @@ export default function Agenda(){
           <div className={styles.headerActions} role="group" aria-label="Acciones del calendario">
             <button type="button" className={styles.todayButton} onClick={()=>{setSummaryFilter(null);setCursor(new Date());}}>Hoy</button>
             <button type="button" className={styles.refreshAction} onClick={()=>load()} disabled={loading} aria-label="Actualizar calendario" title="Actualizar"><RefreshCw size={18} aria-hidden="true"/></button>
-            <button type="button" className={styles.newAction} onClick={()=>openNew(cursor)}><Plus size={18} aria-hidden="true"/> Nuevo evento</button>
+            
           </div>
         </div>
         <div className={styles.toolbarSecondary}>
@@ -328,6 +329,7 @@ export default function Agenda(){
     </section>
     </div></div></div>
 
+    <OSAppActionBar summary={<span>{filteredItems.length} eventos del periodo</span>} action={{label:"Nuevo evento",Icon:Plus,onClick:()=>openNew(cursor),disabled:saving}}/>
     {modal?<EventModal value={modal} setValue={setModal} employees={employees} saving={saving} error={formError} onClose={()=>{if(!saving)setModal(null)}} onSubmit={saveEvent} onDelete={removeEvent} onComplete={completeEvent}/>:null}
   </div>;
 }

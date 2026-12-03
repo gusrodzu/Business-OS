@@ -1,3 +1,5 @@
+import {useState} from 'react';
+import {OSActionSlotContext} from './primitives/OSAppActionBar';
 import {LayoutDashboard, ClipboardList, ShoppingCart, Truck, Users, Package, Wallet, FileText, BarChart3, Settings, ArrowLeftRight, CalendarDays, History, Factory, CreditCard, Receipt, Boxes, Warehouse, Landmark, Banknote, ArrowDownLeft, ArrowUpRight, Calculator, BookOpen, UserRound, FolderOpen, Clock, Scale, ListChecks, PackageCheck, ClipboardCheck, ChartLine, Target} from 'lucide-react';
 import {navigationGroups} from '../../data/navigation';
 import {getActiveOSAppSection,getOSAppIdentity,getOSAppSections} from './workspaceAppIdentity';
@@ -24,6 +26,7 @@ function sectionIcon(label,to){
  * launcher own app switching. The native window bar owns the app identity.
  * No duplicated breadcrumb or section-selector header. */
 export default function OSAppSurface({appKey,pathname,children}){
+  const [actionSlot,setActionSlot]=useState(null);
   const identity=getOSAppIdentity(appKey);
   const sections=getOSAppSections(appKey,navigationGroups);
   const active=getActiveOSAppSection(pathname,sections);
@@ -41,8 +44,9 @@ export default function OSAppSurface({appKey,pathname,children}){
     <div className={styles.appNavigationWorkspace} data-has-app-rail={hasSections?'true':'false'}>
       {hasSections?<AppNavigationRail items={railItems} active={active?.to} label={`Navegación de ${identity.label}`}/>:null}
       <div className={styles.body} data-os-app-page="true" data-messenger-workspace={pathname.split(/[?#]/)[0]==='/mensajes'?'true':undefined}>
-        {children}
+        <OSActionSlotContext.Provider value={actionSlot}>{children}</OSActionSlotContext.Provider>
       </div>
     </div>
+    <div ref={setActionSlot} className={styles.actionSlot} data-os-action-slot="true"/>
   </section>;
 }
