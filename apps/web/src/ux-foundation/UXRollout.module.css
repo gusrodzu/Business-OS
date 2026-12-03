@@ -38,3 +38,8 @@
 /* The OS surface already provides module context; retain breadcrumbs elsewhere. */
 :global([data-os-surface-version='3']) .routeFrame>.routeContext{display:none}
 :global([data-os-surface-version='3']) .routeFrame{gap:0}
+
+/* Tasks owns an internal scrolling region. Give its route wrappers the actual
+   available surface height before resolving the page's percentage height. */
+:global([data-os-app-page='true']) .routeFrame:has(>.routeContent>:global([data-ux-v19='task-center'])){height:100%;min-height:0;display:grid;grid-template-rows:minmax(0,1fr);box-sizing:border-box}
+:global([data-os-app-page='true']) .routeFrame:has(>.routeContent>:global([data-ux-v19='task-center']))>.routeContent{height:100%;min-height:0;box-sizing:border-box}
