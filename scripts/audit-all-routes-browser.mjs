@@ -142,10 +142,10 @@ try{
         const notificationCenter=document.querySelector('#buzzbee-notifications-popover');
         const notificationBounds=notificationCenter?.getBoundingClientRect();
         const notificationReady=!!notificationBounds&&notificationBounds.width>0&&notificationBounds.height>0&&notificationBounds.left>=-1&&notificationBounds.right<=innerWidth+1&&notificationBounds.top>=-1&&notificationBounds.bottom<=innerHeight+1&&!!notificationCenter.querySelector('button[aria-label="Cerrar centro de notificaciones"]');
-        const osWindow=document.querySelector('[data-os-application-window="true"]');
         const stage=document.querySelector('[data-os-window-stage="true"]');
         const osWorkspace=document.querySelector('[data-workspace-chrome-rows]');
         const activePanel=stage?.querySelector('[data-os-window-active="true"]');
+        const osWindow=activePanel?.querySelector('[data-os-application-window="true"]');
         const windowBar=osWindow?.querySelector('header');
         const titleElement=windowBar?.querySelector('strong');
         const appSurface=osWindow?.querySelector('[data-os-app-surface]');
@@ -167,7 +167,17 @@ try{
         const windowBounds=osWindow?.getBoundingClientRect();
         const windowIcon=windowBar?.querySelector('svg[data-haibu-app-icon]');
         const iconBounds=windowIcon?.getBoundingClientRect();
-        const visibleControls=[...(windowBar?.querySelectorAll('button')||[])].filter(b=>b.getClientRects().length>0&&getComputedStyle(b).visibility!=='hidden');
+        const isVisible=element=>Boolean(element?.getClientRects().length&&getComputedStyle(element).visibility==='visible');
+        const visibleControls=[...(windowBar?.querySelectorAll('button')||[])].filter(isVisible);
+        const controlLabels=visibleControls.map(button=>button.getAttribute('aria-label')||'');
+        const dock=document.querySelector('[data-business-os-dock="true"]');
+        const dockBounds=dock?.getBoundingClientRect();
+        const dockUsable=isVisible(dock)&&[...dock.querySelectorAll('a[href],button:not([disabled])')].some(action=>{
+          if(!isVisible(action))return false;
+          const r=action.getBoundingClientRect();
+          const hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+          return Boolean(hit&&action.contains(hit));
+        });
         const chromeGeometry=titleBounds&&windowBounds?{
           height:Math.round(titleBounds.height),
           iconWidth:Math.round(iconBounds?.width||0),
@@ -200,10 +210,16 @@ try{
           osWindowTitle:windowBar?.querySelector('strong')?.innerText?.trim()||null,
           osWindowTitleContrast:windowTitleContrast,
           osWindowGeometry:chromeGeometry,
-          osWindowControls:[...(windowBar?.querySelectorAll('button')||[])].filter(button=>
-             button.getClientRects().length>0&&getComputedStyle(button).visibility!=='hidden').length,
-           osPhoneControlHidden:windowBar?.querySelector('button[aria-label="Volver al escritorio de Pocket OS"]')?.getClientRects().length===0,
-          osDock:Boolean(document.querySelector('[data-business-os-dock="true"]')), 
+          osWindowControls:controlLabels,
+          osDesktopControls:controlLabels.includes('Volver al inicio')
+            &&controlLabels.includes('Ventanas abiertas')
+            &&controlLabels.some(label=>label.startsWith('Organizar ventana de '))
+            &&controlLabels.some(label=>label.startsWith('Cerrar ')),
+          osPhoneControlHidden:!controlLabels.includes('Volver al escritorio de Pocket OS'),
+          osMaximized:osWindow?.dataset.osMaximized==='true',
+          osDock:isVisible(dock),
+          osDockUsable:dockUsable,
+          osDockOverlapsWindow:Boolean(dockBounds&&windowBounds&&windowBounds.bottom>dockBounds.top+1),
           routeId:marker?.getAttribute('data-ux-v19-route')||null,
           blank:!error&&(!content||!content.innerText.trim()),
           notFound:text.includes('No encontramos esta página')||text.includes('Página no encontrada'),
@@ -217,9 +233,15 @@ try{
       else if(data.notFound&&!route.redirect)record.status='NOT_FOUND';
       else if(!data.shell)record.status='NO_SHELL';
       else if(route.path!=='/' && data.pathname!=='/' && data.pathname!=='/login'
-        && (!data.osWindow||!data.osWindowTitle||data.osWindowControls!==3||!data.osPhoneControlHidden||!data.osDock)){
+        && (!data.osWindow||!data.osWindowTitle||!data.osDesktopControls||!data.osPhoneControlHidden)){
         record.status='NO_OS_WINDOW';
-        record.errorMessage='Route missing shared window, OS dock, or usable controls: '+JSON.stringify({title:data.osWindowTitle,controls:data.osWindowControls,dock:data.osDock});
+        record.errorMessage='Route missing shared window or desktop controls: '+JSON.stringify({title:data.osWindowTitle,controls:data.osWindowControls});
+      }
+      if(record.status==='PASS' && data.osWindow && (!data.osDock||!data.osDockUsable||data.osDockOverlapsWindow)){
+        record.status='DESKTOP_DOCK_REGRESSION';
+        record.errorMessage='Desktop dock must stay visible, clickable and clear of the active window: '+JSON.stringify({
+          maximized:data.osMaximized,visible:data.osDock,usable:data.osDockUsable,overlaps:data.osDockOverlapsWindow
+        });
       }
       const notificationRoute=route.path==='/notificaciones';
       if(record.status==='PASS'&&notificationRoute){
