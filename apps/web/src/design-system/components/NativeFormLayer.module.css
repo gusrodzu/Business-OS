@@ -1,0 +1,4 @@
+/* Keep inactive dialogs hidden even when a module supplies an overlay layout. */
+.layer:not([open]) {
+  display: none;
+}

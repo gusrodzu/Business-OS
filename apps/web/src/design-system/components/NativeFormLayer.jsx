@@ -1,5 +1,6 @@
 import {useLayoutEffect,useRef} from 'react';
 import {createPortal} from 'react-dom';
+import styles from './NativeFormLayer.module.css';
 
 // Keep existing form handlers and explicit close actions. Escape must not
 // silently discard a legacy form. Native top layer provides modal isolation.
@@ -15,7 +16,7 @@ export default function NativeFormLayer({children,className,label}){
     };
   },[]);
   return createPortal(
-    <dialog ref={ref} className={className} aria-label={label}
+    <dialog ref={ref} className={[styles.layer,className].filter(Boolean).join(' ')} aria-label={label}
       data-haibu-modal-focus="true" data-ws-window-kind="form"
       onCancel={event=>event.preventDefault()}>
       {children}
