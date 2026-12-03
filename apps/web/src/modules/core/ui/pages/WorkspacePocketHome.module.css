@@ -143,3 +143,62 @@
 .pocket[data-pocket-widget-home] .control,.pocket[data-pocket-widget-home] .activity{border-radius:14px}
 @media(max-width:359px){.pocket[data-pocket-widget-home] .metrics{gap:8px}.pocket[data-pocket-widget-home] .widgetTools{flex-wrap:wrap}}
 @media(forced-colors:active){.pocket[data-pocket-widget-home] .widgetTools h2,.pocket[data-pocket-widget-home] .metric :is(strong,span,small){color:CanvasText!important}.pocket[data-pocket-widget-home] .metric{background:Canvas!important;border:1px solid CanvasText}}
+
+/* Anna 2026 v1 — widget-only Pocket desktop; retain user wallpaper and real data. */
+@media(max-width:760px) and (forced-colors:none){
+ .pocket[data-pocket-widget-home]{
+   --anna-home-panel:#f7fbff;--anna-home-row:#eaf2fc;--anna-home-line:#bdcfe2;
+   --anna-home-ink:#142b46;--anna-home-muted:#48617b;--anna-home-focus:#185a96;
+   gap:12px;
+ }
+ :global(html[data-theme='dark']) .pocket[data-pocket-widget-home]{
+   --anna-home-panel:#102841;--anna-home-row:#15314c;--anna-home-line:#38546e;
+   --anna-home-ink:#f3f8ff;--anna-home-muted:#c0d2e6;--anna-home-focus:#83c8ff;
+ }
+ .pocket[data-business-os-pocket-home='true'] .hero{
+   padding:14px;gap:8px;border:1px solid #45617b;border-radius:14px;
+   background:linear-gradient(145deg,#102841,#071a30);
+ }
+ .pocket .hero .clock{
+   font-size:clamp(2.5rem,12vw,3.7rem);font-weight:700;line-height:1.05;
+   font-variant-numeric:tabular-nums;letter-spacing:-.04em;color:#f3f8ff;
+ }
+ .pocket[data-pocket-widget-home] .quickAccess{
+   background:#102841;border-color:#38546e;border-radius:14px;
+   backdrop-filter:none;-webkit-backdrop-filter:none;
+ }
+ .pocket[data-pocket-widget-home] .quickAccess button{
+   min-height:68px;background:#15314c;border-color:#38546e;
+ }
+ .pocket[data-pocket-widget-home] .quickAccess button:hover{background:#204766}
+ .pocket[data-pocket-widget-home] .metric{
+   background:var(--anna-home-panel)!important;border-color:var(--anna-home-line);
+   min-height:96px;padding:12px;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;
+ }
+ .pocket[data-pocket-widget-home] .metric strong{color:var(--anna-home-ink)!important}
+ .pocket[data-pocket-widget-home] .metric :is(span,small){color:var(--anna-home-muted)!important}
+ .pocket[data-pocket-widget-home] :is(.control,.activity){
+   background:var(--anna-home-panel);color:var(--anna-home-ink);border-color:var(--anna-home-line);
+   padding:12px;box-shadow:none;
+ }
+ .pocket[data-pocket-widget-home] .sectionHeading{margin-bottom:8px}
+ .pocket[data-pocket-widget-home] .sectionHeading h2{color:var(--anna-home-ink)}
+ .pocket[data-pocket-widget-home] .sectionHeading button{color:var(--anna-home-focus);white-space:normal}
+ .pocket[data-pocket-widget-home] .quickGrid button{
+   min-height:106px;background:var(--anna-home-row);color:var(--anna-home-ink);
+   border-color:var(--anna-home-line);border-radius:11px;padding:10px;
+ }
+ .pocket[data-pocket-widget-home] .quickGrid strong{color:var(--anna-home-ink);overflow-wrap:anywhere}
+ .pocket[data-pocket-widget-home] .quickGrid :is(span,svg){color:var(--anna-home-muted)}
+ .pocket[data-pocket-widget-home] .activityRow{border-color:var(--anna-home-line)}
+ .pocket[data-pocket-widget-home] .activityRow strong{color:var(--anna-home-ink)}
+ .pocket[data-pocket-widget-home] :is(.activityRow p,.empty){color:var(--anna-home-muted)}
+ .pocket[data-pocket-widget-home] .bullet{background:var(--anna-home-focus)}
+ .pocket[data-pocket-widget-home] :is(.control,.activity) :is(button,a):focus-visible{
+   outline-color:var(--anna-home-focus);outline-offset:-2px;
+ }
+}
+@media(max-width:760px){
+ .clock{display:block;font-size:clamp(2.5rem,12vw,3.7rem);font-variant-numeric:tabular-nums}
+}
+@media(forced-colors:active){.pocket .hero .clock{color:CanvasText}}
