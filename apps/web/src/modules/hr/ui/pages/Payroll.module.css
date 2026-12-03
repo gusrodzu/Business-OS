@@ -214,3 +214,17 @@
 :global([data-os-surface-version='3']) .page .overlay{backdrop-filter:none}
 :global([data-os-surface-version='3']) .page .smallModal{border-radius:12px;min-width:0}
 :global([data-os-surface-version='3']) .page .detailTable{max-width:100%;min-width:0;overflow-x:auto;overscroll-behavior-inline:contain}
+
+/* Portal geometry: independent of the application window and its bars. */
+dialog.overlay{position:fixed;inset:0;margin:auto;width:100%;height:100%;max-width:none;max-height:none;border:0;background:transparent;color:var(--color-text);padding:20px;box-sizing:border-box;backdrop-filter:none;overflow:hidden}
+dialog.overlay:not([open]){display:none}
+dialog.overlay::backdrop{background:rgba(15,23,42,.48)}
+.overlay :is(.modal,.smallModal){display:flex;flex-direction:column;min-width:0;max-height:100%;border-radius:12px!important;overflow:hidden}
+.overlay :is(.modalHeader,.modalFooter){flex:0 0 auto;padding:12px 16px;gap:8px;flex-wrap:wrap}
+.overlay .modalHeader>div{min-width:0;overflow-wrap:anywhere}
+.overlay .modalHeader button{min-width:44px;min-height:44px;border-radius:8px}
+.overlay .modalBody{min-height:0;overflow:auto;padding:16px;gap:12px}
+.overlay .modalFooter button{min-height:44px}
+.overlay :is(input,select,textarea){min-width:0;max-width:100%;border-radius:8px}
+.overlay .detailTable{min-height:0;overflow:auto}.overlay .summary{flex-shrink:0}
+@media(max-width:760px){dialog.overlay{padding:12px}.overlay .modalBody{padding:12px}.overlay :is(.grid2,.grid3){grid-template-columns:minmax(0,1fr)}.overlay :is(.modalHeader,.modalFooter){padding:12px}}
