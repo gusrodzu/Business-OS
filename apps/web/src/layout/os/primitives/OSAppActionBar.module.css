@@ -6,3 +6,5 @@
 @media(max-width:760px){.bar{flex-direction:column;align-items:stretch;padding:8px 12px;gap:8px}.summary{justify-content:center}.action{width:100%}}
 
 @container os-surface (max-width:760px){.bar{flex-direction:column;align-items:stretch;padding:8px 12px;gap:8px}.summary{justify-content:center}.action{width:100%}}
+
+.bar>.action:only-child{margin-inline-start:auto}

@@ -309,6 +309,7 @@ export default function Agenda(){
           </div>
         </div>
         <div className={styles.toolbarSecondary}>
+          <span className={styles.periodSummary}>{filteredItems.length} {filteredItems.length===1?"evento":"eventos"} del periodo</span>
           <div className={styles.toolbarSearch}>
             <Search size={18} aria-hidden="true"/>
             <input type="search" aria-label="Buscar eventos" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Buscar eventos…"/>
@@ -329,7 +330,7 @@ export default function Agenda(){
     </section>
     </div></div></div>
 
-    <OSAppActionBar summary={<span>{filteredItems.length} eventos del periodo</span>} action={{label:"Nuevo evento",Icon:Plus,onClick:()=>openNew(cursor),disabled:saving}}/>
+    <OSAppActionBar action={{label:"Nuevo evento",Icon:Plus,onClick:()=>openNew(cursor),disabled:saving}}/>
     {modal?<EventModal value={modal} setValue={setModal} employees={employees} saving={saving} error={formError} onClose={()=>{if(!saving)setModal(null)}} onSubmit={saveEvent} onDelete={removeEvent} onComplete={completeEvent}/>:null}
   </div>;
 }
