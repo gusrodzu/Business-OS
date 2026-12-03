@@ -90,3 +90,8 @@
 @media(forced-colors:active){
  .surface[data-os-surface-version='3']{--ws-window-canvas:Canvas;--ws-window-frame:Canvas;--ws-ink:CanvasText;--ws-line:CanvasText}
 }
+
+/* Local content width governs compact page rhythm, including snapped windows. */
+@container os-surface (max-width:760px){
+ .surface[data-os-surface-version='3'] .body{--os-content-gap:12px;--ws-zone-padding:12px;--ws-context-gap:12px}
+}

@@ -366,7 +366,7 @@
 @container os-app-content (max-width:440px){:global([data-os-surface-version='3']) .page .kpis > :global([data-kpi-card='true']){border-inline-end:0;border-bottom:1px solid var(--ws-line,var(--md-sys-color-outline-variant))}}
 
 /* Native operational workspace: intrinsic rows and local width. */
-:global([data-os-surface-version='3']) .page{gap:12px;grid-template-columns:minmax(0,1fr)}
+:global([data-os-surface-version='3']) .page{gap:var(--os-content-gap,16px);grid-template-columns:minmax(0,1fr)}
 :global([data-os-surface-version='3']) .page .pageHeader h1{font-size:1.125rem!important;margin:0!important;letter-spacing:0!important}
 :global([data-os-surface-version='3']) .page .workspace{min-height:0;gap:12px;min-width:0}
 :global([data-os-surface-version='3']) .page .search{min-height:44px;border-radius:8px}

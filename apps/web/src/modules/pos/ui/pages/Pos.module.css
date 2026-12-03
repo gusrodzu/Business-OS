@@ -494,7 +494,7 @@
 :global([data-os-surface-version='3']) .page .moduleIcon{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);box-shadow:none;width:36px;height:36px;border-radius:8px}
 
 /* Unified native commerce surfaces. */
-:global([data-os-surface-version='3']) .page{gap:12px;grid-template-columns:minmax(0,1fr)}
+:global([data-os-surface-version='3']) .page{gap:var(--os-content-gap,16px);grid-template-columns:minmax(0,1fr)}
 :global([data-os-surface-version='3']) .page .pageHeader h1{font-size:1.125rem!important;letter-spacing:0!important}
 :global([data-os-surface-version='3']) .page .iconAction{width:44px;height:44px;border-radius:8px}
 :global([data-os-surface-version='3']) .page :is(.search,.filterButton,.categorySelect){min-height:44px}
