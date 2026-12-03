@@ -492,3 +492,14 @@
 :global([data-os-surface-version='3']) .page :is(.catalogPane,.liveTicket){border-radius:12px;box-shadow:none}
 :global([data-os-surface-version='3']) .page :is(.categorySelect,.filterButton,.search){border-radius:8px}
 :global([data-os-surface-version='3']) .page .moduleIcon{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);box-shadow:none;width:36px;height:36px;border-radius:8px}
+
+/* Unified native commerce surfaces. */
+:global([data-os-surface-version='3']) .page{gap:12px;grid-template-columns:minmax(0,1fr)}
+:global([data-os-surface-version='3']) .page .pageHeader h1{font-size:1.125rem!important;letter-spacing:0!important}
+:global([data-os-surface-version='3']) .page .iconAction{width:44px;height:44px;border-radius:8px}
+:global([data-os-surface-version='3']) .page :is(.search,.filterButton,.categorySelect){min-height:44px}
+:global([data-os-surface-version='3']) .page .productCard{height:auto;min-width:0;overflow-wrap:anywhere}
+:global([data-os-surface-version='3']) .page .cartCopy{min-width:0;overflow-wrap:anywhere}
+:global([data-os-surface-version='3']) .page .quantityControl button{min-width:44px;min-height:44px}
+:global([data-os-surface-version='3']) .page .catalogToolbar{gap:8px}
+@container os-app-content (max-width:440px){:global([data-os-surface-version='3']) .page .headerActions{width:100%}:global([data-os-surface-version='3']) .page .catalogToolbar{align-items:stretch}:global([data-os-surface-version='3']) .page .search{max-width:100%;min-width:0}}
