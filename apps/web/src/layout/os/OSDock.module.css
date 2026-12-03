@@ -336,3 +336,19 @@
 .dock .systemShelf .item{width:82px;flex-basis:82px}
 :global(html[data-os-dock-size='compact']) .dock .systemShelf .item{width:76px;flex-basis:76px}
 @media(max-width:1050px){.dock .systemDivider{margin-inline:3px}.dock .systemShelf .item{width:76px;flex-basis:76px}}
+
+/* Pocket Anna 2026: refined navy shell; geometry, artwork and actions unchanged. */
+@media(max-width:760px) and (forced-colors:none){
+ :global([data-pocket-os='true']) .mobileDock{
+   background:#102c46;color:#f3f8ff;border-color:#45617b;
+ }
+ :global([data-pocket-os='true']) .mobileDock>.mobileDockItem{color:#f3f8ff}
+ :global([data-pocket-os='true']) .mobileDock>.mobileLauncher{
+   background:#235784;border-color:#6996bd;color:#fff;
+ }
+ :global([data-pocket-os='true']) .mobileDock>.mobileLauncher[aria-expanded='true'],
+ :global([data-pocket-os='true']) .mobileDock>.mobileDockActive{
+   background:#32678f;border-color:#92caff;color:#fff;
+ }
+ :global([data-pocket-os='true']) .mobileDock>.mobileDockItem:focus-visible{outline-color:#a7d5ff}
+}
