@@ -1243,7 +1243,34 @@ try{
       console.log('Module spacing: '+JSON.stringify(space));
     }
   }
-  await writeFile(path.join(outDir,'audit.json'),JSON.stringify({generatedAt:new Date().toISOString(),source:'local Vite build',screens:report,desktopSpacing,moduleSpacing,navigationJourneys,overlapDesktop},null,2));
+
+  // Real snap actions, plus narrow viewport proxies (not physical hinge tests).
+  const overlapExtended=[];
+  for(const scenario of [{width:600,height:800,mobile:false,label:'passport-proxy'},{width:820,height:900,mobile:false,label:'tablet-proxy'},{width:1440,height:900,mobile:false,label:'desktop-snap',snap:'Mitad izquierda'},{width:1440,height:900,mobile:false,label:'desktop-third',snap:'Tercio izquierdo'}]){
+    await cdp.send('Emulation.setDeviceMetricsOverride',{width:scenario.width,height:scenario.height,deviceScaleFactor:1,mobile:scenario.mobile});
+    for(const route of [{slug:'catalogo',url:'/inventario/productos'},{slug:'ventas',url:'/ventas'},{slug:'pos',url:'/pos'}]){
+      try{
+        await cdp.send('Page.navigate',{url:origin+route.url});
+        await until(()=>cdp.run("location.pathname==="+JSON.stringify(route.url)+"&&Boolean(document.querySelector('[data-os-app-surface]'))"),{label:scenario.label+' '+route.slug});
+        await sleep(350);
+        if(scenario.snap){
+          await cdp.run("(()=>{const b=[...document.querySelectorAll('button[aria-label^=\\\"Organizar ventana de\\\"]')].find(e=>e.getBoundingClientRect().width>0&&!e.closest('[inert]'));if(!b)throw Error('Snap control unavailable');b.click();return true})()");
+          await until(()=>cdp.run("Boolean([...document.querySelectorAll('button')].find(b=>b.getAttribute('aria-label')==="+JSON.stringify(scenario.snap)+"&&b.getBoundingClientRect().width>0))"),{label:scenario.snap});
+          await cdp.run("(()=>{[...document.querySelectorAll('button')].find(b=>b.getAttribute('aria-label')==="+JSON.stringify(scenario.snap)+"&&b.getBoundingClientRect().width>0).click();return true})()");
+          await sleep(350);
+        }
+        const geometry=await cdp.run("(()=>{const e=[...document.querySelectorAll('[data-os-app-surface]')].find(e=>e.getBoundingClientRect().width>0&&!e.closest('[inert],[aria-hidden=true]'));return {viewport:innerWidth,surfaceWidth:e?.getBoundingClientRect().width||0,overflow:document.documentElement.scrollWidth-innerWidth}})()");
+        const overlap=await inspectOverlap(cdp);
+        const file=scenario.label+'-'+route.slug+'.png';
+        const shot=await cdp.send('Page.captureScreenshot',{format:'png',captureBeyondViewport:false,fromSurface:true});
+        await writeFile(path.join(outDir,file),Buffer.from(shot.data,'base64'));
+        overlapExtended.push({scenario:scenario.label,route:route.url,file,geometry,overlap,status:!geometry.surfaceWidth||(scenario.snap&&geometry.surfaceWidth>scenario.width*.65)?'NOT_MEASURED':'REVIEW'});
+      }catch(error){overlapExtended.push({scenario:scenario.label,route:route.url,status:'BLOCKED',reason:String(error.message||error)});}
+      await writeFile(path.join(outDir,'zero-overlap-extended.json'),JSON.stringify(overlapExtended,null,2));
+    }
+  }
+
+  await writeFile(path.join(outDir,'audit.json'),JSON.stringify({generatedAt:new Date().toISOString(),source:'local Vite build',screens:report,desktopSpacing,moduleSpacing,navigationJourneys,overlapDesktop,overlapExtended},null,2));
   const failed=report.filter(r=>r.innerWidth!==r.width||r.scrollWidth>r.width+3||r.offscreen.length||r.smallTouch.length||!r.navVisible);
   console.log('Mobile browser audit: '+report.length+' screenshots at 320/360/390/430px. Screen-level findings: '+failed.length);
   // Audit is observational until human visual review has accepted screenshots.
