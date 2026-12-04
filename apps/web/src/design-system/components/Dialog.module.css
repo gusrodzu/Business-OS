@@ -45,3 +45,11 @@
 .dialog[data-ws-window-kind="form"] .close{border-radius:8px}
 .dialog[data-ws-window-kind="form"]>footer button{min-height:44px}
 @media(max-width:760px){.dialog[data-ws-window-kind="form"]{border-radius:0}}
+
+/* Workspace UI 2.0: independent scrolling and persistent action region. */
+.dialog[data-ws-window-kind="form"]{box-sizing:border-box;min-width:0;grid-template-rows:auto minmax(0,1fr) auto}
+.dialog[data-ws-window-kind="form"]>header{min-width:0}.dialog[data-ws-window-kind="form"] h2{overflow-wrap:anywhere}.dialog[data-ws-window-kind="form"] .close{flex:0 0 44px}
+.dialog[data-ws-window-kind="form"] .body{min-width:0;min-height:0;scroll-padding-block:16px;overflow-wrap:anywhere}
+.dialog[data-ws-window-kind="form"]>footer{min-width:0;align-items:center;gap:8px}.dialog[data-ws-window-kind="form"]>footer>*{min-width:0;max-width:100%}.dialog[data-ws-window-kind="form"]>footer button{white-space:normal;overflow-wrap:anywhere}
+@media(min-width:761px){.dialog[data-ws-window-kind="form"]{max-height:min(calc(100dvh - 48px),860px)}}
+@media(max-width:360px){.dialog[data-ws-window-kind="form"]>footer>button{flex:1 1 100%}}

@@ -21,10 +21,12 @@ export function Dialog({open,onClose,title,eyebrow,children,actions,size='md',ar
     (getFocusable(dialog)[0] || dialog)?.focus();
 
     function onKeyDown(event) {
-      const activeModal=document.activeElement?.closest('dialog[open]');
-      if(activeModal&&!dialog?.contains(activeModal))return;
+      const activeModal=document.activeElement?.closest('dialog[open], [role="dialog"][aria-modal="true"]');
+      if(activeModal&&activeModal!==dialog&&!dialog?.contains(activeModal))return;
+      const layers=document.querySelectorAll('[data-os-dialog-layer="true"]');
+      if(layers[layers.length-1]!==dialog?.parentElement)return;
       if (event.key === 'Escape') {
-        if (dialog?.contains(document.activeElement)) closeRef.current?.();
+        if (dialog?.contains(document.activeElement)) { event.preventDefault(); closeRef.current?.(); }
         return;
       }
       if (event.key !== 'Tab') return;
@@ -58,7 +60,7 @@ export function Dialog({open,onClose,title,eyebrow,children,actions,size='md',ar
   if (!open) return null;
   return createPortal(
     <div className={styles.layer} data-os-dialog-layer="true" data-haibu-modal-focus="true">
-      <button className={styles.scrim} type="button" aria-label="Cerrar diálogo" onClick={onClose}/>
+      <button className={styles.scrim} tabIndex={-1} type="button" aria-label="Cerrar diálogo" onClick={onClose}/>
       <section ref={ref} tabIndex={-1} className={`${styles.dialog} ${styles[size] || ''}`} data-os-elevation="3" data-ws-window-kind="form" role="dialog" aria-modal="true" aria-labelledby={titleId}>
         <header data-ws-region="header">
           <div>
