@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useEffect,useRef,useState} from 'react';
 import {ArrowLeft,Search,Send,MessagesSquare,Users,Hash,Info,Plus, X} from 'lucide-react';
 import {apiRequest,getStoredSession} from '../../../../api';
@@ -56,7 +57,7 @@ export default function BusinessMessenger(){
  return <div className={styles.container}><div className={styles.shell} data-business-messenger={offline?'demo':'live'} data-chat-open={Boolean(selected)}>
   <AppNavigationRail label="Navegación de Mensajes" active={filter} onChange={setFilter} items={[{id:'recent',label:'Conversaciones recientes',Icon:MessagesSquare},{id:'all',label:'Contactos',Icon:Users},...(offline?[{id:'groups',label:'Grupos de demostración',Icon:Hash}]:[])]}/>
   <aside className={styles.sidebar} aria-label="Conversaciones">
-   <header className={styles.sidebarHead}><div><h2>Chats</h2><small>{offline?'Demo local':'Comunicación de tu empresa'}</small></div><button type="button" className={styles.primary} onClick={newChat} title="Buscar contacto para nuevo chat" aria-label="Nuevo chat"><Plus size={20}/></button></header>
+   <header className={styles.sidebarHead}><div><h2>Chats</h2><small>{offline?'Demo local':'Comunicación de tu empresa'}</small></div><OSAppActionBar action={{label:'Nuevo chat',Icon:Plus,onClick:newChat,disabled:busy}}/></header>
    <label className={styles.search}><Search size={17}/><input ref={searchRef} type="search" placeholder="Buscar conversaciones" value={query} onChange={e=>setQuery(e.target.value)} aria-label="Buscar conversaciones"/></label>
    <div className={styles.filters} aria-label="Filtrar conversaciones">{[['all','Todos'],['recent','Recientes'],...(offline?[['groups','Grupos']]:[])].map(([id,label])=><button key={id} type="button" aria-pressed={filter===id} onClick={()=>setFilter(id)}>{label}</button>)}</div>
    <div className={styles.contacts}>{loading&&!offline?<p>Cargando contactos…</p>:visible.length?visible.map(p=><button type="button" key={p.id} disabled={busy} aria-current={selected?.id===p.id?'true':undefined} onClick={()=>choose(p)}><Avatar person={p}/><span className={styles.contactCopy}><span className={styles.contactTitle}><strong>{name(p)}</strong><small>{stamp(last(p))}</small></span><span className={styles.preview}>{last(p)?.text||p.team||'Iniciar conversación'}</span></span></button>):<p>No hay conversaciones en esta vista.</p>}</div>
