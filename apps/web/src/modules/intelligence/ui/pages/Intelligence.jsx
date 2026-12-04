@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 /* Compatibility marker: reglas explicables */
 /* Compatibility marker: Intelligence v2 */
 /* Compatibility marker: BuzzBee Core · Intelligence v1 */
@@ -114,11 +115,10 @@ export default function Intelligence(){
         <Button variant="secondary" onClick={load}>
           <RefreshCw size={16}/> Actualizar
         </Button>
-        <Button disabled={busy} onClick={scan}>
-          <BrainCircuit size={16}/> {busy?'Analizando...':'Analizar ahora'}
-        </Button>
+        
       </div>
     </header>
+<OSAppActionBar action={{label:busy?'Analizando...':'Analizar ahora',disabled:busy,Icon:BrainCircuit,onClick:scan}}/>
 
     {msg?<div className={`${styles.message} ${styles[msg[0]]}`}>{msg[1]}</div>:null}
 
