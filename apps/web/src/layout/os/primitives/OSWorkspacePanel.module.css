@@ -25,3 +25,17 @@
 @media(prefers-reduced-motion:reduce){
   .records{scroll-behavior:auto}
 }
+
+/* Workspace UI 2.0: contextual panels follow shared surface tokens. */
+:global([data-os-surface-version='3']) .pane{background:var(--ws-window-frame,#fff);color:var(--ws-ink,#17191d);border-color:var(--ws-line,#e5e7eb);border-radius:var(--ws-zone-radius,12px);min-inline-size:0}
+:global([data-os-surface-version='3']) .heading{min-inline-size:0;flex-wrap:wrap;gap:8px;padding:var(--ws-zone-padding,14px);border-color:var(--ws-line,#e5e7eb)}
+:global([data-os-surface-version='3']) .heading>*{min-inline-size:0;max-inline-size:100%;overflow-wrap:anywhere}
+:global([data-os-surface-version='3']) .heading :is(h1,h2){color:var(--ws-ink,#17191d)}
+:global([data-os-surface-version='3']) .heading p{color:var(--ws-ink,#17191d);opacity:.78}
+:global([data-os-surface-version='3']) .records{min-inline-size:0;min-block-size:0;scroll-padding-block:9px}
+@container os-app-content (max-width:560px){
+ :global([data-os-surface-version='3']) .pane{min-height:0}
+ :global([data-os-surface-version='3']) .heading{min-height:0}
+ :global([data-os-surface-version='3']) .records{max-height:min(45dvh,360px)}
+}
+@media(max-width:760px){:global([data-os-surface-version='3']) .records{max-height:none;overflow:visible}}
