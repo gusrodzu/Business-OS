@@ -169,3 +169,11 @@
 .root .productOverview{border:0;border-bottom:1px solid var(--os-line);border-radius:0;background:transparent;padding:10px 0}
 .root .valuation{border:0;border-top:1px solid var(--os-line);border-radius:0}
 .root .headerActions button,.root .warehouseFilter select{border-radius:8px}
+
+/* Workspace UI 2.0: consolidated, mutually exclusive stock status. */
+.stockHealth{display:grid;gap:8px;margin:4px 16px 12px;padding:12px 14px;border:1px solid var(--ws-line,var(--os-line));border-radius:12px;background:var(--ws-window-frame,var(--md-sys-color-surface));color:var(--ws-ink,var(--md-sys-color-on-surface));min-width:0}
+.stockHealth h2{margin:0;font-size:.9rem}.stockHealth p{margin:0;font-size:.72rem;color:var(--md-sys-color-on-surface-variant)}
+.healthTrack{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--md-sys-color-surface-container-high)}
+.healthTrack span{flex-basis:0;min-width:0}.healthTrack [data-health=healthy]{background:#16845b}.healthTrack [data-health=low]{background:#b77912}.healthTrack [data-health=empty]{background:#c62828}
+.healthLegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.75rem}.healthLegend strong{font-variant-numeric:tabular-nums}
+@media(forced-colors:active){.healthTrack{border:1px solid CanvasText}.healthTrack span{background:Highlight!important;border-inline-end:1px solid Canvas}}
