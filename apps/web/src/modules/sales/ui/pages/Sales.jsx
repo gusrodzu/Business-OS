@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
 import {useEffect, useMemo, useState} from 'react';
 import {
@@ -294,8 +295,9 @@ export default function Sales({osMode = false}) {
         eyebrow="Ventas · Operación comercial"
         title="Cotizaciones y pedidos"
         description="Gestiona propuestas comerciales, seguimiento de clientes y pedidos confirmados."
-        actions={<Button icon={Plus} onClick={() => setQuoteModal(emptyQuote())}>Nueva cotización</Button>}
+        
       />
+<OSAppActionBar action={{label:'Nueva cotización',Icon:Plus,onClick:() => setQuoteModal(emptyQuote())}}/>
 
       {message ? <FeedbackMessage tone={message[0]} className={`${styles.message} ${styles[message[0]]}`}>{message[1]}</FeedbackMessage> : null}
 

@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
 import {Building2, Edit3, Eye, Plus, Search, Trash2, X, FileUp} from 'lucide-react';
 import {useEffect, useMemo, useState} from 'react';
@@ -110,7 +111,8 @@ export default function Suppliers(){
         onOpenOrders={()=>navigate('/compras/ordenes')}
       />
     </> : <>
-    <header className={styles.header}><div><span className={styles.eyebrow}>Compras</span><h1>Proveedores</h1><p>Centraliza los datos fiscales, contactos y condiciones comerciales de tus proveedores.</p></div><div className={styles.headerActions}><Button variant="secondary" icon={FileUp} onClick={()=>window.location.assign('/data-hub?entity=SUPPLIER')}>Importar proveedores</Button><Button icon={Plus} onClick={()=>{setSelected(null);setForm({...emptyForm})}}>Nuevo proveedor</Button></div></header>
+    <header className={styles.header}><div><span className={styles.eyebrow}>Compras</span><h1>Proveedores</h1><p>Centraliza los datos fiscales, contactos y condiciones comerciales de tus proveedores.</p></div><div className={styles.headerActions}><Button variant="secondary" icon={FileUp} onClick={()=>window.location.assign('/data-hub?entity=SUPPLIER')}>Importar proveedores</Button></div></header>
+      <OSAppActionBar action={{label:'Nuevo proveedor',Icon:Plus,onClick:()=>{setSelected(null);setForm({...emptyForm})}}}/>
     {message?<div className={`${styles.message} ${styles[message.type]}`}>{message.text}</div>:null}
     <div className={styles.metrics}><Card className={styles.metric}><Building2 size={20}/><span>Total</span><KpiInfo title="Proveedores registrados">Cantidad total de proveedores en el directorio.</KpiInfo><strong>{items.length}</strong></Card><Card className={styles.metric}><Building2 size={20}/><span>Activos</span><KpiInfo title="Proveedores activos">Proveedores disponibles para solicitudes, órdenes y pagos.</KpiInfo><strong>{items.filter(item=>item.active).length}</strong></Card><Card className={styles.metric}><Building2 size={20}/><span>Crédito promedio</span><KpiInfo title="Plazo promedio">Promedio de días de crédito configurado entre los proveedores.</KpiInfo><strong>{items.length?Math.round(items.reduce((sum,item)=>sum+(Number(item.paymentTerms)||0),0)/items.length):0} días</strong></Card></div>
     <SuppliersMobile items={filtered} query={query} onQueryChange={setQuery} onOpen={item=>{setSelected(item);setDrawerTab('summary')}}/>

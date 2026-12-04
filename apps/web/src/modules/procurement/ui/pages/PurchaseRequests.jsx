@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
 import {CalendarDays, Check, CheckCircle2, ChevronRight, Clock3, FileText, Info, Package, Plus, Send, UserRound, Warehouse, X, XCircle} from 'lucide-react';
 import {useEffect, useMemo, useRef, useState} from 'react';
@@ -93,8 +94,9 @@ export default function PurchaseRequests(){
       title="Solicitudes de compra"
       description="Captura necesidades internas, envíalas a aprobación y mantén trazabilidad de cada partida."
       favorite={{path:'/compras/solicitudes',label:'Solicitudes de compra'}}
-      actions={<Button icon={Plus} onClick={openCreate}>Nueva solicitud</Button>}
+      
     />
+<OSAppActionBar action={{label:'Nueva solicitud',Icon:Plus,onClick:openCreate}}/>
     <PurchaseRequestMetrics metrics={metrics}/>
     <section className={styles.v19List} data-ux-v19="purchase-request-list">
       <div className={styles.v19ListHead}>

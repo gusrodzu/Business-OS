@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useEffect, useMemo, useState} from 'react';
 import {
   ArrowDownLeft,
@@ -201,14 +202,9 @@ export default function SalesReturns() {
           >
             Nueva nota de crédito
           </Button>
-          <Button
-            icon={RotateCcw}
-            onClick={() => setReturnModal(returnBlank())}
-          >
-            Nueva devolución
-          </Button>
+          
         </div>
-      </header>
+      </header><OSAppActionBar action={{label:'Nueva devolución',Icon:RotateCcw,onClick:() => setReturnModal(returnBlank())}}/>
 
       {message ? (
         <div className={`${styles.message} ${styles[message[0]]}`}>

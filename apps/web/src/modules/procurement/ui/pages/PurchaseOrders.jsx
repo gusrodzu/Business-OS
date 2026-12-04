@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {Check, ChevronRight, PackageCheck, Plus, Search, Send, X} from 'lucide-react';
 import {useEffect, useMemo, useState} from 'react';
 import {useLocation, useNavigate} from 'react-router-dom';
@@ -46,7 +47,8 @@ export default function PurchaseOrders(){
       onCreate={openCreate} onIssue={issue} onReceive={receive}
       formatMoney={money} message={message}
     /> : <>
-    <header className={styles.header}><div><span className={styles.eyebrow}>Compras</span><h1>Órdenes de compra</h1><p>Convierte solicitudes aprobadas en órdenes formales y controla su recepción.</p></div><Button icon={Plus} onClick={openCreate}>Nueva orden</Button></header>
+    <header className={styles.header}><div><span className={styles.eyebrow}>Compras</span><h1>Órdenes de compra</h1><p>Convierte solicitudes aprobadas en órdenes formales y controla su recepción.</p></div></header>
+      <OSAppActionBar action={{label:'Nueva orden',Icon:Plus,onClick:openCreate}}/>
     {message?<FeedbackMessage tone={message.type} className={`${styles.message} ${styles[message.type]}`}>{message.text}</FeedbackMessage>:null}
     <section className={styles.metrics}><KpiCard><span>Total órdenes</span><KpiInfo title="\u00d3rdenes registradas">Cantidad total de órdenes de compra.</KpiInfo><strong>{metrics.total}</strong></KpiCard><KpiCard><span>Borradores</span><KpiInfo title="\u00d3rdenes en preparaci\u00f3n">Órdenes todavía editables y no confirmadas.</KpiInfo><strong>{metrics.drafts}</strong></KpiCard><KpiCard><span>Por recibir</span><KpiInfo title="\u00d3rdenes pendientes">Órdenes con mercancía pendiente de recepción.</KpiInfo><strong>{metrics.pending}</strong></KpiCard><KpiCard><span>Valor ordenado</span><KpiInfo title="Compras ordenadas">Importe acumulado de las órdenes de compra.</KpiInfo><strong>{money(metrics.value)}</strong></KpiCard></section>
     <PurchaseOrdersMobile orders={filtered} query={query} onQueryChange={setQuery} onOpen={setDetail} statusMap={statusMap} formatMoney={money}/>

@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {statusLabel} from '../../../../design-system/i18n/uiLanguage.js';
 import {useEffect, useMemo, useState} from 'react';
 import {
@@ -198,14 +199,10 @@ export default function SalesFulfillment() {
           >
             Nueva factura
           </Button>
-          <Button
-            icon={Truck}
-            onClick={() => setDeliveryModal(deliveryBlank())}
-          >
-            Nueva remisión
-          </Button>
+          
         </div>
       </header>
+      <OSAppActionBar action={{label:'Nueva remisión',Icon:Truck,onClick:() => setDeliveryModal(deliveryBlank())}}/>
 
       {message ? (
         <div className={`${styles.message} ${styles[message[0]]}`}>
