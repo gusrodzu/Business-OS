@@ -510,7 +510,7 @@ function Overview({prospects, activities, customers, pipelineValue, onOpenPipeli
                   <strong>{money(value)}</strong>
                   <small>{count} oportunidades</small>
                 </div>
-                <div className={styles.funnelTrack}><i style={{width: `${Math.max(value ? 8 : 0, (value / max) * 100)}%`}} /></div>
+                <div className={styles.funnelTrack} aria-hidden="true"><i style={{width: `${Math.max(0, Math.min(100, (value / max) * 100))}%`}} /></div>
               </div>
             );
           })}
