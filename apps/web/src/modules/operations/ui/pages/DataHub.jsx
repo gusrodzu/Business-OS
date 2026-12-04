@@ -115,6 +115,7 @@ export default function DataHub(){
     }
 
     setBusy(true);
+    setPrepared(null);
     setMsg(null);
 
     try{
@@ -267,7 +268,7 @@ export default function DataHub(){
         <Sparkles size={22}/>
       </div>
       <div className={styles.moduleCards}>
-        {moduleCards.map(item=>{const Icon=item.icon;return <button key={item.entity} type="button" onClick={()=>{setEntityType(item.entity);resetWizard();navigate(`/data-hub?entity=${item.entity}`)}}>
+        {moduleCards.map(item=>{const Icon=item.icon;return <button key={item.entity} type="button" disabled={busy} onClick={()=>{setEntityType(item.entity);resetWizard();navigate(`/data-hub?entity=${item.entity}`)}}>
           <Icon size={20}/><span><strong>{item.label}</strong><small>{item.description}</small></span><FileUp size={16}/>
         </button>})}
       </div>
@@ -288,7 +289,7 @@ export default function DataHub(){
             <span>Tipo de información</span>
             <div className={styles.selectShell}>
               <FileSpreadsheet size={19} aria-hidden="true"/>
-              <select value={entityType} onChange={e=>{
+              <select disabled={busy} value={entityType} onChange={e=>{
                 setEntityType(e.target.value);
                 resetWizard();
               }}>
@@ -301,7 +302,7 @@ export default function DataHub(){
             <span>Estrategia</span>
             <div className={styles.selectShell}>
               <Rows3 size={19} aria-hidden="true"/>
-              <select value={mode} onChange={e=>{
+              <select disabled={busy} value={mode} onChange={e=>{
                 setMode(e.target.value);
                 resetWizard();
               }}>
@@ -321,6 +322,7 @@ export default function DataHub(){
           <span className={styles.dropHint}>Arrastra y suelta un archivo aquí o haz clic para seleccionarlo.</span>
           <input
             type="file"
+            disabled={busy}
             accept=".csv,.xlsx,.xls"
             onChange={e=>{
               setFile(e.target.files?.[0]||null);
@@ -363,7 +365,7 @@ export default function DataHub(){
 
       <div className={styles.interpretation}>
         <div><Sparkles size={18}/><span><strong>BuzzBee detectó: {labels[analysis.detectedEntityType]||analysis.detectedEntityType}</strong><small>Confianza de interpretación: {analysis.confidence??0}% · {analysis.totalRows} filas</small></span></div>
-        {analysis.sheets?.length>1?<label>Hoja del Excel<select value={selectedSheet||analysis.sheetName} onChange={e=>{setSelectedSheet(e.target.value);setMapping({});setPrepared(null)}}>{analysis.sheets.map(sh=><option key={sh.name} value={sh.name}>{sh.name} · {sh.rowCount} filas · {labels[sh.detectedEntityType]||sh.detectedEntityType} {sh.confidence}%</option>)}</select></label>:null}
+        {analysis.sheets?.length>1?<label>Hoja del Excel<select disabled={busy} value={selectedSheet||analysis.sheetName} onChange={e=>{setSelectedSheet(e.target.value);setMapping({});setPrepared(null)}}>{analysis.sheets.map(sh=><option key={sh.name} value={sh.name}>{sh.name} · {sh.rowCount} filas · {labels[sh.detectedEntityType]||sh.detectedEntityType} {sh.confidence}%</option>)}</select></label>:null}
         {analysis.sheets?.length>1&&selectedSheet&&selectedSheet!==analysis.sheetName?<Button variant="secondary" disabled={busy} onClick={()=>postFile(false)}>Analizar esta hoja</Button>:null}
       </div>
       {analysis.sample?.length?<div className={styles.rawPreview}><strong>Vista previa del archivo</strong><div><table><thead><tr>{analysis.headers.slice(0,6).map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{analysis.sample.slice(0,3).map((row,i)=><tr key={i}>{analysis.headers.slice(0,6).map(h=><td key={h}>{String(row[h]??'')}</td>)}</tr>)}</tbody></table></div></div>:null}
@@ -372,7 +374,8 @@ export default function DataHub(){
           <span>{f.label}{f.required?' *':''}</span>
           <select
             value={mapping[f.key]||''}
-            onChange={e=>setMapping({...mapping,[f.key]:e.target.value})}
+            disabled={busy}
+            onChange={e=>{setMapping(current=>({...current,[f.key]:e.target.value}));setPrepared(null)}}
           >
             <option value="">No importar</option>
             {analysis.headers.map(h=>
@@ -385,7 +388,7 @@ export default function DataHub(){
       <div className={styles.footer}>
         <small>{analysis.totalRows} filas detectadas.</small>
         <Button
-          disabled={busy||requiredMissing.length>0}
+          disabled={busy||requiredMissing.length>0||!file||Boolean(selectedSheet&&analysis.sheetName&&selectedSheet!==analysis.sheetName)}
           onClick={()=>postFile(true)}
         >
           {busy?'Validando...':'Validar y preparar'}
