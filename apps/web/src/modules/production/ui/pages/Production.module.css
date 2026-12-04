@@ -378,3 +378,11 @@
 :global([data-os-surface-version='3']) .page .section h3{font-size:1rem;margin:0}
 :global([data-os-surface-version='3']) .page :is(.heroMetrics,.costMetrics)>*{min-width:0;overflow-wrap:anywhere}
 @container os-app-content (max-width:760px){:global([data-os-surface-version='3']) .page :is(.overviewGrid,.detailGrid,.bomGrid,.centerGrid){grid-template-columns:minmax(0,1fr)}}
+
+/* Workspace UI 2.0 — active order progress, bounded visual scale. */
+:global([data-os-surface-version='3']) .page .overviewGrid{gap:12px}
+:global([data-os-surface-version='3']) .page :is(.scheduleCard,.costCard,.capacityCard){border:1px solid var(--ws-line);border-radius:var(--ws-zone-radius,12px);background:var(--ws-window-frame)}
+.overviewProgress{height:8px;width:100%;min-width:0;border-radius:5px;background:var(--color-border);overflow:hidden}.overviewProgress i{display:block;height:100%;background:var(--md-sys-color-primary,#3478e5);border-radius:5px}
+.schedule .progressText{display:grid;gap:5px;min-width:0;width:100%;font-variant-numeric:tabular-nums}.schedule .progressText small{white-space:normal;overflow-wrap:anywhere}.overviewEmpty{padding:12px 16px;color:var(--color-text-secondary);font-size:.8125rem}
+@container os-app-content (max-width:900px){:global([data-os-surface-version='3']) .page .overviewGrid{grid-template-columns:minmax(0,1fr)}:global([data-os-surface-version='3']) .page .scheduleCard{grid-column:auto}}
+@container os-app-content (max-width:560px){.schedule button{grid-template-columns:auto minmax(0,1fr);gap:8px}.schedule .progressText{grid-column:2}}
