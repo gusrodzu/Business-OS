@@ -1,3 +1,5 @@
+import {useId} from 'react';
+import {Dialog} from '../../../../design-system/components/Dialog';
 import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {
@@ -981,8 +983,7 @@ function Collaboration({project, employees, onReload, onMessage}) {
 function ProjectModal({value, setValue, projects, customers, employees, onClose, onSubmit, saving}) {
   const possibleParents = projects.filter((project) => project.id !== value.id);
   return (
-    <Modal onClose={onClose} title={value.id ? 'Editar proyecto' : 'Nuevo proyecto'} eyebrow="Gestión de proyectos">
-      <form onSubmit={onSubmit}>
+    <Modal onClose={onClose} saving={saving} onSubmit={onSubmit} submitLabel={value.id ? 'Guardar cambios' : 'Crear proyecto'} title={value.id ? 'Editar proyecto' : 'Nuevo proyecto'} eyebrow="Gestión de proyectos">
         <div className={styles.modalBody}>
           <div className={styles.grid2}>
             <Input label="Código" required value={value.code} onChange={(e) => setValue((v) => ({...v, code: e.target.value.toUpperCase()}))} placeholder="PRY-0001" />
@@ -1008,16 +1009,13 @@ function ProjectModal({value, setValue, projects, customers, employees, onClose,
           </div>
           <Input label="Etiquetas" value={value.tags} onChange={(e) => setValue((v) => ({...v, tags: e.target.value}))} placeholder="implementación, cliente, prioridad…" />
         </div>
-        <ModalFooter onClose={onClose} saving={saving} label={value.id ? 'Guardar cambios' : 'Crear proyecto'} />
-      </form>
     </Modal>
   );
 }
 
 function TaskModal({value, setValue, project, employees, onClose, onSubmit, saving}) {
   return (
-    <Modal onClose={onClose} title={value.id ? 'Editar tarea' : 'Nueva tarea'} eyebrow={project?.code || 'Proyecto'}>
-      <form onSubmit={onSubmit}>
+    <Modal onClose={onClose} saving={saving} onSubmit={onSubmit} submitLabel={value.id ? 'Guardar tarea' : 'Crear tarea'} title={value.id ? 'Editar tarea' : 'Nueva tarea'} eyebrow={project?.code || 'Proyecto'}>
         <div className={styles.modalBody}>
           <Input label="Título" required value={value.title} onChange={(e) => setValue((v) => ({...v, title: e.target.value}))} />
           <label>Descripción<textarea rows="3" value={value.description} onChange={(e) => setValue((v) => ({...v, description: e.target.value}))} /></label>
@@ -1032,16 +1030,13 @@ function TaskModal({value, setValue, project, employees, onClose, onSubmit, savi
             <Input label="Horas estimadas" type="number" min="0" step="0.5" value={value.estimatedHours} onChange={(e) => setValue((v) => ({...v, estimatedHours: e.target.value}))} />
           </div>
         </div>
-        <ModalFooter onClose={onClose} saving={saving} label={value.id ? 'Guardar tarea' : 'Crear tarea'} />
-      </form>
     </Modal>
   );
 }
 
 function TimeModal({value, setValue, project, employees, onClose, onSubmit, saving}) {
   return (
-    <Modal onClose={onClose} title="Registrar horas" eyebrow={project?.code || 'Registro de horas'}>
-      <form onSubmit={onSubmit}>
+    <Modal onClose={onClose} saving={saving} onSubmit={onSubmit} submitLabel="Registrar tiempo" title="Registrar horas" eyebrow={project?.code || 'Registro de horas'}>
         <div className={styles.modalBody}>
           <div className={styles.grid2}>
             <label>Empleado<select required value={value.employeeId} onChange={(e) => setValue((v) => ({...v, employeeId: e.target.value}))}><option value="">Seleccionar…</option>{employees.map((employee) => <option key={employee.id} value={employee.id}>{employee.firstName} {employee.lastName}</option>)}</select></label>
@@ -1054,33 +1049,13 @@ function TimeModal({value, setValue, project, employees, onClose, onSubmit, savi
           </div>
           <label>Notas<textarea rows="3" value={value.notes} onChange={(e) => setValue((v) => ({...v, notes: e.target.value}))} /></label>
         </div>
-        <ModalFooter onClose={onClose} saving={saving} label="Registrar tiempo" />
-      </form>
     </Modal>
   );
 }
 
-function Modal({children, title, eyebrow, onClose}) {
-  return (
-    <div className={styles.overlay} onMouseDown={onClose}>
-      <div className={styles.modal} onMouseDown={(e) => e.stopPropagation()}>
-        <header className={styles.modalHeader}>
-          <div><span>{eyebrow}</span><h2>{title}</h2></div>
-          <button type="button" onClick={onClose}><X size={19} /></button>
-        </header>
-        {children}
-      </div>
-    </div>
-  );
-}
-
-function ModalFooter({onClose, saving, label}) {
-  return (
-    <footer className={styles.modalFooter}>
-      <Button type="button" variant="ghost" onClick={onClose}>Cancelar</Button>
-      <Button type="submit" loading={saving}>{label}</Button>
-    </footer>
-  );
+function Modal({children,title,eyebrow,onClose,onSubmit,saving,submitLabel}) {
+  const formId=useId();
+  return <Dialog open size="lg" title={title} eyebrow={eyebrow} onClose={()=>{if(!saving)onClose()}} actions={<><Button type="button" variant="ghost" disabled={saving} onClick={onClose}>Cancelar</Button><Button type="submit" form={formId} disabled={saving} loading={saving}>{submitLabel}</Button></>}><form id={formId} onSubmit={onSubmit}>{children}</form></Dialog>;
 }
 
 function SectionHeader({eyebrow, title, action, onAction}) {
