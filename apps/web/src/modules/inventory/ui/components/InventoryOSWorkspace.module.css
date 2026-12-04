@@ -177,3 +177,20 @@
 .healthTrack span{flex-basis:0;min-width:0}.healthTrack [data-health=healthy]{background:#16845b}.healthTrack [data-health=low]{background:#b77912}.healthTrack [data-health=empty]{background:#c62828}
 .healthLegend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.75rem}.healthLegend strong{font-variant-numeric:tabular-nums}
 @media(forced-colors:active){.healthTrack{border:1px solid CanvasText}.healthTrack span{background:Highlight!important;border-inline-end:1px solid Canvas}}
+
+/* Workspace UI 2.0: inventory position detail. */
+:global([data-os-surface-version='3']) .root .detail{container-type:inline-size;container-name:inventory-detail;min-width:0}
+:global([data-os-surface-version='3']) .root .detailHeading{flex-wrap:wrap}
+:global([data-os-surface-version='3']) .root .detailBody{gap:16px;align-content:start}
+:global([data-os-surface-version='3']) .root .statGrid{gap:8px;border:0}
+:global([data-os-surface-version='3']) .root :is(.productOverview,.valuation,.statGrid>div){border:1px solid var(--ws-line,var(--os-line));border-radius:var(--ws-zone-radius,12px);background:var(--ws-window-frame,var(--md-sys-color-surface));color:var(--md-sys-color-on-surface,var(--os-ink));min-width:0}
+:global([data-os-surface-version='3']) .root .productOverview{padding:14px}
+:global([data-os-surface-version='3']) .root .statGrid>div{padding:12px}
+:global([data-os-surface-version='3']) .root .statGrid>div:first-child{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}
+:global([data-os-surface-version='3']) .root .statGrid>div:first-child span{color:inherit}
+:global([data-os-surface-version='3']) .root .statGrid strong{font-size:1.125rem}
+:global([data-os-surface-version='3']) .root .valuation dl>div{flex-wrap:wrap}
+:global([data-os-surface-version='3']) .root .valuation dd{overflow-wrap:anywhere;min-width:0}
+:global([data-os-surface-version='3']) .root .valuation dl>div:last-child{background:var(--md-sys-color-surface-container-high,var(--os-canvas));color:var(--md-sys-color-on-surface,var(--os-ink))}
+@container inventory-detail (max-width:440px){:global([data-os-surface-version='3']) .root .detailBody{padding:12px;gap:12px}:global([data-os-surface-version='3']) .root .detailActions button{flex:1 1 100%;white-space:normal}}
+@container inventory-detail (max-width:280px){:global([data-os-surface-version='3']) .root .statGrid{grid-template-columns:minmax(0,1fr)}}
