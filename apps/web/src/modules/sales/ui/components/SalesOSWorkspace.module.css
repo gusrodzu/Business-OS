@@ -194,3 +194,18 @@
 .root .detailBody{gap:12px}
 .root .customer{border:0;border-bottom:1px solid var(--os-line);border-radius:0;background:transparent;padding:10px 0}
 .root :is(.topTabs button,.newButton,.primaryAction,.secondaryAction){border-radius:8px}
+
+/* Workspace UI 2.0: document detail hierarchy, scoped to the active OS surface. */
+[data-os-surface-version='3'] .root .detail{min-width:0;container-type:inline-size;container-name:sales-detail}
+[data-os-surface-version='3'] .root .detailBody{gap:16px;padding:16px;align-content:start}
+[data-os-surface-version='3'] .root .customer{padding:14px;border:1px solid var(--ws-line,var(--os-line));border-radius:var(--ws-zone-radius,12px);background:var(--ws-window-frame,var(--os-surface));color:var(--md-sys-color-on-surface,var(--os-ink))}
+[data-os-surface-version='3'] .root .customer small,[data-os-surface-version='3'] .root .customer span{color:var(--md-sys-color-on-surface-variant,var(--os-muted))}
+[data-os-surface-version='3'] .root .customer strong{font-size:.9rem}
+[data-os-surface-version='3'] .root .detailTitle{flex-wrap:wrap}
+[data-os-surface-version='3'] .root .itemsTableWrap{overflow:visible}
+[data-os-surface-version='3'] .root .itemsTableWrap td small{display:block;color:var(--md-sys-color-on-surface-variant,var(--os-muted));overflow-wrap:anywhere}
+[data-os-surface-version='3'] .root .totals{width:min(360px,100%);padding:14px;border:1px solid var(--ws-line,var(--os-line));border-radius:var(--ws-zone-radius,12px);background:var(--ws-window-frame,var(--os-surface));color:var(--md-sys-color-on-surface,var(--os-ink))}
+[data-os-surface-version='3'] .root .totals span{color:var(--md-sys-color-on-surface-variant,var(--os-muted))}
+[data-os-surface-version='3'] .root .totals .grandTotal{background:var(--md-sys-color-secondary-container,var(--os-canvas));color:var(--md-sys-color-on-secondary-container,var(--os-ink));font-size:1rem;flex-wrap:wrap}
+[data-os-surface-version='3'] .root .totals .grandTotal span{color:inherit}
+@container sales-detail (max-width:440px){[data-os-surface-version='3'] .root .detailBody{padding:12px;gap:12px}[data-os-surface-version='3'] .root .customer{grid-template-columns:35px minmax(0,1fr)}[data-os-surface-version='3'] .root .documentDates{grid-column:1/-1;border-left:0;border-top:1px solid var(--ws-line,var(--os-line));padding:10px 0 0;text-align:left}[data-os-surface-version='3'] .root .totals{width:100%}[data-os-surface-version='3'] .root .detailActions button{flex:1 1 100%;white-space:normal}}
