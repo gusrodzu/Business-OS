@@ -97,6 +97,7 @@ export default function InventoryBalances(){
       summary={computedSummary}
       view={view}
       viewCounts={viewCounts}
+      stockHealthCounts={{healthy:balances.filter(b=>availableOf(b)>0&&!isLow(b)).length,low:balances.filter(b=>availableOf(b)>0&&isLow(b)).length,empty:balances.filter(b=>availableOf(b)<=0).length}}
       warehouseFilter={warehouseFilter}
       query={query}
       onQueryChange={setQuery}

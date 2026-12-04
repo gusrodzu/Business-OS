@@ -28,7 +28,7 @@ const filters = [
  * tenant scope, filter criteria and warehouse data. No stock mutation is performed here.
  */
 export default function InventoryOSWorkspace({
-  records = [], warehouses = [], summary = {}, view = 'all', viewCounts = {},
+  records = [], warehouses = [], summary = {}, view = 'all', viewCounts = {}, stockHealthCounts = {},
   warehouseFilter = '', query = '', onQueryChange, onWarehouseChange,
   onViewChange, onClearFilters, onOpenCatalog, onOpenMovements,
 }) {
@@ -73,6 +73,23 @@ export default function InventoryOSWorkspace({
         <div><CircleDollarSign size={20} aria-hidden="true"/><span>Valor de inventario</span><strong>{money(summary.value)}</strong></div>
         <div><AlertTriangle size={20} aria-hidden="true"/><span>Stock bajo</span><strong>{count(summary.lowStock)}</strong></div>
       </div>
+
+      <section className={styles.stockHealth} aria-label="Estado consolidado de existencias">
+        <h2>Estado de existencias</h2>
+        <div className={styles.healthTrack} aria-hidden="true">
+          {[
+            ['healthy', Math.max(0, (stockHealthCounts.healthy ?? 0))],
+            ['low', Math.max(0, (stockHealthCounts.low ?? 0))],
+            ['empty', Math.max(0, (stockHealthCounts.empty ?? 0))]
+          ].map(([key, value]) => <span key={key} data-health={key} style={{flexGrow:value, display:value ? undefined : 'none'}}/>)}
+        </div>
+        <div className={styles.healthLegend}>
+          <span>Disponible: <strong>{count(stockHealthCounts.healthy)}</strong></span>
+          <span>Stock bajo: <strong>{count(stockHealthCounts.low)}</strong></span>
+          <span>Sin existencia: <strong>{count(stockHealthCounts.empty)}</strong></span>
+        </div>
+        <p>Posiciones de todos los almacenes, antes de aplicar filtros.</p>
+      </section>
 
       <div className={styles.controls}>
         <OSFilterRail label="Filtrar posiciones"
