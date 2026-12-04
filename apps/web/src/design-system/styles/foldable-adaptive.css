@@ -178,3 +178,17 @@
     animation: none;
   }
 }
+
+/* Keep opt-in fold panes shrinkable and focus scrolling inside their bounds. */
+@media (horizontal-viewport-segments: 2), (horizontal-viewport-segments: 3), (vertical-viewport-segments: 2) {
+ [data-fold-spanning='true'] > [data-fold-pane] {
+  min-inline-size:0; min-block-size:0; max-inline-size:100%;
+  overflow-wrap:anywhere; scroll-padding:var(--os-fold-crease-clearance);
+ }
+ [data-fold-spanning='true'] > [data-fold-pane] :where([data-os-responsive-toolbar]) {
+  min-inline-size:0; flex-wrap:wrap;
+ }
+ [data-fold-spanning='true'] > [data-fold-pane] :where([data-os-responsive-toolbar]) > * {
+  min-inline-size:0; max-inline-size:100%;
+ }
+}
