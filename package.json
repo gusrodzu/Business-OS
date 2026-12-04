@@ -86,6 +86,7 @@
     "esbuild@0.28.2": true
   },
   "overrides": {
-    "effect": "3.22.1"
+    "effect": "3.22.1",
+    "cross-spawn": "7.1.1"
   }
 }
