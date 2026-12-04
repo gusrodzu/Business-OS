@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useState} from 'react';
 import {
   ArrowLeft, ArrowRight, Boxes, Check, Edit3, FileUp, Package,
@@ -72,9 +73,7 @@ export default function ProductCatalogOSWorkspace({
           <button type="button" className={styles.outlined} onClick={onImport}>
             <FileUp size={18} aria-hidden="true"/> Importar
           </button>
-          <button type="button" className={styles.primary} onClick={onCreate}>
-            <Plus size={19} aria-hidden="true"/> Nuevo producto
-          </button>
+          <OSAppActionBar action={{label:'Nuevo producto',Icon:Plus,onClick:onCreate}}/>
         </div>
       </header>
 

@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
 import {useEffect,useMemo,useState} from 'react';
 import {
@@ -325,7 +326,7 @@ export default function BusinessParties(){
         <Button variant="secondary" onClick={scanDuplicates}><GitMerge size={16}/> Duplicados</Button>
         <Button variant="secondary" onClick={()=>window.location.assign('/data-hub?entity=CUSTOMER')}><FileUp size={16}/> Importar clientes</Button><Button variant="secondary" onClick={load}><RefreshCw size={16}/> Actualizar</Button>
         <Button disabled={busy} onClick={sync}><Waypoints size={16}/> {busy?'Sincronizando...':'Sincronizar'}</Button>
-        <Button onClick={openCreate}><Plus size={16}/> Nuevo tercero</Button>
+        <OSAppActionBar action={{label:'Nuevo tercero',Icon:Plus,onClick:openCreate,disabled:busy}}/>
       </div>
     </header>
 
