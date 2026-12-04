@@ -1,3 +1,4 @@
+import OSAppActionBar from '../layout/os/primitives/OSAppActionBar';
 import {useEffect,useMemo,useState} from 'react';
 
 const STORAGE_KEY='businessos-automotive-workshop-demo-v1';
@@ -54,12 +55,12 @@ export default function AutomotiveWorkshopDemo(){
     <h3>Coincidencias ({matches.length})</h3>
     {matches.length?matches.map(part=><div key={part.sku} style={{padding:'9px 0',borderBottom:'1px solid var(--color-border,#e5e8ee)'}}><strong>{part.name}</strong><div>{part.sku} · {money(part.price)} · Disponibles: {part.stock}</div></div>):<p>No hay coincidencias en el catálogo de ejemplo. La compatibilidad debe validarse con datos técnicos reales antes de vender.</p>}
    </section>
-   <section style={section}><h2 style={{fontSize:16,lineHeight:1.4}}>2. Crear orden de servicio</h2><form onSubmit={createOrder} style={{display:'grid',gap:12}}>
+   <section style={section}><h2 style={{fontSize:16,lineHeight:1.4}}>2. Crear orden de servicio</h2><form id="workshop-demo-order-form" onSubmit={createOrder} style={{display:'grid',gap:12}}>
     <label>Cliente<input style={input} value={customer} onChange={e=>setCustomer(e.target.value)} required /></label>
     <label>Placas<input style={input} value={plate} onChange={e=>setPlate(e.target.value)} required /></label>
     <label>Servicio solicitado<input style={input} value={service} onChange={e=>setService(e.target.value)} required /></label>
     <label>Refacción (opcional)<select style={input} value={sku} onChange={e=>setSku(e.target.value)}><option value="">Sin refacción</option>{matches.filter(part=>part.stock>0).map(part=><option key={part.sku} value={part.sku}>{part.name} — {money(part.price)}</option>)}</select></label>
-    <button type="submit" style={{padding:12,minHeight:44,background:'var(--md-sys-color-primary,#2563eb)',color:'var(--md-sys-color-on-primary,#fff)',border:0,borderRadius:8,cursor:'pointer'}}>Crear orden local</button>
+    <OSAppActionBar action={{label:"Crear orden local",onClick:()=>document.getElementById("workshop-demo-order-form")?.requestSubmit()}}/>
    </form></section>
   </div>
   <section style={section}><h2 style={{fontSize:16,lineHeight:1.4}}>3. Órdenes de servicio ({data.orders.length})</h2>
