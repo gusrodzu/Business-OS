@@ -228,3 +228,14 @@
 :global([data-os-surface-version='3']) .page :is(.pipelineSummary,.nextActions,.hotOpportunities,.activityCard,.customerCard){border-radius:0;box-shadow:none;min-width:0}
 :global([data-os-surface-version='3']) .page :is(.opportunityCopy,.opportunityValue,.customerMetric){min-width:0;overflow-wrap:anywhere}
 @container os-app-content (max-width:760px){:global([data-os-surface-version='3']) .page .overviewGrid{grid-template-columns:minmax(0,1fr)}:global([data-os-surface-version='3']) .page .customerCard{grid-column:auto}:global([data-os-surface-version='3']) .page .pipelineSummary{grid-row:auto}}
+
+/* Workspace UI 2.0 — readable stage distribution and supporting panels. */
+:global([data-os-surface-version='3']) .page :is(.pipelineSummary,.nextActions,.hotOpportunities,.activityCard,.customerCard){border-radius:var(--ws-zone-radius,12px);border:1px solid var(--ws-line);background:var(--ws-window-frame)}
+:global([data-os-surface-version='3']) .funnel{gap:14px;padding:16px}
+:global([data-os-surface-version='3']) .funnelTop{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px}
+:global([data-os-surface-version='3']) .funnelTop span{font-size:.82rem;overflow-wrap:anywhere}
+:global([data-os-surface-version='3']) .funnelTop strong{font-size:.9rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;min-width:0}
+:global([data-os-surface-version='3']) .funnelTop small{grid-column:1/-1;font-size:.75rem}
+:global([data-os-surface-version='3']) .funnelTrack{height:10px;background:var(--ws-window-canvas)}
+:global([data-os-surface-version='3']) .funnelTrack i{background:var(--md-sys-color-primary,#3478e5)}
+@container os-app-content (max-width:440px){:global([data-os-surface-version='3']) .funnelTop{grid-template-columns:minmax(0,1fr)}}
