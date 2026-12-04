@@ -232,7 +232,7 @@ export default function TaskCenter() {
           <div><Tag size={19} aria-hidden="true"/><div><dt>Referencia</dt><dd>{selected.reference}</dd></div></div>
           <div><Clock3 size={19} aria-hidden="true"/><div><dt>Estado</dt><dd>{statusLabels[selected.status]||selected.status}</dd></div></div>
           <div><Flag size={19} aria-hidden="true"/><div><dt>Prioridad</dt><dd>{priorityLabels[selected.priority]||selected.priority}</dd></div></div>
-          {selected.source?.amount!=null?<div><Coins size={19} aria-hidden="true"/><div><dt>Importe</dt><dd>{money(selected.source.amount,selected.source.currency)}</dd></div></div>:null}
+          {selected.source?.amount!=null?<div className={styles.detailAmount}><Coins size={19} aria-hidden="true"/><div><dt>Importe</dt><dd>{money(selected.source.amount,selected.source.currency)}</dd></div></div>:null}
         </dl></section>
         <section><h3><Layers size={18} aria-hidden="true"/>Contexto</h3><p>{selected.subtitle}</p></section>
         {selected.kind === 'approval' && selected.source?.status === 'PENDING' ? <section><h3><MessageSquare size={18} aria-hidden="true"/>Comentario de decisión</h3><label className={styles.commentField}>Comentario opcional<textarea rows={3} value={comment} disabled={saving} placeholder="Agrega un comentario sobre tu decisión…" onChange={event=>setComment(event.target.value)}/></label></section> : null}

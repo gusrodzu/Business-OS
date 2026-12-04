@@ -400,3 +400,7 @@
 /* Zero Overlap: the scroll viewport may shrink, its records must not. */
 .page[data-ux-v19='task-center'] [data-task-center] .taskList{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;min-height:0;overflow:auto}
 .page[data-ux-v19='task-center'] [data-task-center] .taskList>button[data-task-record]{flex:0 0 auto;height:auto!important;min-height:76px!important;max-height:none!important;overflow:visible;box-sizing:border-box;grid-auto-rows:auto}
+
+/* Workspace UI 2.0: task detail amount. */
+.drawerContent dl>.detailAmount{grid-column:1/-1;padding:12px;border-radius:var(--ws-zone-radius,12px);background:var(--md-sys-color-secondary-container,var(--detail-panel));color:var(--md-sys-color-on-secondary-container,var(--detail-ink));min-width:0}
+.drawerContent dl>.detailAmount :is(dt,dd,svg){color:inherit}.drawerContent dl>.detailAmount dd{font-size:1.25rem;font-weight:650;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
