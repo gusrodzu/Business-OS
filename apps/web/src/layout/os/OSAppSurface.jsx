@@ -27,6 +27,12 @@ function sectionIcon(label,to){
  * No duplicated breadcrumb or section-selector header. */
 export default function OSAppSurface({appKey,pathname,children}){
   const [actionSlot,setActionSlot]=useState(null);
+  const [hasAction,setHasAction]=useState(false);
+  useLayoutEffect(()=>{
+    if(!actionSlot)return;
+    const sync=()=>setHasAction(Boolean(actionSlot.querySelector('[data-os-action-bar="true"]')));
+    sync();const observer=new MutationObserver(sync);observer.observe(actionSlot,{childList:true,subtree:true});return ()=>observer.disconnect();
+  },[actionSlot]);
   useLayoutEffect(()=>{
     if(!actionSlot)return;
     const surface=actionSlot.parentElement;
@@ -56,6 +62,8 @@ export default function OSAppSurface({appKey,pathname,children}){
         <OSActionSlotContext.Provider value={actionSlot}>{children}</OSActionSlotContext.Provider>
       </div>
     </div>
-    <div ref={setActionSlot} className={styles.actionSlot} data-os-action-slot="true"/>
+    <div ref={setActionSlot} className={styles.actionSlot} data-os-action-slot="true">
+      {!hasAction?<footer className={styles.defaultActionStatus} aria-label="Estado de la aplicación">{active?.label||identity.label}</footer>:null}
+    </div>
   </section>;
 }
