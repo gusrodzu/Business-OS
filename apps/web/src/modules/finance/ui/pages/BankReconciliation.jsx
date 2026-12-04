@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
 import {useEffect, useMemo, useState} from 'react';
 import {
@@ -258,13 +259,9 @@ export default function BankReconciliation() {
           </p>
         </div>
 
-        <Button
-          icon={Plus}
-          onClick={() => setStatementModal(statementBlank())}
-        >
-          Nueva conciliación
-        </Button>
+        
       </header>
+      <OSAppActionBar action={{label:'Nueva conciliación',Icon:Plus,onClick:() => setStatementModal(statementBlank())}}/>
 
       {message ? (
         <div className={`${styles.message} ${styles[message[0]]}`}>
