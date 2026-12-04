@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useEffect,useMemo,useState} from 'react';
 import {
   Boxes,
@@ -65,7 +66,7 @@ export default function Modules(){
   return <div className={styles.page} aria-busy={loading}>
     <header className={styles.pageHeader}>
       <div><span className={styles.eyebrow}>SaaS Control Plane</span><h1>Configuración de módulos</h1><p>Define qué aplicaciones están habilitadas para esta empresa, administra planes, límites y suscripción.</p></div>
-      <div className={styles.headerActions}><Button variant="secondary" icon={SlidersHorizontal} onClick={()=>setLimitModal({metricKey:'users',metricType:'USERS',limitValue:'',hardLimit:false})}>Límite personalizado</Button><Button icon={Plus} onClick={()=>setPlanModal({planId:data.plans[0]?.id||'',billingDay:Math.min(28,new Date().getDate()),notes:''})}>Asignar plan</Button></div>
+      <div className={styles.headerActions}><Button variant="secondary" icon={SlidersHorizontal} onClick={()=>setLimitModal({metricKey:'users',metricType:'USERS',limitValue:'',hardLimit:false})}>Límite personalizado</Button><OSAppActionBar action={{label:'Asignar plan',Icon:Plus,onClick:()=>setPlanModal({planId:data.plans[0]?.id||'',billingDay:Math.min(28,new Date().getDate()),notes:''})}}/></div>
     </header>
 
     {loading?<p role="status">Cargando módulos y planes…</p>:null}
