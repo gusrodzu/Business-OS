@@ -1,3 +1,4 @@
+import {Dialog} from '../../../../design-system/components/Dialog';
 import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
 import {useEffect,useMemo,useState} from 'react';
@@ -530,15 +531,15 @@ export default function BusinessParties(){
 
     <DetailDrawer
       open={partyModal}
-      onClose={()=>setPartyModal(false)}
+      onClose={()=>{if(!busy)setPartyModal(false)}}
       title={partyForm.__editing?'Editar tercero':'Nuevo tercero'}
       subtitle="Identidad maestra · Business Party"
       footer={<div className={styles.drawerFormActions}>
-        <Button type="button" variant="secondary" onClick={()=>setPartyModal(false)}>Cancelar</Button>
+        <Button type="button" variant="secondary" disabled={busy} onClick={()=>setPartyModal(false)}>Cancelar</Button>
         <Button type="submit" form="party-drawer-form" disabled={busy}><Check size={16}/> Guardar</Button>
       </div>}
     >
-      <form id="party-drawer-form" className={styles.drawerForm} onSubmit={saveParty}>
+      <form id="party-drawer-form" className={styles.drawerForm} aria-busy={busy} onSubmit={saveParty}>
         <div className={styles.formGrid}>
           <label>Tipo<select value={partyForm.type} onChange={e=>setPartyForm({...partyForm,type:e.target.value})}>
             <option value="ORGANIZATION">Organización</option>
@@ -582,15 +583,15 @@ export default function BusinessParties(){
 
     <DetailDrawer
       open={contactModal}
-      onClose={()=>setContactModal(false)}
+      onClose={()=>{if(!busy)setContactModal(false)}}
       title="Agregar contacto"
       subtitle={detail?.displayName||'Tercero'}
       footer={<div className={styles.drawerFormActions}>
-        <Button type="button" variant="secondary" onClick={()=>setContactModal(false)}>Cancelar</Button>
+        <Button type="button" variant="secondary" disabled={busy} onClick={()=>setContactModal(false)}>Cancelar</Button>
         <Button type="submit" form="contact-drawer-form" disabled={busy}>Agregar contacto</Button>
       </div>}
     >
-      <form id="contact-drawer-form" className={styles.drawerForm} onSubmit={saveContact}>
+      <form id="contact-drawer-form" className={styles.drawerForm} aria-busy={busy} onSubmit={saveContact}>
         <div className={styles.formGrid}>
           <label className={styles.span2}>Nombre<input required value={contactForm.name} onChange={e=>setContactForm({...contactForm,name:e.target.value})}/></label>
           <label>Cargo<input value={contactForm.jobTitle} onChange={e=>setContactForm({...contactForm,jobTitle:e.target.value})}/></label>
@@ -605,15 +606,15 @@ export default function BusinessParties(){
 
     <DetailDrawer
       open={addressModal}
-      onClose={()=>setAddressModal(false)}
+      onClose={()=>{if(!busy)setAddressModal(false)}}
       title="Agregar dirección"
       subtitle={detail?.displayName||'Tercero'}
       footer={<div className={styles.drawerFormActions}>
-        <Button type="button" variant="secondary" onClick={()=>setAddressModal(false)}>Cancelar</Button>
+        <Button type="button" variant="secondary" disabled={busy} onClick={()=>setAddressModal(false)}>Cancelar</Button>
         <Button type="submit" form="address-drawer-form" disabled={busy}>Agregar dirección</Button>
       </div>}
     >
-      <form id="address-drawer-form" className={styles.drawerForm} onSubmit={saveAddress}>
+      <form id="address-drawer-form" className={styles.drawerForm} aria-busy={busy} onSubmit={saveAddress}>
         <div className={styles.formGrid}>
           <label>Tipo<select value={addressForm.type} onChange={e=>setAddressForm({...addressForm,type:e.target.value})}>
             {Object.entries(addressLabel).map(([value,label])=><option key={value} value={value}>{label}</option>)}
@@ -632,16 +633,7 @@ export default function BusinessParties(){
       </form>
     </DetailDrawer>
 
-    {duplicatesOpen?<div className={styles.backdrop}>
-      <div className={styles.duplicatesModal}>
-        <header>
-          <div>
-            <strong>Centro de deduplicación</strong>
-            <span>{duplicates.highConfidence} coincidencia(s) de alta confianza · {duplicates.total} candidato(s)</span>
-          </div>
-          <button type="button" onClick={()=>setDuplicatesOpen(false)}><X size={18}/></button>
-        </header>
-
+    {duplicatesOpen?<Dialog open size="lg" title="Centro de deduplicación" eyebrow={`${duplicates.highConfidence} coincidencia(s) de alta confianza · ${duplicates.total} candidato(s)`} onClose={()=>{if(!busy)setDuplicatesOpen(false)}} actions={<Button type="button" variant="secondary" disabled={busy} onClick={()=>setDuplicatesOpen(false)}>Cerrar</Button>}>
         <div className={styles.duplicateBody}>
           {duplicatesBusy?<div className={styles.detailEmpty}>Analizando identidades…</div>:
           duplicates.candidates.length===0?<div className={styles.detailEmpty}>
@@ -670,7 +662,6 @@ export default function BusinessParties(){
             </div>
           </div>)}
         </div>
-      </div>
-    </div>:null}
+    </Dialog>:null}
   </div>;
 }
