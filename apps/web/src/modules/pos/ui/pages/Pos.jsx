@@ -1,6 +1,7 @@
 import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
-import {useEffect,useState} from 'react';
+import {useWindowCloseGuard} from '../../../../layout/os/WindowCloseGuardContext';
+import {useEffect,useRef,useState} from 'react';
 import {
   Banknote,
   Calculator,
@@ -66,6 +67,8 @@ export default function Pos(){
   const [message,setMessage]=useState(null);
   const [saving,setSaving]=useState(false);
   const [loading,setLoading]=useState(true);
+  const submitLock=useRef(false);
+  useWindowCloseGuard(saving||cart.length>0);
 
   async function load(){
     setLoading(true);
@@ -81,14 +84,17 @@ export default function Pos(){
   useEffect(()=>{load()},[]);
 
   async function submit(path,body,success,method='POST'){
+    if(submitLock.current)return null;
+    submitLock.current=true;
     setSaving(true);
+    setMessage(null);
     try{
       const r=await apiRequest(path,{method,body});
       setMessage(['success',success]);
       await load();
       return r;
     }catch(e){setMessage(['error',e.message]);return null}
-    finally{setSaving(false)}
+    finally{submitLock.current=false;setSaving(false)}
   }
 
   const activeSession=data.sessions.find(s=>s.id===sessionId&&s.status==='OPEN')||data.sessions.find(s=>s.status==='OPEN')||null;
@@ -144,6 +150,8 @@ export default function Pos(){
   }
 
   async function completeSale(){
+    if(submitLock.current)return;
+    if(!Number.isFinite(pending)||Math.abs(pending)>0.01){setMessage(['error','El importe de los pagos debe coincidir con el total del ticket.']);return;}
     if(!activeSession){setMessage(['error','Abre una sesión de caja primero']);return}
     if(!cart.length){setMessage(['error','Agrega productos al ticket']);return}
     const body={
@@ -175,12 +183,12 @@ export default function Pos(){
       </div>
       <div className={styles.headerActions}>
         <div className={`${styles.sessionPill} ${activeSession?styles.sessionOpen:styles.sessionClosed}`}><span></span>{activeSession?'Caja abierta':'Caja cerrada'}</div>
-        {activeSession?<select className={styles.sessionSelect} aria-label="Caja activa" value={activeSession.id} onChange={e=>setSessionId(e.target.value)}>{data.sessions.filter(s=>s.status==='OPEN').map(s=><option key={s.id} value={s.id}>{s.terminal.code} · {s.terminal.name}</option>)}</select>:<Button variant="secondary" icon={Store} onClick={()=>setOpenModal({terminalId:data.terminals[0]?.id||'',openingAmount:'0',notes:''})}>Abrir caja</Button>}
+        {activeSession?<select className={styles.sessionSelect} aria-label="Caja activa" disabled={saving} value={activeSession.id} onChange={e=>setSessionId(e.target.value)}>{data.sessions.filter(s=>s.status==='OPEN').map(s=><option key={s.id} value={s.id}>{s.terminal.code} · {s.terminal.name}</option>)}</select>:<Button variant="secondary" icon={Store} onClick={()=>setOpenModal({terminalId:data.terminals[0]?.id||'',openingAmount:'0',notes:''})}>Abrir caja</Button>}
         <button className={styles.iconAction} type="button" title="Configuración POS" onClick={()=>setTerminalModal({code:'',name:'',warehouseId:'',active:true,notes:''})}><MoreHorizontal size={19}/></button>
       </div>
     </header>
 
-    {message?<div className={`${styles.message} ${styles[message[0]]}`}><span>{message[1]}</span><button onClick={()=>setMessage(null)}><X size={16}/></button></div>:null}
+    {message?<div className={`${styles.message} ${styles[message[0]]}`} role={message[0]==='error'?'alert':'status'}><span>{message[1]}</span><button onClick={()=>setMessage(null)}><X size={16}/></button></div>:null}
 
     
 
