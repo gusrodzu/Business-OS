@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import NativeFormLayer from '../../../../design-system/components/NativeFormLayer';
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
 import {useEffect, useMemo, useState} from 'react';
@@ -63,7 +64,8 @@ export default function Payroll(){
   }
 
   return <div className={styles.page}>
-    <header className={styles.header}><div><span className={styles.eyebrow}>Recursos humanos</span><h1>Prenómina</h1><p>Calcula periodos de pago, integra bonos, tiempo extra e incidencias y controla su aprobación.</p></div><Button icon={Plus} onClick={()=>setModal(blank())}>Nuevo periodo</Button></header>
+    <header className={styles.header}><div><span className={styles.eyebrow}>Recursos humanos</span><h1>Prenómina</h1><p>Calcula periodos de pago, integra bonos, tiempo extra e incidencias y controla su aprobación.</p></div></header>
+      <OSAppActionBar action={{label:'Nuevo periodo',Icon:Plus,onClick:()=>setModal(blank())}}/>
     {message?<div className={`${styles.message} ${styles[message[0]]}`}>{message[1]}</div>:null}
     <section className={styles.metrics}>
       <KpiCard><Banknote/><span>Periodos</span><KpiInfo title="Periodos de pren\u00f3mina">Cantidad total de periodos de nómina creados.</KpiInfo><strong>{data.stats.periods}</strong></KpiCard>
