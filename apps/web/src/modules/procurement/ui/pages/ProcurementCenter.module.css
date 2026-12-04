@@ -144,3 +144,14 @@
 .page{min-width:0;max-width:100%}
 .page>*{min-width:0}
 .tableCard{min-width:0;max-width:100%}
+
+/* Workspace UI 2.0 — purchasing activity uses estimated request amounts. */
+:global([data-os-surface-version='3']) .page .overviewGrid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px}
+:global([data-os-surface-version='3']) .page .chart{background:var(--ws-window-frame);min-height:0;padding:14px;gap:8px;border-radius:0}
+:global([data-os-surface-version='3']) .page .barColumn{grid-template-rows:112px auto auto auto;gap:5px}
+:global([data-os-surface-version='3']) .page .barTrack{height:112px;background:repeating-linear-gradient(to top,transparent 0,transparent 27px,var(--ws-line) 27px,var(--ws-line) 28px)}
+:global([data-os-surface-version='3']) .page .barTrack i{min-height:0;background:var(--md-sys-color-primary,#3478e5);border-radius:5px 5px 0 0}
+.chartAmount{font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+:global([data-os-surface-version='3']) .page .panelHeader{flex-wrap:wrap;min-height:0}
+@container os-app-content (max-width:900px){:global([data-os-surface-version='3']) .page .overviewGrid{grid-template-columns:minmax(0,1fr)}}
+@container os-app-content (max-width:480px){:global([data-os-surface-version='3']) .page .chart{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}:global([data-os-surface-version='3']) .page .barColumn{grid-template-rows:80px auto auto auto}:global([data-os-surface-version='3']) .page .barTrack{height:80px}}
