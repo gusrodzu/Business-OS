@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
 import {useEffect, useMemo, useState} from 'react';
 import {
@@ -252,14 +253,10 @@ export default function Budgets() {
           >
             Centro de costo
           </Button>
-          <Button
-            icon={Plus}
-            onClick={() => setBudgetModal(blankBudget(year))}
-          >
-            Nuevo presupuesto
-          </Button>
+          
         </div>
       </header>
+      <OSAppActionBar action={{label:'Nuevo presupuesto',Icon:Plus,onClick:() => setBudgetModal(blankBudget(year))}}/>
 
       {message ? (
         <div className={`${styles.message} ${styles[message[0]]}`}>
