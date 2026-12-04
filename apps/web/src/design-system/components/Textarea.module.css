@@ -25,3 +25,9 @@
  :global([data-pocket-os='true'][data-os-app='true']) .field .control.hasError:focus{outline-color:var(--md-sys-color-error);border-color:var(--md-sys-color-error)}
  :global([data-pocket-os='true'][data-os-app='true']) .field .control::placeholder{color:var(--anna-field-muted);opacity:1}
 }
+
+/* Workspace UI 2.0: consistent form guidance and error states. */
+.field{gap:7px;min-width:0}.label{font-size:var(--bb26-control-label-size,.8125rem);font-weight:650;line-height:1.35;overflow-wrap:anywhere}.hint,.error{font-size:var(--bb26-help-text-size,.75rem);line-height:1.45;overflow-wrap:anywhere}.control{min-width:0;max-width:100%;box-sizing:border-box}.control.hasError{border-color:var(--md-sys-color-error)}
+.control:disabled{opacity:.72;cursor:not-allowed}.control.hasError:focus{border-color:var(--md-sys-color-error);outline-color:var(--md-sys-color-error);box-shadow:0 0 0 1px var(--md-sys-color-error)}
+@media(max-width:760px){.control{font-size:16px!important}}
+@media(forced-colors:active){.control:focus{outline:2px solid Highlight;outline-offset:2px}}
