@@ -1,7 +1,8 @@
 import {DataTable} from '../../../../design-system/components/DataTable';
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
 import {statusLabel} from '../../../../design-system/i18n/uiLanguage.js';
-import {useEffect,useMemo,useState} from 'react';
+import {useWindowCloseGuard} from '../../../../layout/os/WindowCloseGuardContext';
+import {useEffect,useMemo,useRef,useState} from 'react';
 import {useNavigate,useSearchParams} from 'react-router-dom';
 import {
   AlertTriangle,ArrowLeftRight,CheckCircle2,FileSpreadsheet,FileUp,
@@ -78,6 +79,8 @@ export default function DataHub(){
   const [selectedSheet,setSelectedSheet]=useState('');
   const [busy,setBusy]=useState(false);
   const [msg,setMsg]=useState(null);
+  const operationLock=useRef(false);
+  useWindowCloseGuard(busy||Boolean(file||prepared));
 
   const load=async()=>{
     try{
@@ -115,6 +118,8 @@ export default function DataHub(){
       return;
     }
 
+    if(operationLock.current)return;
+    operationLock.current=true;
     setBusy(true);
     setPrepared(null);
     setMsg(null);
@@ -148,6 +153,7 @@ export default function DataHub(){
     }catch(e){
       setMsg(['error',e.message]);
     }finally{
+      operationLock.current=false;
       setBusy(false);
     }
   }
@@ -155,6 +161,8 @@ export default function DataHub(){
   async function commit(){
     if(!prepared?.job?.id)return;
 
+    if(operationLock.current)return;
+    operationLock.current=true;
     setBusy(true);
     try{
       const result=await apiRequest(
@@ -177,11 +185,13 @@ export default function DataHub(){
     }catch(e){
       setMsg(['error',e.message]);
     }finally{
+      operationLock.current=false;
       setBusy(false);
     }
   }
 
   async function rollback(job){
+    if(operationLock.current)return;
     const accepted=await confirmAction(
       `¿Revertir la importación "${job.fileName}"?\n\n`+
       `Los registros creados por este lote se intentarán eliminar y los registros actualizados volverán a su snapshot anterior. `+
@@ -190,6 +200,8 @@ export default function DataHub(){
 
     if(!accepted)return;
 
+    if(operationLock.current)return;
+    operationLock.current=true;
     setBusy(true);
     try{
       const result=await apiRequest(
@@ -208,6 +220,7 @@ export default function DataHub(){
     }catch(e){
       setMsg(['error',e.message]);
     }finally{
+      operationLock.current=false;
       setBusy(false);
     }
   }
@@ -215,20 +228,21 @@ export default function DataHub(){
   const creates=prepared?.diffSummary?.creates||0;
   const updates=prepared?.diffSummary?.updates||0;
 
-  return <AppNavigationLayout label="Navegación de Importar datos" active={section} onChange={setSection} items={[{id:'import',label:'Importar datos',Icon:FileUp},{id:'history',label:'Historial de importaciones',Icon:History}]}><div className={styles.page}>
+  return <AppNavigationLayout label="Navegación de Importar datos" active={section} onChange={id=>{if(!busy)setSection(id)}} items={[{id:'import',label:'Importar datos',Icon:FileUp},{id:'history',label:'Historial de importaciones',Icon:History}]}><div className={styles.page}>
     <header className={styles.header}>
       <div>
-        <span>BuzzBee Core · Importación Inteligente</span>
+        <span>HaibuOS · Importación Inteligente</span>
         <h1>Importa tus datos históricos</h1>
-        <p>Sube Excel o CSV, deja que BuzzBee interprete columnas, valida duplicados y revisa todo antes de importar.</p>
+        <p>Sube Excel o CSV, deja que HaibuOS interprete columnas, valida duplicados y revisa todo antes de importar.</p>
       </div>
-      <Button variant="secondary" onClick={load}>
+      <Button variant="secondary" disabled={busy} onClick={load}>
         <RefreshCw size={16}/> Actualizar
       </Button>
     </header>
 
-    {msg?<div className={`${styles.message} ${styles[msg[0]]}`}>{msg[1]}</div>:null}
+    {msg?<div className={`${styles.message} ${styles[msg[0]]}`} role={msg[0]==='error'?'alert':'status'}>{msg[1]}</div>:null}
 
+    {busy?<p role="status" aria-live="polite">Procesando datos…</p>:null}
     <KpiGrid>
       <KpiCard>
         <FileSpreadsheet/>
@@ -265,7 +279,7 @@ export default function DataHub(){
 
     <div hidden={section!=='import'} style={{display:section==='import'?'contents':'none'}}><section className={styles.moduleImportSection}>
       <div className={styles.sectionTitle}>
-        <div><span>Importación por módulo</span><h2>Trae tus bases históricas a BuzzBee</h2><p>Cada departamento puede importar su archivo y BuzzBee interpreta la estructura antes de tocar datos reales.</p></div>
+        <div><span>Importación por módulo</span><h2>Trae tus bases históricas a HaibuOS</h2><p>Cada departamento puede importar su archivo y HaibuOS interpreta la estructura antes de tocar datos reales.</p></div>
         <Sparkles size={22}/>
       </div>
       <div className={styles.moduleCards}>
@@ -355,7 +369,7 @@ export default function DataHub(){
         <div>
           <span>Paso 2</span>
           <h2>Mapeo de columnas</h2>
-          <p>Relaciona tu archivo con el modelo oficial de datos de BuzzBee.</p>
+          <p>Relaciona tu archivo con el modelo oficial de datos de HaibuOS.</p>
         </div>
         <Badge tone={requiredMissing.length?'warning':'success'}>
           {requiredMissing.length
@@ -365,7 +379,7 @@ export default function DataHub(){
       </div>
 
       <div className={styles.interpretation}>
-        <div><Sparkles size={18}/><span><strong>BuzzBee detectó: {labels[analysis.detectedEntityType]||analysis.detectedEntityType}</strong><small>Confianza de interpretación: {analysis.confidence??0}% · {analysis.totalRows} filas</small></span></div>
+        <div><Sparkles size={18}/><span><strong>HaibuOS detectó: {labels[analysis.detectedEntityType]||analysis.detectedEntityType}</strong><small>Confianza de interpretación: {analysis.confidence??0}% · {analysis.totalRows} filas</small></span></div>
         {analysis.sheets?.length>1?<label>Hoja del Excel<select disabled={busy} value={selectedSheet||analysis.sheetName} onChange={e=>{setSelectedSheet(e.target.value);setMapping({});setPrepared(null)}}>{analysis.sheets.map(sh=><option key={sh.name} value={sh.name}>{sh.name} · {sh.rowCount} filas · {labels[sh.detectedEntityType]||sh.detectedEntityType} {sh.confidence}%</option>)}</select></label>:null}
         {analysis.sheets?.length>1&&selectedSheet&&selectedSheet!==analysis.sheetName?<Button variant="secondary" disabled={busy} onClick={()=>postFile(false)}>Analizar esta hoja</Button>:null}
       </div>
