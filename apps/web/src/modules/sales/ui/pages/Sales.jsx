@@ -1,3 +1,4 @@
+import {Dialog} from '../../../../design-system/components/Dialog';
 import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
 import {useEffect, useMemo, useState} from 'react';
@@ -420,16 +421,12 @@ export default function Sales({osMode = false}) {
       )}
 
       {quoteModal ? (
-        <div className={styles.overlay}>
-          <form className={`${styles.modal} ${styles.largeModal}`} onSubmit={saveQuote}>
-            <div className={styles.modalHeader}>
-              <div>
-                <span>Ventas</span>
-                <h2>Nueva cotización</h2>
-              </div>
-              <button type="button" onClick={() => setQuoteModal(null)}><X /></button>
-            </div>
-
+        <Dialog open onClose={() => setQuoteModal(null)} title="Nueva cotización" eyebrow="Ventas" size="lg"
+          actions={<>
+            <Button type="button" variant="ghost" onClick={() => setQuoteModal(null)}>Cancelar</Button>
+            <Button type="submit" form="sales-quote-form" loading={saving}>Crear cotización</Button>
+          </>}>
+          <form id="sales-quote-form" onSubmit={saveQuote}>
             <div className={styles.modalBody}>
               <label>
                 Cliente
@@ -584,17 +581,8 @@ export default function Sales({osMode = false}) {
                 </label>
               </div>
             </div>
-
-            <div className={styles.modalFooter}>
-              <Button type="button" variant="ghost" onClick={() => setQuoteModal(null)}>
-                Cancelar
-              </Button>
-              <Button type="submit" loading={saving}>
-                Crear cotización
-              </Button>
-            </div>
           </form>
-        </div>
+        </Dialog>
       ) : null}
 
       <DetailDrawer
