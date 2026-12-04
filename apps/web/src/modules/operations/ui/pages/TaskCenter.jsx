@@ -26,6 +26,7 @@ import {
   ArrowDownWideNarrow,
 } from 'lucide-react';
 import {operationsRequest as apiRequest} from '../../services/operationsApi';
+import {Textarea} from '../../../../design-system/components/Textarea';
 import {Badge, Button} from '../../../../design-system/components';
 import {
   EmptyState,
@@ -193,7 +194,7 @@ export default function TaskCenter() {
       <div className={styles.listHead} aria-hidden="true"><span>Actividad</span><span>Estado y atención</span></div>
       <div className={styles.taskList} data-task-list="true" aria-busy={loading}>
         {!filtered.length ? <EmptyState title={query.trim()?"No encontramos tareas":"No hay tareas en esta vista"} description={query.trim()?"Prueba con otra búsqueda.":"Selecciona otra vista del menú lateral o vuelve a Mi bandeja."} action={query.trim()?{label:"Limpiar búsqueda",onClick:()=>setQuery("")}:view!=='mine'?{label:"Ver todas",onClick:()=>selectView('mine')}:undefined}/> : filtered.map((task) => (
-          <button type="button" key={task.id} data-task-record={task.id} data-priority={task.priority} data-kind={task.kind} className={styles.taskRow} onClick={() => {setSelected(task); setComment(''); setDecisionError('');}}>
+          <button type="button" key={task.id} disabled={saving} data-task-record={task.id} data-priority={task.priority} data-kind={task.kind} className={styles.taskRow} onClick={() => {setSelected(task); setComment(''); setDecisionError('');}}>
             <span className={`${styles.taskIcon} ${styles[`priority_${task.priority}`]}`}>{task.kind === 'approval' ? <FileCheck2 size={18}/> : <PackageX size={18}/>}</span>
             <div className={styles.taskMain}><div><strong>{task.category}{task.reference!==task.category && task.reference!==task.title ? ` · ${task.reference}` : ''}</strong>{task.priority === 'critical' ? <Badge tone="danger">Crítica</Badge> : task.priority === 'high' ? <Badge tone="warning">Alta</Badge> : <Badge tone="info">Normal</Badge>}</div><h3>{task.title}</h3><p>{task.subtitle}</p></div>
             <div className={styles.taskDue}><strong>{task.dueLabel}</strong><small className={styles.taskStatus}>{statusLabels[task.status]||'Pendiente'}</small>{task.date&&<small>{formatDate(task.date)}</small>}</div>
@@ -216,7 +217,7 @@ export default function TaskCenter() {
       title={selected?.title}
       subtitle={selected?.reference}
       status={selected ? <><Badge tone={selected.status==='PENDING'?'warning':selected.status==='APPROVED'||selected.status==='COMPLETED'?'success':selected.status==='REJECTED'?'danger':'neutral'}>{statusLabels[selected.status]||selected.status}</Badge><Badge tone={selected.priority==='critical'?'danger':selected.priority==='high'?'warning':'info'}>{priorityLabels[selected.priority]}</Badge></> : null}
-      footer={<div className={styles.detailActions} data-task-detail-actions="true">
+      footer={<div className={styles.detailActions} data-task-detail-actions="true" aria-busy={saving}>
         <button type="button" data-task-action="cancel" disabled={saving} onClick={()=>setSelected(null)}>Cancelar</button>
         <div className={styles.decisionActions}>
           {selected?.kind==='approval'&&selected?.source?.status==='PENDING'?<>
@@ -235,7 +236,7 @@ export default function TaskCenter() {
           {selected.source?.amount!=null?<div className={styles.detailAmount}><Coins size={19} aria-hidden="true"/><div><dt>Importe</dt><dd>{money(selected.source.amount,selected.source.currency)}</dd></div></div>:null}
         </dl></section>
         <section><h3><Layers size={18} aria-hidden="true"/>Contexto</h3><p>{selected.subtitle}</p></section>
-        {selected.kind === 'approval' && selected.source?.status === 'PENDING' ? <section><h3><MessageSquare size={18} aria-hidden="true"/>Comentario de decisión</h3><label className={styles.commentField}>Comentario opcional<textarea rows={3} value={comment} disabled={saving} placeholder="Agrega un comentario sobre tu decisión…" onChange={event=>setComment(event.target.value)}/></label></section> : null}
+        {selected.kind === 'approval' && selected.source?.status === 'PENDING' ? <section><h3><MessageSquare size={18} aria-hidden="true"/>Comentario de decisión</h3><Textarea label="Comentario opcional" rows={3} value={comment} disabled={saving} placeholder="Agrega un comentario sobre tu decisión…" onChange={event=>setComment(event.target.value)}/></section> : null}
         <button type="button" className={styles.openModule} disabled={saving} onClick={() => {navigate(selected.route); setSelected(null);}}><Link2 size={18} aria-hidden="true"/><span>Ver registro relacionado</span><ChevronRight size={16} aria-hidden="true"/></button>
       </div> : null}
     </EntityDrawer>
