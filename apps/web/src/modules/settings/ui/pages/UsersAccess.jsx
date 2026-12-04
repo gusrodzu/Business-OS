@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {Plus, ShieldCheck, UserCheck, UserPlus, Users as UsersIcon, X} from 'lucide-react';
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {settingsRequest as apiRequest} from '../../services/settingsApi';
@@ -120,9 +121,7 @@ export default function UsersAccess() {
           <h1>Usuarios, roles y permisos</h1>
           <p>Controla quién puede entrar al ERP y qué acciones puede realizar.</p>
         </div>
-        <Button icon={tab === 'users' ? UserPlus : Plus} onClick={() => tab === 'users' ? setUserForm({...emptyUser}) : setRoleForm({...emptyRole})}>
-          {tab === 'users' ? 'Nuevo usuario' : 'Nuevo rol'}
-        </Button>
+        <OSAppActionBar action={{label:tab==='users'?'Nuevo usuario':'Nuevo rol',Icon:tab==='users'?UserPlus:Plus,onClick:()=>tab==='users'?setUserForm({...emptyUser}):setRoleForm({...emptyRole}),disabled:saving||Boolean(userForm||roleForm)}}/>
       </header>
 
       {message ? <div className={`${styles.message} ${styles[message.type]}`} role={message.type==='error'?'alert':'status'}>{message.text}</div> : null}
