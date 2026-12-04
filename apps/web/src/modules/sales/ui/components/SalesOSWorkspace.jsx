@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useState} from 'react';
 import {
   ArrowLeft, CalendarDays, CheckCircle2, ChevronRight, FileText,
@@ -127,9 +128,7 @@ export default function SalesOSWorkspace({
         <OSWorkspaceSearch className={styles.search} value={query}
           onChange={changeQuery} label="Buscar documento, folio o cliente"
           placeholder="Buscar folio o cliente…" />
-        <button className={styles.newButton} type="button" onClick={onNewQuote}>
-          <Plus size={19} aria-hidden="true"/> Nueva cotización
-        </button>
+        <OSAppActionBar action={{label:'Nueva cotización',Icon:Plus,onClick:onNewQuote}}/>
       </header>
 
       <OSFilterRail className={styles.filters} label="Filtrar por estado"
