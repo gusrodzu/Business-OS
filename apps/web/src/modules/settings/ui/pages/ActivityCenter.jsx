@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {
@@ -172,9 +173,7 @@ export default function ActivityCenter() {
           </p>
         </div>
 
-        <Button icon={Megaphone} onClick={() => setModal(blankNotification())}>
-          Crear notificación
-        </Button>
+        <OSAppActionBar action={{label:'Crear notificación',Icon:Megaphone,disabled:saving||Boolean(modal),onClick:()=>setModal(blankNotification())}}/>
       </header>
 
       {message ? (
