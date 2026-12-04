@@ -24,10 +24,11 @@ export default function AccountsReceivable(){const [invoices,setInvoices]=useSta
 >
   {detail?<div className={styles.standardDetailStack}>
     <ModalSection title="Resumen financiero" icon={ReceiptText}>
+      <div className={styles.financialBalance}><span>Saldo pendiente</span><strong>{money(detail.balance,detail.currency)}</strong></div>
       <ModalInfoGrid items={[
         {label:'Total',value:money(detail.total,detail.currency)},
         {label:'Cobrado',value:money(detail.paidAmount,detail.currency)},
-        {label:'Saldo',value:money(detail.balance,detail.currency)},
+        
         {label:'Vencimiento',value:new Date(detail.dueDate).toLocaleDateString('es-MX')},
         {label:'Cliente',value:detail.customer?.commercialName||detail.customer?.legalName},
         {label:'Moneda',value:detail.currency}

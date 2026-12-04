@@ -45,10 +45,11 @@ export default function AccountsPayable(){
   >
     {detail?<div className={styles.standardDetailStack}>
       <ModalSection title="Resumen financiero" icon={WalletCards}>
-        <ModalInfoGrid items={[
+        <div className={styles.financialBalance}><span>Saldo pendiente</span><strong>{money(detail.balance,detail.currency)}</strong></div>
+      <ModalInfoGrid items={[
           {label:'Total',value:money(detail.total,detail.currency)},
           {label:'Pagado',value:money(detail.paidAmount,detail.currency)},
-          {label:'Saldo',value:money(detail.balance,detail.currency)},
+          
           {label:'Vencimiento',value:new Date(detail.dueDate).toLocaleDateString('es-MX')},
           {label:'Proveedor',value:detail.supplier?.commercialName||detail.supplier?.legalName},
           {label:'Orden relacionada',value:detail.purchaseOrder?.folio||'Sin orden vinculada'}
