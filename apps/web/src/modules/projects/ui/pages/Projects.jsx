@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {
   AlertTriangle,
@@ -331,9 +332,7 @@ export default function Projects() {
               Registrar horas
             </Button>
           ) : null}
-          <Button icon={Plus} onClick={() => setProjectModal(blankProject())}>
-            Nuevo proyecto
-          </Button>
+          
         </div>
       </header>
 
@@ -442,7 +441,7 @@ export default function Projects() {
               <FolderKanban size={38} />
               <h2>Crea tu primer proyecto</h2>
               <p>Conecta clientes, equipo, tareas, compras, ventas y costos.</p>
-              <Button icon={Plus} onClick={() => setProjectModal(blankProject())}>Nuevo proyecto</Button>
+              
             </Card>
           ) : (
             <>
@@ -487,6 +486,7 @@ export default function Projects() {
         </main>
       </div>
 
+    <OSAppActionBar action={{label:"Nuevo proyecto",Icon:Plus,onClick:() => setProjectModal(blankProject()),disabled:saving}}/>
       {projectModal ? (
         <ProjectModal
           value={projectModal}
