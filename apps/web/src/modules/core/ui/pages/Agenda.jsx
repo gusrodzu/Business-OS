@@ -614,20 +614,20 @@ function EventModal({value,setValue,employees,saving,error,onClose,onSubmit,onDe
   return <dialog ref={overlayRef} className={styles.eventLayer} data-os-event-editor="true" aria-label={editing?'Editar evento':'Nuevo evento'} aria-modal="true" onCancel={event=>{event.preventDefault();event.stopPropagation();onClose();}} onClick={event=>{if(event.target===event.currentTarget)onClose();}}>
     <div ref={dialogRef} className={styles.eventPanel} data-event-editor-panel="true" data-os-elevation="3" data-ws-window-kind="form">
       <header className={styles.eventHeading} data-ws-region="header">
-        <div><span>{editing?'Editar evento':'Calendario Business OS'}</span><h2>{editing?'Actualizar evento':'Nuevo evento'}</h2></div>
+        <div><span>{editing?'Editar evento':'Calendario HaibuOS'}</span><h2>{editing?'Actualizar evento':'Nuevo evento'}</h2></div>
         <button type="button" data-ws-close="true" aria-label="Cerrar evento" disabled={saving} onClick={onClose}><X size={19}/></button>
       </header>
-      <form className={styles.editorForm} onSubmit={onSubmit}>
+      <form className={styles.editorForm} aria-busy={saving} onSubmit={onSubmit}>
         <div className={styles.eventContent} data-ws-region="body" data-scroll-region="local">
           {saving?<StatusMessage type="loading" title="Procesando…" message="Espera mientras se completa la operación."/>:null}
           {error?<StatusMessage type={error.type||'error'} title={error.type==='warning'?'Revisa la información':'No se pudo completar la operación'} message={error.message||error}/>:null}
           <section className={styles.editorSection} aria-label="Información del evento">
-          <Input label="Título" required maxLength="180" value={value.title} onChange={e=>setValue(v=>({...v,title:e.target.value}))}/>
-          <label className={styles.textareaField}>Descripción<textarea rows="3" maxLength="3000" value={value.description} onChange={e=>setValue(v=>({...v,description:e.target.value}))}/></label>
+          <Input label="Título" disabled={saving} required maxLength="180" value={value.title} onChange={e=>setValue(v=>({...v,title:e.target.value}))}/>
+          <label className={styles.textareaField}>Descripción<textarea disabled={saving} rows="3" maxLength="3000" value={value.description} onChange={e=>setValue(v=>({...v,description:e.target.value}))}/></label>
           </section>
           <section className={styles.editorSection} aria-label="Fecha y horario"><h3>Fecha y horario</h3>
-          <label className={styles.checkRow}><input type="checkbox" checked={value.allDay} onChange={e=>setValue(v=>({...v,allDay:e.target.checked,startAt:e.target.checked?v.startAt.split('T')[0]:`${v.startAt}T09:00`,endAt:v.endAt?(e.target.checked?v.endAt.split('T')[0]:`${v.endAt}T10:00`):''}))}/><span><strong>Todo el día</strong><small>Oculta la hora del evento en el calendario</small></span></label>
-          <EventScheduleFields value={value} setValue={setValue}/>
+          <label className={styles.checkRow}><input type="checkbox" disabled={saving} checked={value.allDay} onChange={e=>setValue(v=>({...v,allDay:e.target.checked,startAt:e.target.checked?v.startAt.split('T')[0]:`${v.startAt}T09:00`,endAt:v.endAt?(e.target.checked?v.endAt.split('T')[0]:`${v.endAt}T10:00`):''}))}/><span><strong>Todo el día</strong><small>Oculta la hora del evento en el calendario</small></span></label>
+          <EventScheduleFields value={value} setValue={saving?()=>{}:setValue}/>
           </section>
           <section className={styles.editorSection} aria-label="Organización"><h3>Organización</h3>
           <div className={styles.grid2}>
@@ -635,7 +635,7 @@ function EventModal({value,setValue,employees,saving,error,onClose,onSubmit,onDe
             <BusinessSelect label="Responsable" value={value.assigneeEmployeeId} options={[{value:'',label:'Sin responsable'},...employees.map(employee=>({value:employee.id,label:employeeName(employee)+' · '+employee.employeeNumber}))]} onChange={assigneeEmployeeId=>setValue(v=>({...v,assigneeEmployeeId}))} searchable disabled={saving}/>
           </div>
           <BusinessSelect label="Recordatorio" value={value.reminderMinutes} options={reminderOptions} onChange={reminderMinutes=>setValue(v=>({...v,reminderMinutes}))} disabled={saving}/>
-          <small className={styles.helper}><Bell size={12}/> Recordatorio configurado en Business OS.</small>
+          <small className={styles.helper}><Bell size={12}/> Recordatorio configurado en HaibuOS.</small>
           </section>
         </div>
         <footer className={styles.eventActions} data-calendar-editor-actions="true" data-ws-region="footer" data-editing={editing}>
@@ -645,7 +645,7 @@ function EventModal({value,setValue,employees,saving,error,onClose,onSubmit,onDe
           </div>:null}
           <div className={styles.saveActions} role="group" aria-label="Acciones del formulario">
             <Button type="button" variant="ghost" data-editor-action="cancel" onClick={onClose} disabled={saving}>Cancelar</Button>
-            <Button type="submit" data-editor-action="save" loading={saving} icon={editing?Edit3:Plus}>{editing?'Guardar cambios':'Crear evento'}</Button>
+            <Button type="submit" data-editor-action="save" disabled={saving} loading={saving} icon={editing?Edit3:Plus}>{editing?'Guardar cambios':'Crear evento'}</Button>
           </div>
         </footer>
       </form>
