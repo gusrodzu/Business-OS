@@ -388,3 +388,15 @@
 .page :is(button,a,input,select,textarea):focus-visible{outline:2px solid var(--workspace-accent,#2563eb);outline-offset:2px}
 @media(pointer:coarse){.page :is(button,[role='button']){min-height:var(--workspace-touch-target,44px)}}
 @media(prefers-reduced-motion:reduce){.page :is(button,a,input,select,textarea){scroll-behavior:auto}}
+
+/* Workspace UI 2.0 — truthful monthly sales chart, responsive to window width. */
+.overviewGrid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px}
+.activityCard,.attentionCard{min-width:0;border-radius:var(--ws-zone-radius,12px)}
+.miniChart{gap:8px;padding:14px;min-height:0}
+.barColumn{grid-template-rows:112px auto auto;gap:6px}
+.barTrack{height:112px;background:repeating-linear-gradient(to top,transparent 0,transparent 27px,var(--ws-line,var(--color-border)) 27px,var(--ws-line,var(--color-border)) 28px)}
+.barTrack i{min-height:0;background:var(--md-sys-color-primary,#3478e5);border-radius:5px 5px 0 0}
+.barColumn>span{display:block;white-space:normal;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;font-size:.7rem}
+@container os-app-content (max-width:900px){.overviewGrid{grid-template-columns:minmax(0,1fr)}}
+@container os-app-content (max-width:480px){.miniChart{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.barColumn{grid-template-rows:80px auto auto}.barTrack{height:80px}}
+@media(max-width:760px){.overviewGrid{grid-template-columns:minmax(0,1fr)}}
