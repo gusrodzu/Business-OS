@@ -30,7 +30,7 @@ const filters = [
 export default function InventoryOSWorkspace({
   records = [], warehouses = [], summary = {}, view = 'all', viewCounts = {},
   warehouseFilter = '', query = '', onQueryChange, onWarehouseChange,
-  onViewChange, onClearFilters, onOpenCatalog, onOpenMovements, onPurchaseRequest,
+  onViewChange, onClearFilters, onOpenCatalog, onOpenMovements,
 }) {
   const [selectedId, setSelectedId] = useState(null);
   const [showMobileDetail, setShowMobileDetail] = useState(false);
@@ -170,11 +170,7 @@ export default function InventoryOSWorkspace({
                 </dl>
               </section>
               <div className={styles.detailActions}>
-                {available(selected) <= minimum(selected) ? (
-                  <button className={styles.primaryAction} type="button" onClick={onPurchaseRequest}>
-                    <AlertTriangle size={18} aria-hidden="true"/> Crear solicitud de compra
-                  </button>
-                ) : null}
+                
                 <button className={styles.secondaryAction} type="button" onClick={onOpenCatalog}>
                   <Package size={18} aria-hidden="true"/> Ver catálogo
                 </button>

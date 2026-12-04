@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {AlertTriangle,Boxes,CircleDollarSign,Warehouse} from 'lucide-react';
 import {useEffect,useMemo,useState} from 'react';
 import {useLocation, useNavigate} from 'react-router-dom';
@@ -106,6 +107,7 @@ export default function InventoryBalances(){
       onOpenMovements={()=>navigate('/inventario/movimientos')}
       onPurchaseRequest={()=>navigate('/compras/solicitudes')}
     />
+    <OSAppActionBar action={{label:'Solicitar compra',Icon:AlertTriangle,onClick:()=>navigate('/compras/solicitudes')}}/>
   </div>;
 
   return <div className={`${styles.page} ${desktopStyles.desktopBalances}`}>
@@ -139,7 +141,7 @@ export default function InventoryBalances(){
           </div>:<p className={styles.vaultEmpty}>No hay posiciones con stock bajo en este momento.</p>}
           <div className={styles.vaultRestockActions}>
             <Button variant="secondary" onClick={()=>setView('low')}>Ver alertas</Button>
-            <Button onClick={()=>navigate('/compras/solicitudes')}>Solicitar compra</Button>
+            <OSAppActionBar action={{label:'Solicitar compra',Icon:AlertTriangle,onClick:()=>navigate('/compras/solicitudes')}}/>
           </div>
         </section>
       </div>
