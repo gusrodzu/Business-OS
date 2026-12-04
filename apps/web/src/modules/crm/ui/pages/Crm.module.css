@@ -239,3 +239,14 @@
 :global([data-os-surface-version='3']) .funnelTrack{height:10px;background:var(--ws-window-canvas)}
 :global([data-os-surface-version='3']) .funnelTrack i{background:var(--md-sys-color-primary,#3478e5)}
 @container os-app-content (max-width:440px){:global([data-os-surface-version='3']) .funnelTop{grid-template-columns:minmax(0,1fr)}}
+
+/* Workspace UI 2.0: prospect summary, including portaled drawers. */
+.prospectSummary{gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.prospectSummary>div{min-width:0;padding:14px;border:1px solid var(--ws-line,var(--md-sys-color-outline-variant));border-radius:var(--ws-zone-radius,12px);background:var(--ws-window-frame,var(--md-sys-color-surface));color:var(--md-sys-color-on-surface)}
+.prospectSummary>div:first-child{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}
+.prospectSummary>div:first-child :is(span,strong){color:inherit}
+.prospectSummary strong{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.prospectSummary .uxDrawerWide{grid-column:1/-1;overflow-wrap:anywhere}
+.probabilityTrack{height:8px;border-radius:6px;overflow:hidden;background:var(--md-sys-color-surface-container-high,var(--color-border))}
+.probabilityTrack i{display:block;height:100%;background:var(--md-sys-color-primary,#3478e5)}
+@media(forced-colors:active){.probabilityTrack{border:1px solid CanvasText}.probabilityTrack i{background:Highlight;forced-color-adjust:none}}
