@@ -356,3 +356,15 @@
 :global([data-os-surface-version='3']) .page :is(.performanceCard,.bestCard,.funnelCard,.upcomingCard){min-width:0;border:1px solid var(--ws-line,var(--color-border));border-radius:var(--ws-zone-radius,12px);background:var(--ws-window-frame,var(--color-surface))}
 .funnel{gap:8px;padding:14px}.funnel .funnelRow{width:100%;min-width:0;box-sizing:border-box;gap:8px;flex-wrap:wrap;background:var(--color-surface-secondary);font-size:.8125rem}.funnel .funnelRow strong{font-size:.9rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.revenueSummary{display:grid;gap:5px;padding:12px;border-top:1px solid var(--color-border);font-size:.8125rem}.revenueSummary strong{font-size:1.25rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metricNote{font-size:.75rem;color:var(--color-text-secondary)}
 @container os-app-content (max-width:900px){:global([data-os-surface-version='3']) .page .overviewGrid{grid-template-columns:minmax(0,1fr)}:global([data-os-surface-version='3']) .page .performanceCard{grid-row:auto}}
+
+/* Workspace UI 2.0: campaign detail surfaces and budget readability. */
+:global([data-os-surface-version='3']) .page .detailGrid{gap:12px;min-width:0;container-type:inline-size;container-name:campaign-detail}
+:global([data-os-surface-version='3']) .page .detailGrid>:is(.heroCard,.budgetCard,.trackingCard,.contextCard,.leadCard,.expenseCard){min-width:0;border:1px solid var(--ws-line,var(--color-border));border-radius:var(--ws-zone-radius,12px);background:var(--ws-window-frame,var(--color-surface))}
+:global([data-os-surface-version='3']) .page .heroMetrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr));gap:10px}
+:global([data-os-surface-version='3']) .page .heroMetrics>:nth-child(3){background:var(--md-sys-color-secondary-container,var(--color-primary-soft));color:var(--md-sys-color-on-secondary-container,var(--color-text));border-radius:10px;padding:10px}
+:global([data-os-surface-version='3']) .page .heroMetrics>:nth-child(3) :is(strong,small,span){color:inherit}
+:global([data-os-surface-version='3']) .page .detailGrid :is(.heroMetrics,.budgetNumbers,.trackingStats)>*{min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+:global([data-os-surface-version='3']) .page .budgetBody .progress{height:10px;border-radius:6px;background:var(--md-sys-color-surface-container-high,var(--color-border));overflow:hidden}
+:global([data-os-surface-version='3']) .page .budgetBody .progress i{background:var(--md-sys-color-primary,#3478e5)}
+:global([data-os-surface-version='3']) .page .detailGrid :is(.infoRows,.leadList,.expenseList){overflow-wrap:anywhere}
+@container campaign-detail (max-width:520px){:global([data-os-surface-version='3']) .page :is(.budgetNumbers,.trackingStats){grid-template-columns:repeat(2,minmax(0,1fr))}:global([data-os-surface-version='3']) .page .actionRow{flex-wrap:wrap}:global([data-os-surface-version='3']) .page .actionRow>*{flex:1 1 100%}}
