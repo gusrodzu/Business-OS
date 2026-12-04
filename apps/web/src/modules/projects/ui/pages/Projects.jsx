@@ -569,13 +569,13 @@ function Portfolio({project, onEdit}) {
     margin: 0,
     ...(project?.metrics || {}),
   };
-  const budgetBar = Math.min(100, Number(m.budgetUsed) || 0);
+  const budgetBar = Math.max(0, Math.min(100, Number(m.budgetUsed) || 0));
   return (
     <div className={styles.portfolioGrid}>
       <Card className={styles.progressCard}>
         <SectionHeader eyebrow="Entrega" title="Avance del proyecto" />
         <div className={styles.bigProgress}>
-          <div className={styles.progressDial} style={{'--value': `${m.taskProgress * 3.6}deg`}}>
+          <div className={styles.progressDial} style={{'--value': `${Math.max(0, Math.min(100, Number(m.taskProgress) || 0)) * 3.6}deg`}}>
             <span><strong>{m.taskProgress}%</strong><small>completado</small></span>
           </div>
           <div className={styles.progressStats}>
@@ -595,7 +595,7 @@ function Portfolio({project, onEdit}) {
             <Metric label="Ingresos vinculados" value={money(m.revenue)} />
             <Metric label="Margen" value={money(m.margin)} positive={m.margin >= 0} />
           </div>
-          <div className={styles.budgetTrack}><i style={{width: `${budgetBar}%`}} /></div>
+          <div className={styles.budgetTrack} aria-hidden="true"><i style={{width: `${budgetBar}%`}} /></div>
           <footer>
             <span>{m.budgetUsed}% del presupuesto utilizado</span>
             <strong>{money(Math.max(0, Number(project.budget) - m.actualCost))} disponible</strong>
