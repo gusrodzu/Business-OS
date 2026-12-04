@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
 import {useEffect,useState} from 'react';
 import {
@@ -236,7 +237,7 @@ export default function Pos(){
             <div><span>Pagado</span><strong>{money(paid)}</strong></div>
             <div><span>{pending<0?'Cambio':'Pendiente'}</span><strong className={Math.abs(pending)<0.01||pending<0?styles.ok:styles.pending}>{money(Math.abs(pending))}</strong></div>
           </div>
-          <Button className={styles.checkoutButton} disabled={!activeSession||!cart.length||Math.abs(pending)>0.01} onClick={completeSale} loading={saving} icon={CreditCard}>Cobrar {money(total)}</Button>
+          <OSAppActionBar action={{label:saving?'Procesando…':`Cobrar ${money(total)}`,Icon:CreditCard,disabled:saving||!activeSession||!cart.length||Math.abs(pending)>0.01,onClick:completeSale}}/>
         </aside>
       </div>
     </>:null}

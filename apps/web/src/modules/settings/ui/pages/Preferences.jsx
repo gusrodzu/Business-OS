@@ -1,10 +1,11 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useEffect, useRef, useState} from 'react';
 import {useSearchParams} from 'react-router-dom';
 import {Gauge, LayoutDashboard, MonitorCog, Save} from 'lucide-react';
 import {settingsRequest as apiRequest} from '../../services/settingsApi';
 import {useAuth} from '../../../../auth/AuthContext';
 import {useTheme} from '../../../../framework/ThemeContext';
-import {Button, Card, Switch} from '../../../../design-system/components';
+import {Card, Switch} from '../../../../design-system/components';
 import MobileAccountNav from '../components/MobileAccountNav';
 import styles from './PersonalSettings.module.css';
 
@@ -98,7 +99,7 @@ export default function Preferences() {
           <h1>Preferencias</h1>
           <p>Personaliza cómo se ve y se comporta BuzzBee para tu cuenta.</p>
         </div>
-        <Button icon={Save} loading={saving} disabled={saving} onClick={()=>document.getElementById('preferences-settings-form')?.requestSubmit()}>Guardar preferencias</Button>
+        <OSAppActionBar action={{label:saving?'Guardando…':'Guardar preferencias',Icon:Save,disabled:saving,onClick:()=>document.getElementById('preferences-settings-form')?.requestSubmit()}}/>
       </header>
 
       <MobileAccountNav/>

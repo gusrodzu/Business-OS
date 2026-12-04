@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
 import {Building2, Edit3, MapPin, Plus, Save, Trash2, X} from 'lucide-react';
 import {useEffect, useMemo, useRef, useState} from 'react';
@@ -118,7 +119,7 @@ export default function CompanySettings() {
           <h1>Empresa y sucursales</h1>
           <p>Administra la identidad fiscal, datos de contacto y estructura física de la organización.</p>
         </div>
-        <Button icon={Save} loading={saving} onClick={()=>document.getElementById('company-settings-form')?.requestSubmit()}>Guardar cambios</Button>
+        <OSAppActionBar action={{label:saving?'Guardando…':'Guardar cambios',Icon:Save,disabled:saving,onClick:()=>document.getElementById('company-settings-form')?.requestSubmit()}}/>
       </header>
 
       {message ? <div className={`${styles.message} ${styles[message.type]}`} role={message.type==='error'?'alert':'status'}>{message.text}</div> : null}
