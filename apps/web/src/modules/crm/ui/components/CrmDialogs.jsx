@@ -1,12 +1,14 @@
-import {CheckCircle2, Mail, Phone, X} from 'lucide-react';
+import {useId} from 'react';
+import {Dialog} from '../../../../design-system/components/Dialog';
+import {CheckCircle2, Mail, Phone} from 'lucide-react';
 import {Button, Input} from '../../../../design-system/components';
 import styles from './CrmDialogs.module.css';
 
 export function LeadModal({value, setValue, onClose, onSubmit, saving, stages}) {
+  const formId=useId();
   return (
-    <div className={styles.overlay} onMouseDown={onClose}>
-      <form className={styles.modal} onSubmit={onSubmit} onMouseDown={(event) => event.stopPropagation()}>
-        <ModalHeader eyebrow={value.id ? 'Editar oportunidad' : 'Nuevo lead'} title={value.companyName || value.name || 'Datos comerciales'} onClose={onClose} />
+    <Dialog open size="lg" eyebrow={value.id ? 'Editar oportunidad' : 'Nuevo lead'} title={value.companyName || value.name || 'Datos comerciales'} onClose={()=>{if(!saving)onClose()}} actions={<ModalFooter onClose={onClose} saving={saving} formId={formId} label={value.id ? 'Guardar cambios' : 'Crear lead'}/>}>
+      <form id={formId} onSubmit={onSubmit}>
         <div className={styles.modalBody}>
           <div className={styles.grid2}>
             <Input label="Nombre del contacto" required value={value.name} onChange={(event) => setValue((current) => ({...current, name: event.target.value}))} />
@@ -27,17 +29,16 @@ export function LeadModal({value, setValue, onClose, onSubmit, saving, stages}) 
           </div>
           <label>Notas<textarea rows="4" value={value.notes || ''} onChange={(event) => setValue((current) => ({...current, notes: event.target.value}))} /></label>
         </div>
-        <ModalFooter onClose={onClose} saving={saving} label={value.id ? 'Guardar cambios' : 'Crear lead'} />
       </form>
-    </div>
+    </Dialog>
   );
 }
 
 export function ActivityModal({value, setValue, prospects, onClose, onSubmit, saving, activityTypeLabel}) {
+  const formId=useId();
   return (
-    <div className={styles.overlay} onMouseDown={onClose}>
-      <form className={styles.modal} onSubmit={onSubmit} onMouseDown={(event) => event.stopPropagation()}>
-        <ModalHeader eyebrow="Seguimiento CRM" title="Nueva actividad" onClose={onClose} />
+    <Dialog open size="lg" eyebrow="Seguimiento CRM" title="Nueva actividad" onClose={()=>{if(!saving)onClose()}} actions={<ModalFooter onClose={onClose} saving={saving} formId={formId} label={'Registrar actividad'}/>}>
+      <form id={formId} onSubmit={onSubmit}>
         <div className={styles.modalBody}>
           <label>Prospecto<select required value={value.prospectId} onChange={(event) => setValue((current) => ({...current, prospectId: event.target.value}))}><option value="">Seleccionar prospecto</option>{prospects.map((item) => <option key={item.id} value={item.id}>{item.companyName || item.name} · {item.name}</option>)}</select></label>
           <div className={styles.grid2}>
@@ -47,17 +48,16 @@ export function ActivityModal({value, setValue, prospects, onClose, onSubmit, sa
           <Input label="Título" required value={value.title} onChange={(event) => setValue((current) => ({...current, title: event.target.value}))} />
           <label>Descripción<textarea rows="4" value={value.description || ''} onChange={(event) => setValue((current) => ({...current, description: event.target.value}))} /></label>
         </div>
-        <ModalFooter onClose={onClose} saving={saving} label="Registrar actividad" />
       </form>
-    </div>
+    </Dialog>
   );
 }
 
 export function ConversionModal({value, setValue, onClose, onSubmit, saving}) {
+  const formId=useId();
   return (
-    <div className={styles.overlay} onMouseDown={onClose}>
-      <form className={styles.modal} onSubmit={onSubmit} onMouseDown={(event) => event.stopPropagation()}>
-        <ModalHeader eyebrow="Conversión comercial" title="Convertir prospecto a cliente" onClose={onClose} />
+    <Dialog open size="lg" eyebrow="Conversión comercial" title="Convertir prospecto a cliente" onClose={()=>{if(!saving)onClose()}} actions={<ModalFooter onClose={onClose} saving={saving} formId={formId} label={'Crear cliente'}/>}>
+      <form id={formId} onSubmit={onSubmit}>
         <div className={styles.conversionNotice}>
           <CheckCircle2 size={20} />
           <div><strong>{value.prospectName}</strong><p>Se creará un cliente real en el catálogo del ERP y la oportunidad quedará marcada como ganada.</p></div>
@@ -82,26 +82,16 @@ export function ConversionModal({value, setValue, onClose, onSubmit, saving}) {
             <Input label="Límite de crédito" type="number" min="0" step="0.01" value={value.creditLimit} onChange={(event) => setValue((current) => ({...current, creditLimit: event.target.value}))} />
           </div>
         </div>
-        <ModalFooter onClose={onClose} saving={saving} label="Crear cliente" />
       </form>
-    </div>
+    </Dialog>
   );
 }
 
-function ModalHeader({eyebrow, title, onClose}) {
+function ModalFooter({onClose, saving, label, formId}) {
   return (
-    <header className={styles.modalHeader}>
-      <div><span>{eyebrow}</span><h2>{title}</h2></div>
-      <button type="button" onClick={onClose}><X size={19} /></button>
-    </header>
-  );
-}
-
-function ModalFooter({onClose, saving, label}) {
-  return (
-    <footer className={styles.modalFooter}>
-      <Button type="button" variant="ghost" onClick={onClose}>Cancelar</Button>
-      <Button type="submit" loading={saving}>{label}</Button>
-    </footer>
+    <>
+      <Button type="button" variant="ghost" disabled={saving} onClick={onClose}>Cancelar</Button>
+      <Button type="submit" form={formId} loading={saving}>{label}</Button>
+    </>
   );
 }
