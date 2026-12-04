@@ -148,7 +148,7 @@ export default function Reports() {
     const summary = data.summary ?? {};
     const comparison = data.comparison ?? {};
     const rows = [
-      ['REPORTE EJECUTIVO BUZZBEE', ''],
+      ['REPORTE EJECUTIVO HAIBUOS', ''],
       ['Empresa', data.company?.name || ''],
       ['Periodo', `${range.from} a ${range.to}`],
       ['Generado', data.generatedAt ? new Date(data.generatedAt).toLocaleString('es-MX') : ''],
@@ -454,29 +454,30 @@ export default function Reports() {
           <div className={styles.chart}>
             {(data?.monthly ?? []).map((row) => (
               <div className={styles.month} key={row.key}>
-                <div className={styles.bars}>
+                <div className={styles.bars} aria-hidden="true">
                   <span
                     className={styles.salesBar}
-                    style={{height: `${Math.max(5, row.sales / maxMonthly * 100)}%`}}
+                    style={{height: `${Math.max(0, Math.min(100, row.sales / maxMonthly * 100))}%`}}
                     title={`Ventas: ${currency(row.sales, currencyCode)}`}
                   />
                   <span
                     className={styles.collectionBar}
-                    style={{height: `${Math.max(5, row.collections / maxMonthly * 100)}%`}}
+                    style={{height: `${Math.max(0, Math.min(100, row.collections / maxMonthly * 100))}%`}}
                     title={`Cobranza: ${currency(row.collections, currencyCode)}`}
                   />
                   <span
                     className={styles.purchaseBar}
-                    style={{height: `${Math.max(5, row.purchases / maxMonthly * 100)}%`}}
+                    style={{height: `${Math.max(0, Math.min(100, row.purchases / maxMonthly * 100))}%`}}
                     title={`Compras: ${currency(row.purchases, currencyCode)}`}
                   />
                   <span
                     className={styles.payrollBar}
-                    style={{height: `${Math.max(5, row.payroll / maxMonthly * 100)}%`}}
+                    style={{height: `${Math.max(0, Math.min(100, row.payroll / maxMonthly * 100))}%`}}
                     title={`Nómina: ${currency(row.payroll, currencyCode)}`}
                   />
                 </div>
                 <small>{row.label}</small>
+                <dl className={styles.monthAmounts}>{[["Ventas",row.sales],["Cobranza",row.collections],["Compras",row.purchases],["Nómina",row.payroll]].map(([label,value])=><div key={label}><dt>{label}</dt><dd>{currency(value,currencyCode)}</dd></div>)}</dl>
               </div>
             ))}
             {!data?.monthly?.length ? (
