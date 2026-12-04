@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
 import {statusLabel} from '../../../../design-system/i18n/uiLanguage.js';
 import {useEffect, useMemo, useState} from 'react';
@@ -252,14 +253,10 @@ export default function CashFlow() {
               Agregar supuesto
             </Button>
           ) : null}
-          <Button
-            icon={Target}
-            onClick={() => setScenarioModal(scenarioBlank())}
-          >
-            Nuevo escenario
-          </Button>
+          
         </div>
       </header>
+      <OSAppActionBar action={{label:'Nuevo escenario',Icon:Target,onClick:() => setScenarioModal(scenarioBlank())}}/>
 
       {message ? (
         <FeedbackMessage tone={message[0]} className={`${styles.message} ${styles[message[0]]}`}>
