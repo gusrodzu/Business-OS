@@ -185,3 +185,9 @@
 :global([data-os-surface-version='3']) .page .partyRow:hover{background:var(--md-sys-color-surface-container-high)}
 :global([data-os-surface-version='3']) .page .partyRow.selected{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container);box-shadow:inset 3px 0 var(--md-sys-color-primary)}
 @container os-app-content (max-width:760px){:global([data-os-surface-version='3']) .page .partyRow{grid-template-columns:minmax(0,1fr);align-items:start}:global([data-os-surface-version='3']) .page .actions{justify-content:flex-start}:global([data-os-surface-version='3']) .page .toolbar select{width:100%}}
+
+/* Workspace UI 2.0: directory record detail. */
+.summaryGrid{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:8px;padding:12px;border:0}
+.summaryGrid>div:nth-child(n){min-width:0;padding:12px;border:1px solid var(--ws-line,var(--color-border));border-radius:var(--ws-zone-radius,12px);background:var(--ws-window-frame,var(--color-surface));overflow-wrap:anywhere}
+.detailSection{min-width:0;overflow-wrap:anywhere}.detailSection .operationalLinks{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}.detailSection .profileScore{min-width:0;padding:12px;border-radius:10px;background:var(--md-sys-color-secondary-container,var(--color-surface));color:var(--md-sys-color-on-secondary-container,var(--color-text))}.profileTrack{height:8px;margin-top:8px;border-radius:6px;overflow:hidden;background:var(--md-sys-color-surface-container-high,var(--color-border))}.profileTrack i{display:block;height:100%;background:var(--md-sys-color-primary,#3478e5)}
+@media(forced-colors:active){.profileTrack{border:1px solid CanvasText}.profileTrack i{background:Highlight;forced-color-adjust:none}}
