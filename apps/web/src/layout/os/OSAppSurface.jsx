@@ -1,4 +1,4 @@
-import {useState} from 'react';
+import {useLayoutEffect,useState} from 'react';
 import {OSActionSlotContext} from './primitives/OSAppActionBar';
 import {LayoutDashboard, ClipboardList, ShoppingCart, Truck, Users, Package, Wallet, FileText, BarChart3, Settings, ArrowLeftRight, CalendarDays, History, Factory, CreditCard, Receipt, Boxes, Warehouse, Landmark, Banknote, ArrowDownLeft, ArrowUpRight, Calculator, BookOpen, UserRound, FolderOpen, Clock, Scale, ListChecks, PackageCheck, ClipboardCheck, ChartLine, Target} from 'lucide-react';
 import {navigationGroups} from '../../data/navigation';
@@ -27,6 +27,15 @@ function sectionIcon(label,to){
  * No duplicated breadcrumb or section-selector header. */
 export default function OSAppSurface({appKey,pathname,children}){
   const [actionSlot,setActionSlot]=useState(null);
+  useLayoutEffect(()=>{
+    if(!actionSlot)return;
+    const surface=actionSlot.parentElement;
+    const measure=()=>surface?.style.setProperty('--os-action-height',`${actionSlot.offsetHeight}px`);
+    measure();
+    const observer=new ResizeObserver(measure);
+    observer.observe(actionSlot);
+    return ()=>{observer.disconnect();surface?.style.removeProperty('--os-action-height');};
+  },[actionSlot]);
   const identity=getOSAppIdentity(appKey);
   const sections=getOSAppSections(appKey,navigationGroups);
   const active=getActiveOSAppSection(pathname,sections);
