@@ -87,3 +87,13 @@
  :global([data-os-surface-version='3']) .page .search{width:100%}
 }
 @container os-app-content (max-width:440px){:global([data-os-surface-version='3']) .page :is(.metrics,.kpis){grid-template-columns:minmax(0,1fr)!important}:global([data-os-surface-version='3']) .page :is(.metrics,.kpis)> :global([data-kpi-card='true']){border-inline-end:0;border-bottom:1px solid var(--color-border)}}
+
+/* Workspace UI 2.0 — readable projected cash flow, no artificial zero bars. */
+:global([data-os-surface-version='3']) .page .mainGrid{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px}
+:global([data-os-surface-version='3']) .page :is(.chartCard,.riskCard){min-width:0;border:1px solid var(--ws-line);border-radius:var(--ws-zone-radius,12px);background:var(--ws-window-frame)}
+.chart{height:auto;align-items:stretch;gap:12px;padding:16px;overscroll-behavior-inline:contain}
+.month{flex:1 0 132px;min-width:132px;height:auto;grid-template-rows:132px auto auto;gap:6px}
+.bars{height:132px;background:repeating-linear-gradient(to top,transparent 0,transparent 32px,var(--color-border) 32px,var(--color-border) 33px)}
+.bars span{min-height:0;width:24px}.monthValues{display:grid;gap:4px;text-align:left;font-size:.75rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.monthValues span{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px}.monthValues strong{border-top:1px solid var(--color-border);padding-top:5px}.monthValues strong[data-negative=true]{color:var(--md-sys-color-error,#b42318)}
+@container os-app-content (max-width:900px){:global([data-os-surface-version='3']) .page .mainGrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){:global([data-os-surface-version='3']) .page .mainGrid{grid-template-columns:minmax(0,1fr)}}
