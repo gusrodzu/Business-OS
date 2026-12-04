@@ -372,3 +372,11 @@
 :global([data-os-surface-version='3']) .page .header p{font-size:.75rem!important;line-height:1.4!important}
 :global([data-os-surface-version='3']) .page .header .eyebrow{display:none}
 :global([data-os-surface-version='3']) .page .cardHeader{padding:10px 12px;gap:8px;flex-wrap:wrap}:global([data-os-surface-version='3']) .page .filters{gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}:global([data-os-surface-version='3']) .page .tableScroll{overscroll-behavior-inline:contain}:global([data-os-surface-version='3']) .page .freshness{margin-top:4px}:global([data-os-surface-version='3']) .page .kpiTrend{margin-top:4px!important}
+
+/* Workspace UI 2.0 — monthly amounts visible without hover. */
+:global([data-os-surface-version='3']) .page .chart{height:auto;align-items:stretch;overflow-x:auto;gap:12px;padding:14px;overscroll-behavior-inline:contain}
+:global([data-os-surface-version='3']) .page .month{flex:1 0 140px;min-width:140px;height:auto;display:grid;grid-template-rows:144px auto auto;gap:6px}
+:global([data-os-surface-version='3']) .page .bars{height:144px;background:repeating-linear-gradient(to top,transparent 0,transparent 35px,var(--color-border) 35px,var(--color-border) 36px)}
+:global([data-os-surface-version='3']) .page .bars span{min-height:0}
+.monthAmounts{margin:0;display:grid;gap:4px;font-size:.75rem;font-variant-numeric:tabular-nums}.monthAmounts div{display:grid;gap:2px}.monthAmounts dt{color:var(--color-text-secondary)}.monthAmounts dd{margin:0;font-weight:650;overflow-wrap:anywhere}
+@container os-app-content (max-width:900px){:global([data-os-surface-version='3']) .page :is(.mainGrid,.executiveGrid,.tablesGrid){grid-template-columns:minmax(0,1fr)}}
