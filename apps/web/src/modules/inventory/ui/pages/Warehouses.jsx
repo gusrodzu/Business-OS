@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
 import {Building2, Edit3, Plus, Search, Trash2, Warehouse, X} from 'lucide-react';
 import {useEffect, useMemo, useState} from 'react';
@@ -104,8 +105,9 @@ export default function Warehouses() {
           <h1>Almacenes</h1>
           <p>Administra los centros físicos donde se recibirán, resguardarán y moverán productos.</p>
         </div>
-        <Button icon={Plus} onClick={openCreate}>Nuevo almacén</Button>
+        
       </header>
+<OSAppActionBar action={{label:'Nuevo almacén',Icon:Plus,onClick:openCreate}}/>
 
       {message ? <div className={`${styles.message} ${styles[message.type]}`}>{message.text}</div> : null}
 
