@@ -1,8 +1,9 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {Building2, Mail, Save, ShieldCheck, UserRound} from 'lucide-react';
 import {settingsRequest as apiRequest} from '../../services/settingsApi';
 import {useAuth} from '../../../../auth/AuthContext';
-import {Badge, Button, Card, Input} from '../../../../design-system/components';
+import {Badge, Card, Input} from '../../../../design-system/components';
 import MobileAccountNav from '../components/MobileAccountNav';
 import styles from './PersonalSettings.module.css';
 
@@ -55,7 +56,7 @@ export default function Profile() {
           <h1>Mi perfil</h1>
           <p>Administra tu identidad dentro de BuzzBee y revisa el contexto de acceso de tu cuenta.</p>
         </div>
-        <Button icon={Save} loading={saving} disabled={saving} onClick={()=>document.getElementById('profile-settings-form')?.requestSubmit()}>Guardar cambios</Button>
+        <OSAppActionBar action={{label:saving?'Guardando…':'Guardar cambios',Icon:Save,disabled:saving,onClick:()=>document.getElementById('profile-settings-form')?.requestSubmit()}}/>
       </header>
 
       <MobileAccountNav/>
