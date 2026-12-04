@@ -11,3 +11,11 @@
 
 :global([data-os-surface-version='3']) .card{padding:var(--ws-zone-padding,16px);background:var(--ws-window-frame);border-color:var(--ws-line);color:var(--ws-ink)}
 :global([data-os-surface-version='3']) .card>strong,:global([data-os-surface-version='3']) .card>div>strong{color:var(--ws-ink);font-size:1.4rem;font-weight:700}
+
+/* Workspace UI 2.0 — compact metric cards, preserving existing semantic data. */
+:global([data-os-surface-version='3']) .card{min-height:100px;padding:12px 14px;gap:4px;border-radius:var(--ws-zone-radius,12px);box-shadow:0 2px 6px rgb(15 23 42 / 4%)}
+:global([data-os-surface-version='3']) .card>svg{width:18px;height:18px;flex-basis:18px;margin-block-end:2px}
+:global([data-os-surface-version='3']) .card>strong,:global([data-os-surface-version='3']) .card>div>strong{font-size:1.5rem;line-height:1.15;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
+:global([data-os-surface-version='3']) .card>small,:global([data-os-surface-version='3']) .card>div>small{padding-top:3px;font-size:.75rem;line-height:1.4}
+@container os-app-content (max-width:439px){:global([data-os-surface-version='3']) .card{min-height:92px;padding:12px}:global([data-os-surface-version='3']) .card>strong,:global([data-os-surface-version='3']) .card>div>strong{font-size:1.375rem}}
+@media(forced-colors:active){:global([data-os-surface-version='3']) .card{box-shadow:none;border-color:CanvasText}}
