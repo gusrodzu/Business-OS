@@ -400,3 +400,7 @@
 @container os-app-content (max-width:900px){.overviewGrid{grid-template-columns:minmax(0,1fr)}}
 @container os-app-content (max-width:480px){.miniChart{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.barColumn{grid-template-rows:80px auto auto}.barTrack{height:80px}}
 @media(max-width:760px){.overviewGrid{grid-template-columns:minmax(0,1fr)}}
+
+/* Workspace UI 2.0: quote form sections in the shared dialog. */
+.quoteSection{display:grid;gap:12px;min-width:0;padding:14px;border:1px solid var(--ws-line,var(--color-border));border-radius:var(--ws-zone-radius,12px);background:var(--ws-panel,var(--color-surface))}.quoteSection h3{margin:0;font-size:.95rem}.quoteSection .itemsHeader{flex-wrap:wrap;gap:8px}.quoteSection .itemRow{min-width:0}.quoteSection .itemRow>*{min-width:0}.quoteSection .remove{min-width:44px;min-height:44px}.modalBody .totalBox{flex-wrap:wrap;gap:8px;font-variant-numeric:tabular-nums}.modalBody .totalBox strong{overflow-wrap:anywhere;min-width:0}
+@media(max-width:760px){.quoteSection{padding:10px}.quoteSection .itemRow{grid-template-columns:minmax(0,1fr)}}

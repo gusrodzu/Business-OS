@@ -1,3 +1,5 @@
+import {Select} from '../../../../design-system/components/Select';
+import {Textarea} from '../../../../design-system/components/Textarea';
 import {Dialog} from '../../../../design-system/components/Dialog';
 import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
@@ -428,9 +430,7 @@ export default function Sales({osMode = false}) {
           </>}>
           <form id="sales-quote-form" onSubmit={saveQuote}>
             <div className={styles.modalBody}>
-              <label>
-                Cliente
-                <select
+              <section className={styles.quoteSection} aria-label="Información general"><h3>Información general</h3><Select label="Cliente"
                   required
                   value={quoteModal.customerId}
                   onChange={(event) =>
@@ -443,8 +443,7 @@ export default function Sales({osMode = false}) {
                       {item.code} · {item.commercialName || item.legalName}
                     </option>
                   ))}
-                </select>
-              </label>
+                </Select>
 
               <div className={styles.grid3}>
                 <Input
@@ -474,7 +473,7 @@ export default function Sales({osMode = false}) {
                 />
               </div>
 
-              <div className={styles.itemsHeader}>
+              </section><section className={styles.quoteSection} aria-label="Partidas"><div className={styles.itemsHeader}>
                 <div>
                   <strong>Partidas</strong>
                   <span>Productos incluidos en la propuesta.</span>
@@ -497,9 +496,7 @@ export default function Sales({osMode = false}) {
               <div className={styles.items}>
                 {quoteModal.items.map((item, index) => (
                   <div className={styles.itemRow} key={index}>
-                    <label>
-                      Producto
-                      <select
+                    <Select label="Producto"
                         required
                         value={item.productId}
                         onChange={(event) => selectProduct(index, event.target.value)}
@@ -510,8 +507,7 @@ export default function Sales({osMode = false}) {
                             {product.sku} · {product.name}
                           </option>
                         ))}
-                      </select>
-                    </label>
+                      </Select>
                     <Input
                       label="Cantidad"
                       type="number"
@@ -538,7 +534,7 @@ export default function Sales({osMode = false}) {
                     />
                     <button
                       type="button"
-                      className={styles.remove}
+                      className={styles.remove} aria-label={`Eliminar partida ${index+1}`}
                       onClick={() =>
                         setQuoteModal((current) => ({
                           ...current,
@@ -553,32 +549,26 @@ export default function Sales({osMode = false}) {
                 ))}
               </div>
 
-              <div className={styles.totalBox}>
+              </section><div className={styles.totalBox}>
                 <span>Total estimado</span>
                 <strong>{currency(modalTotal)}</strong>
               </div>
 
               <div className={styles.grid2}>
-                <label>
-                  Notas
-                  <textarea
+                <Textarea label="Notas"
                     rows="4"
                     value={quoteModal.notes}
                     onChange={(event) =>
                       setQuoteModal((current) => ({...current, notes: event.target.value}))
                     }
                   />
-                </label>
-                <label>
-                  Términos
-                  <textarea
+                <Textarea label="Términos"
                     rows="4"
                     value={quoteModal.terms}
                     onChange={(event) =>
                       setQuoteModal((current) => ({...current, terms: event.target.value}))
                     }
                   />
-                </label>
               </div>
             </div>
           </form>
