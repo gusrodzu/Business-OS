@@ -1,7 +1,8 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {ArrowLeftRight, Search, SlidersHorizontal} from 'lucide-react';
 import {useEffect, useMemo, useState} from 'react';
 import {inventoryRequest as apiRequest} from '../../services/inventoryApi';
-import {Badge, Button, Card} from '../../../../design-system/components';
+import {Badge, Card} from '../../../../design-system/components';
 import styles from './InventoryOperations.module.css';
 import InventoryOperationForm from '../components/InventoryOperationForm';
 
@@ -65,7 +66,7 @@ export default function InventoryOperations(){
   return <div className={styles.page}>
     <header className={styles.header}>
       <div><span className={styles.eyebrow}>Inventario</span><h1>Operaciones de inventario</h1><p>Transfiere productos entre almacenes y corrige diferencias mediante ajustes controlados.</p></div>
-      <div className={styles.actions}><Button variant="secondary" icon={SlidersHorizontal} onClick={openAdjustment}>Nuevo ajuste</Button><Button icon={ArrowLeftRight} onClick={openTransfer}>Nueva transferencia</Button></div>
+      <OSAppActionBar action={{label:tab==='transfers'?'Nueva transferencia':'Nuevo ajuste',Icon:tab==='transfers'?ArrowLeftRight:SlidersHorizontal,onClick:tab==='transfers'?openTransfer:openAdjustment,disabled:saving||Boolean(form)}}/>
     </header>
 
     {message?<div className={`${styles.message} ${styles[message.type]}`}>{message.text}</div>:null}
