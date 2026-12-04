@@ -70,3 +70,18 @@
     min-width:0;max-width:100%;min-height:44px;
   }
 }
+
+/* Workspace UI 2.0 — contextual header, sized to the owning app window. */
+@media(min-width:761px){
+ :global([data-os-surface-version='3']) .header{box-sizing:border-box;flex-direction:row;align-items:center;gap:12px;padding:12px 16px;background:var(--ws-window-frame,#fff);border:1px solid var(--ws-line,#dce3ed);border-radius:var(--ws-zone-radius,12px)}
+ :global([data-os-surface-version='3']) .copy{gap:3px;flex:1 1 240px}
+ :global([data-os-surface-version='3']) .title{font-size:1.25rem;font-weight:700;line-height:1.3;text-wrap:wrap;color:var(--ws-ink,#17191d)}
+ :global([data-os-surface-version='3']) .description{font-size:.8125rem;line-height:1.45}
+ :global([data-os-surface-version='3']) .actions{width:auto;max-width:100%;flex:0 1 auto;justify-content:flex-end}
+ @container os-app-content (max-width:560px){
+  :global([data-os-surface-version='3']) .header{flex-direction:column;align-items:stretch;padding:12px;gap:10px}
+  :global([data-os-surface-version='3']) .copy{flex:0 0 auto}
+  :global([data-os-surface-version='3']) .actions{width:100%;justify-content:flex-start}
+  :global([data-os-surface-version='3']) .actions>*{min-height:44px;max-width:100%}
+ }
+}
