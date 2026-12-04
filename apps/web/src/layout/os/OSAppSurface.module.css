@@ -102,3 +102,10 @@
 .surface:has(>.actionSlot:not(:empty)){height:100%;min-height:0;overflow:hidden}
 .surface:has(>.actionSlot:not(:empty)) .body{flex:1 1 0;min-height:0;overflow:auto}
 @container os-surface (max-width:760px){.actionSlot{padding:0 12px env(safe-area-inset-bottom,0px)}.surface:has(>.actionSlot:not(:empty)) .appNavigationWorkspace[data-has-app-rail=true]{min-height:0}}
+
+/* Allocate the footer before the workspace; neither route content nor padding
+   may push the action outside the owning window. */
+.surface[data-os-surface-version='3']:has(>.actionSlot:not(:empty)){display:grid;grid-template-rows:minmax(0,1fr) auto;box-sizing:border-box;max-height:100%;min-height:0}
+.surface[data-os-surface-version='3']:has(>.actionSlot:not(:empty))>.appNavigationWorkspace{display:flex;min-height:0;min-width:0;overflow:hidden;box-sizing:border-box}
+.surface[data-os-surface-version='3']:has(>.actionSlot:not(:empty))>.appNavigationWorkspace>.body{min-height:0;overflow:auto}
+.surface[data-os-surface-version='3']>.actionSlot{box-sizing:border-box;min-height:0}
