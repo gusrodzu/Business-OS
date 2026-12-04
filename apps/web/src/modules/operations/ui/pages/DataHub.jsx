@@ -1,3 +1,4 @@
+import {DataTable} from '../../../../design-system/components/DataTable';
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
 import {statusLabel} from '../../../../design-system/i18n/uiLanguage.js';
 import {useEffect,useMemo,useState} from 'react';
@@ -368,7 +369,7 @@ export default function DataHub(){
         {analysis.sheets?.length>1?<label>Hoja del Excel<select disabled={busy} value={selectedSheet||analysis.sheetName} onChange={e=>{setSelectedSheet(e.target.value);setMapping({});setPrepared(null)}}>{analysis.sheets.map(sh=><option key={sh.name} value={sh.name}>{sh.name} · {sh.rowCount} filas · {labels[sh.detectedEntityType]||sh.detectedEntityType} {sh.confidence}%</option>)}</select></label>:null}
         {analysis.sheets?.length>1&&selectedSheet&&selectedSheet!==analysis.sheetName?<Button variant="secondary" disabled={busy} onClick={()=>postFile(false)}>Analizar esta hoja</Button>:null}
       </div>
-      {analysis.sample?.length?<div className={styles.rawPreview}><strong>Vista previa del archivo</strong><div><table><thead><tr>{analysis.headers.slice(0,6).map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{analysis.sample.slice(0,3).map((row,i)=><tr key={i}>{analysis.headers.slice(0,6).map(h=><td key={h}>{String(row[h]??'')}</td>)}</tr>)}</tbody></table></div></div>:null}
+      {analysis.sample?.length?<div className={styles.rawPreview}><strong>Vista previa del archivo</strong><DataTable stickyHeader compact ariaLabel="Vista previa del archivo"><thead><tr>{analysis.headers.slice(0,6).map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{analysis.sample.slice(0,3).map((row,i)=><tr key={i}>{analysis.headers.slice(0,6).map(h=><td key={h}>{String(row[h]??'')}</td>)}</tr>)}</tbody></DataTable></div>:null}
       <div className={styles.mapping}>
         {fields.map(f=><label key={f.key}>
           <span>{f.label}{f.required?' *':''}</span>
