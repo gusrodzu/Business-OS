@@ -4,6 +4,7 @@ import {
   ArrowLeft, CalendarDays, CheckCircle2, ChevronRight, FileText,
   Package2, Plus, ShoppingBag, UserRound,
 } from 'lucide-react';
+import {DataTable} from '../../../../design-system/components/DataTable';
 import {Badge} from '../../../../design-system/components';
 import {OSFilterRail, OSWorkspaceSearch, OSWorkspaceSplit} from '../../../../layout/os/primitives/OSWorkspaceControls';
 import styles from './SalesOSWorkspace.module.css';
@@ -207,23 +208,21 @@ export default function SalesOSWorkspace({
               </div>
 
               <div className={styles.itemsHeading}><h3><Package2 size={20} aria-hidden="true"/> Artículos ({items.length})</h3></div>
-              <div className={styles.itemsTableWrap}>
-                <table className={styles.itemsTable}>
-                  <thead><tr><th scope="col">Producto</th><th scope="col">Cantidad</th><th scope="col">Precio unitario</th><th scope="col">Importe</th></tr></thead>
+              <DataTable className={styles.itemsTableWrap} stickyHeader compact ariaLabel="Partidas del documento">
+                  <thead><tr><th scope="col">Producto</th><th scope="col" data-numeric>Cantidad</th><th scope="col" data-numeric>Precio unitario</th><th scope="col" data-numeric>Importe</th></tr></thead>
                   <tbody>
                     {items.map((item, index) => (
                       <tr key={item.id || index}>
                         <td><strong>{item.product?.name || item.description || 'Producto'}</strong>
                           <small>{item.product?.sku || item.description || 'Sin SKU'}</small></td>
-                        <td>{Number(item.quantity || 0).toLocaleString('es-MX')}</td>
-                        <td>{formatMoney(item.unitPrice, code)}</td>
-                        <td><strong>{formatMoney(item.total, code)}</strong></td>
+                        <td data-numeric>{Number(item.quantity || 0).toLocaleString('es-MX')}</td>
+                        <td data-numeric>{formatMoney(item.unitPrice, code)}</td>
+                        <td data-numeric><strong>{formatMoney(item.total, code)}</strong></td>
                       </tr>
                     ))}
                     {!items.length ? <tr><td colSpan={4}>Este documento no tiene partidas registradas.</td></tr> : null}
                   </tbody>
-                </table>
-              </div>
+                </DataTable>
 
               <div className={styles.totals}>
                 <div><span>Subtotal</span><strong>{formatMoney(selected.subtotal, code)}</strong></div>
