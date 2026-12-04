@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useEffect, useMemo, useState} from 'react';
 import {createPortal} from 'react-dom';
 import {
@@ -143,13 +144,9 @@ export default function Collections() {
           </p>
         </div>
 
-        <Button
-          icon={Plus}
-          onClick={() => setPaymentModal(paymentBlank())}
-        >
-          Registrar cobro
-        </Button>
+        
       </header>
+      <OSAppActionBar action={{label:'Registrar cobro',Icon:Plus,onClick:() => setPaymentModal(paymentBlank())}}/>
 
       {message ? (
         <div className={`${styles.message} ${styles[message[0]]}`}>
