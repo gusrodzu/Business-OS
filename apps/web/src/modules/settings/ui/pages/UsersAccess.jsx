@@ -1,5 +1,6 @@
+import {Dialog} from '../../../../design-system/components/Dialog';
 import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
-import {Plus, ShieldCheck, UserCheck, UserPlus, Users as UsersIcon, X} from 'lucide-react';
+import {Plus, ShieldCheck, UserCheck, UserPlus, Users as UsersIcon} from 'lucide-react';
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {settingsRequest as apiRequest} from '../../services/settingsApi';
 import {Button, Card, Input, Switch} from '../../../../design-system/components';
@@ -154,9 +155,8 @@ export default function UsersAccess() {
       )}
 
       {userForm ? (
-        <div className={styles.overlay}>
-          <form className={styles.modal} role="dialog" aria-modal="true" aria-label={userForm.id?'Editar usuario':'Nuevo usuario'} onSubmit={saveUser}>
-            <div className={styles.modalHeader}><div><span className={styles.eyebrow}>Acceso al ERP</span><h2>{userForm.id ? 'Editar usuario' : 'Nuevo usuario'}</h2></div><button type="button" aria-label="Cerrar formulario de usuario" onClick={() => setUserForm(null)}><X size={20}/></button></div>
+        <Dialog open size="lg" title={userForm.id?'Editar usuario':'Nuevo usuario'} eyebrow="Acceso al ERP" onClose={()=>{if(!saving)setUserForm(null)}} actions={<><Button type="button" variant="ghost" disabled={saving} onClick={()=>setUserForm(null)}>Cancelar</Button><Button type="submit" form="admin-user-form" disabled={saving} loading={saving}>Guardar usuario</Button></>}><form id="admin-user-form" onSubmit={saveUser} aria-busy={saving}>
+          {message?.type==='error'?<div className={`${styles.message} ${styles.error}`} role="alert">{message.text}</div>:null}
             <div className={styles.formGrid}>
               <Input label="Nombre" value={userForm.firstName} onChange={(e) => setUserForm({...userForm, firstName: e.target.value})} required />
               <Input label="Apellido" value={userForm.lastName} onChange={(e) => setUserForm({...userForm, lastName: e.target.value})} required />
@@ -165,12 +165,10 @@ export default function UsersAccess() {
             </div>
             <div className={styles.selector}><strong>Roles asignados</strong><div className={styles.checkGrid}>{roles.map((role) => <label key={role.id}><input type="checkbox" checked={userForm.roleIds.includes(role.id)} onChange={() => setUserForm({...userForm, roleIds: toggleValue(userForm.roleIds, role.id)})}/><span>{role.name}</span></label>)}</div></div>
             <div className={styles.statusField}><span><strong>Usuario activo</strong><small>Podrá iniciar sesión mientras esté activo.</small></span><Switch checked={userForm.active} onChange={(active) => setUserForm({...userForm, active})}/></div>
-            <div className={styles.actions}><Button type="button" variant="ghost" onClick={() => setUserForm(null)}>Cancelar</Button><Button type="submit" loading={saving}>Guardar usuario</Button></div>
-          </form>
-        </div>
+          </form></Dialog>
       ) : null}
 
-      <RoleEditor roleForm={roleForm} setRoleForm={setRoleForm} permissions={permissions} saving={saving} onSave={saveRole} onClose={() => setRoleForm(null)} />
+      <RoleEditor roleForm={roleForm} setRoleForm={setRoleForm} permissions={permissions} saving={saving} error={message?.type==='error'?message.text:null} onSave={saveRole} onClose={() => setRoleForm(null)} />
     </div>
   );
 }
