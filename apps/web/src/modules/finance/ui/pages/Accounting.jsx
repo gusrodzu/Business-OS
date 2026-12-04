@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
 import {useEffect, useMemo, useState} from 'react';
 import {
@@ -224,11 +225,10 @@ export default function Accounting() {
           <Button variant="secondary" icon={FilePlus2} onClick={() => setAutoModal({sourceType: 'SALES_INVOICE', sourceId: '', periodId: openPeriods[0]?.id || ''})}>
             Póliza automática
           </Button>
-          <Button icon={Plus} onClick={() => setEntryModal(entryBlank(openPeriods[0]?.id || ''))}>
-            Nueva póliza
-          </Button>
+          
         </div>
       </header>
+      <OSAppActionBar action={{label:'Nueva póliza',Icon:Plus,onClick:() => setEntryModal(entryBlank(openPeriods[0]?.id || ''))}}/>
 
       {message ? <div className={`${styles.message} ${styles[message[0]]}`}>{message[1]}</div> : null}
 
