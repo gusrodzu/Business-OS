@@ -1,3 +1,4 @@
+import {DataTable} from '../../../../design-system/components/DataTable';
 import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useEffect, useMemo, useState} from 'react';
 import {useNavigate} from 'react-router-dom';
@@ -543,23 +544,21 @@ export default function Reports() {
             </div>
             <Button variant="ghost" size="sm" onClick={() => navigate('/compras/proveedores')}>Ver módulo</Button>
           </div>
-          <div className={styles.tableScroll}>
-            <table>
-              <thead><tr><th>Proveedor</th><th>Órdenes</th><th>Total</th></tr></thead>
+          <DataTable stickyHeader compact ariaLabel="Principales proveedores">
+              <thead><tr><th>Proveedor</th><th data-numeric>Órdenes</th><th data-numeric>Total</th></tr></thead>
               <tbody>
                 {(data?.supplierSpend ?? []).map((row) => (
                   <tr key={row.id}>
                     <td>{row.name}</td>
-                    <td>{row.orders}</td>
-                    <td><strong>{currency(row.total, currencyCode)}</strong></td>
+                    <td data-numeric>{row.orders}</td>
+                    <td data-numeric><strong>{currency(row.total, currencyCode)}</strong></td>
                   </tr>
                 ))}
                 {!data?.supplierSpend?.length ? (
                   <tr><td colSpan="3" className={styles.emptyCell}>Sin compras registradas.</td></tr>
                 ) : null}
               </tbody>
-            </table>
-          </div>
+            </DataTable>
         </Card>
 
         <Card className={styles.tableCard}>
@@ -570,23 +569,21 @@ export default function Reports() {
             </div>
             <Button variant="ghost" size="sm" onClick={() => navigate('/finanzas/cuentas-por-cobrar')}>Ver cartera</Button>
           </div>
-          <div className={styles.tableScroll}>
-            <table>
-              <thead><tr><th>Cliente</th><th>Facturas</th><th>Saldo</th></tr></thead>
+          <DataTable stickyHeader compact ariaLabel="Saldos de clientes">
+              <thead><tr><th>Cliente</th><th data-numeric>Facturas</th><th data-numeric>Saldo</th></tr></thead>
               <tbody>
                 {(data?.customerBalances ?? []).map((row) => (
                   <tr key={row.id}>
                     <td>{row.name}</td>
-                    <td>{row.invoices}</td>
-                    <td><strong>{currency(row.balance, currencyCode)}</strong></td>
+                    <td data-numeric>{row.invoices}</td>
+                    <td data-numeric><strong>{currency(row.balance, currencyCode)}</strong></td>
                   </tr>
                 ))}
                 {!data?.customerBalances?.length ? (
                   <tr><td colSpan="3" className={styles.emptyCell}>Sin saldos registrados.</td></tr>
                 ) : null}
               </tbody>
-            </table>
-          </div>
+            </DataTable>
         </Card>
       </section>
 
@@ -599,23 +596,21 @@ export default function Reports() {
             </div>
             <Button variant="ghost" size="sm" onClick={() => navigate('/recursos-humanos')}>Ver RR. HH.</Button>
           </div>
-          <div className={styles.tableScroll}>
-            <table>
-              <thead><tr><th>Departamento</th><th>Empleados</th><th>Nómina mensual</th></tr></thead>
+          <DataTable stickyHeader compact ariaLabel="Capital humano por área">
+              <thead><tr><th>Departamento</th><th data-numeric>Empleados</th><th data-numeric>Nómina mensual</th></tr></thead>
               <tbody>
                 {(data?.departments ?? []).map((row) => (
                   <tr key={row.id}>
                     <td>{row.name}</td>
-                    <td>{row.employees}</td>
-                    <td><strong>{currency(row.payroll, currencyCode)}</strong></td>
+                    <td data-numeric>{row.employees}</td>
+                    <td data-numeric><strong>{currency(row.payroll, currencyCode)}</strong></td>
                   </tr>
                 ))}
                 {!data?.departments?.length ? (
                   <tr><td colSpan="3" className={styles.emptyCell}>Sin información de plantilla.</td></tr>
                 ) : null}
               </tbody>
-            </table>
-          </div>
+            </DataTable>
         </Card>
 
         <Card className={styles.tableCard}>
@@ -626,23 +621,21 @@ export default function Reports() {
             </div>
             <Button variant="ghost" size="sm" onClick={() => navigate('/inventario/existencias')}>Ver inventario</Button>
           </div>
-          <div className={styles.tableScroll}>
-            <table>
-              <thead><tr><th>Producto</th><th>Almacén</th><th>Existencia</th></tr></thead>
+          <DataTable stickyHeader compact ariaLabel="Stock crítico">
+              <thead><tr><th>Producto</th><th>Almacén</th><th data-numeric>Existencia</th></tr></thead>
               <tbody>
                 {(data?.lowStock ?? []).map((row) => (
                   <tr key={`${row.sku}-${row.warehouse}`}>
                     <td><strong>{row.product}</strong><small>{row.sku}</small></td>
                     <td>{row.warehouse}<small>{row.branch}</small></td>
-                    <td><Badge tone="danger">{row.quantity} / mín. {row.minStock}</Badge></td>
+                    <td data-numeric><Badge tone="danger">{row.quantity} / mín. {row.minStock}</Badge></td>
                   </tr>
                 ))}
                 {!data?.lowStock?.length ? (
                   <tr><td colSpan="3" className={styles.emptyCell}>No hay alertas de inventario.</td></tr>
                 ) : null}
               </tbody>
-            </table>
-          </div>
+            </DataTable>
         </Card>
       </section>
     </div>
