@@ -141,3 +141,10 @@
 @container os-surface (max-width:760px){.surface[data-os-surface-version='3'] .body{--ws-zone-padding:12px;--ws-context-gap:12px}}
 @media(max-width:760px){.surface[data-os-surface-version='3']{--ws-window-gutter:12px;--ws-rail-gap:8px}}
 @media(forced-colors:active){.surface[data-os-surface-version='3']{--ws-window-canvas:Canvas;--ws-line:CanvasText}.surface[data-os-surface-version='3']>.actionSlot{background:Canvas;backdrop-filter:none}}
+
+/* Match the shared labelled navigation width to the actual window, not screen. */
+@media(min-width:761px){
+ @container os-surface (min-width:1240px){.appNavigationWorkspace[data-has-app-rail=true]>:global([data-app-navigation-rail]){flex-basis:176px}}
+}
+
+@media(horizontal-viewport-segments:2){.appNavigationWorkspace[data-has-app-rail=true]>:global([data-app-navigation-rail]){flex-basis:auto}}
