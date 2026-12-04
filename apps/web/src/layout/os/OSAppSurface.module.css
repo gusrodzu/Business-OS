@@ -115,7 +115,7 @@
 .surface[data-os-surface-version='3']:has(>.actionSlot:not(:empty))>.appNavigationWorkspace{grid-row:1 / 3;grid-column:1}
 .surface[data-os-surface-version='3']>.actionSlot{grid-row:2;grid-column:1;z-index:2;align-self:end;background:var(--ws-window-canvas);border-top:1px solid var(--ws-line)}
 @supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))){
- .surface[data-os-surface-version='3']>.actionSlot{background:color-mix(in srgb,var(--ws-window-canvas) 70%,transparent);-webkit-backdrop-filter:blur(12px) saturate(125%);backdrop-filter:blur(12px) saturate(125%)}
+ .surface[data-os-surface-version='3']>.actionSlot{background:color-mix(in srgb,var(--ws-window-canvas) 25%,transparent);-webkit-backdrop-filter:blur(4px) saturate(135%);backdrop-filter:blur(4px) saturate(135%)}
 }
 .surface[data-os-surface-version='3']:has(>.actionSlot:not(:empty)) .body:not([data-messenger-workspace='true']){padding-block-end:calc(var(--os-action-height,60px) + var(--ws-window-gutter,12px));scroll-padding-block-end:calc(var(--os-action-height,60px) + 12px)}
 /* Keep the mobile navigation rail and messenger composer outside the overlay. */
