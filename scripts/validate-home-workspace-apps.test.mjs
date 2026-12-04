@@ -9,12 +9,14 @@ const metrics = read('apps/web/src/modules/core/ui/pages/DashboardMetricsPanel.j
 const preferencesHook = read('apps/web/src/modules/core/hooks/useDashboardPreferences.js');
 const styles = read('apps/web/src/modules/core/ui/pages/WorkspaceAppShelf.module.css');
 
-test('desktop Home and control center are widget-only; app catalog is in the dock', () => {
+test('desktop Home widget board is paused; app catalog remains in the dock', () => {
   const home = read('apps/web/src/modules/core/ui/pages/WorkspaceOSHome.jsx');
   const dock = read('apps/web/src/layout/os/OSDock.jsx');
   assert.ok(!home.includes('WorkspaceAppShelf'));
   assert.ok(!dashboard.includes('<WorkspaceAppShelf />'));
-  assert.ok(home.includes('<WorkspaceWidgetBoard'));
+  assert.doesNotMatch(home, /<WorkspaceWidgetBoard\b/);
+  assert.ok(home.includes('data-business-os-desktop-home="true"'));
+  assert.ok(home.includes('onClick={onOpenWallpaper}'));
   assert.ok(dock.includes('data-os-app-launcher="true"'));
   assert.match(metrics, /<KpiCard\s+key=\{item.id\}/);
   assert.ok(dashboard.includes("visibleWidgets.has('requests')"));
