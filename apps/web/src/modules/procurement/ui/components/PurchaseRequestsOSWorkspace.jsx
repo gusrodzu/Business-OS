@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useState} from 'react';
 import {
   ArrowLeft, ArrowRight, CalendarDays, CheckCircle2, ChevronRight,
@@ -59,9 +60,7 @@ export default function PurchaseRequestsOSWorkspace({
           <h1>Solicitudes</h1>
         </div>
         <div className={styles.headerActions}>
-          <button type="button" className={styles.primaryAction} onClick={onCreate}>
-            <Plus size={18} aria-hidden="true"/> Nueva solicitud
-          </button>
+          <OSAppActionBar action={{label:'Nueva solicitud',Icon:Plus,onClick:onCreate}}/>
         </div>
       </header>
 
