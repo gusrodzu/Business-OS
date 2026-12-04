@@ -38,6 +38,13 @@ const tone=status=>{
   return 'neutral';
 };
 
+function nextActionKey(actions){
+  const used=new Set(actions.map(action=>action.key.trim()));
+  let index=1;
+  while(used.has(`step_${index}`))index++;
+  return `step_${index}`;
+}
+
 function ActionEditor({action,index,onChange,onRemove,catalog}){
   const set=(key,value)=>onChange(index,{...action,[key]:value});
   const setConfig=(key,value)=>set('config',{...(action.config||{}),[key]:value});
@@ -46,7 +53,7 @@ function ActionEditor({action,index,onChange,onRemove,catalog}){
     <div className={styles.actionHead}>
       <div>
         <span>Acción {index+1}</span>
-        <input value={action.key} onChange={e=>set('key',e.target.value)} placeholder="clave_de_accion"/>
+        <input required aria-label={`Clave de acción ${index+1}`} value={action.key} onChange={e=>set('key',e.target.value)} placeholder="clave_de_accion"/>
       </div>
       <button type="button" onClick={()=>onRemove(index)}>Quitar</button>
     </div>
@@ -191,7 +198,7 @@ export default function Flow(){
       actions:[
         ...current.actions,
         {
-          key:`step_${current.actions.length+1}`,
+          key:nextActionKey(current.actions),
           type:'NOTIFY',
           config:{title:'BuzzBee Flow',message:'Evento: {{event.name}}'}
         }
@@ -201,6 +208,12 @@ export default function Flow(){
 
   async function save(e){
     e.preventDefault();
+    if(busy)return;
+    const keys=form.actions.map(action=>action.key.trim());
+    if(!keys.length||keys.some(key=>!key)||new Set(keys).size!==keys.length){
+      setMsg(['error','Cada acción debe tener una clave única y no vacía.']);
+      return;
+    }
     setBusy(true);
     try{
       const payload={
@@ -339,7 +352,7 @@ export default function Flow(){
               {(catalog.operators||[]).map(x=><option key={x}>{x}</option>)}
             </select>
             <input value={rule.value??''} onChange={e=>updateCondition(index,{value:e.target.value})} placeholder="10"/>
-            <button type="button" onClick={()=>removeCondition(index)}>×</button>
+            <button type="button" aria-label={`Quitar condición ${index+1}`} onClick={()=>removeCondition(index)}>×</button>
           </div>)}
         </div>
       </Card>
@@ -363,7 +376,7 @@ export default function Flow(){
 
       <div className={styles.builderFooter}>
         <label><input type="checkbox" checked={form.stopOnError} onChange={e=>setForm({...form,stopOnError:e.target.checked})}/> Detener si una acción falla</label>
-        <Button disabled={busy||!form.actions.length}>{busy?'Guardando...':'Crear automatización'}</Button>
+        <Button type="submit" disabled={busy||!form.actions.length}>{busy?'Guardando...':'Crear automatización'}</Button>
       </div>
     </form>:null}
 
