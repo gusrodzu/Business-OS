@@ -161,3 +161,12 @@
  .surface[data-os-surface-version='3']>.actionSlot{min-inline-size:0;max-inline-size:100%}
  .surface[data-os-surface-version='3'] .body:not([data-messenger-workspace='true']){scroll-padding-block-start:12px}
 }
+
+/* Pocket app interiors: compact spacing without shrinking touch targets. */
+@media(max-width:760px){
+ :global([data-pocket-os='true']) .surface[data-os-surface-version='3'] .body:not([data-messenger-workspace='true']){scroll-padding-block:12px;scroll-padding-inline:8px}
+ :global([data-pocket-os='true']) .surface[data-os-surface-version='3'] .body :global([data-os-responsive-toolbar]){gap:8px;align-items:center}
+ :global([data-pocket-os='true']) .surface[data-os-surface-version='3'] .body :global([data-os-responsive-toolbar]) :is(button,a,input,select){min-block-size:44px;max-inline-size:100%}
+ :global([data-pocket-os='true']) .surface[data-os-surface-version='3']>.actionSlot{min-inline-size:0;max-inline-size:100%}
+ :global([data-pocket-os='true']) .defaultActionStatus{min-height:44px;overflow-wrap:anywhere}
+}
