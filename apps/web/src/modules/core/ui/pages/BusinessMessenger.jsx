@@ -1,4 +1,5 @@
 import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
+import {useWindowCloseGuard} from '../../../../layout/os/WindowCloseGuardContext';
 import {useEffect,useRef,useState} from 'react';
 import {ArrowLeft,Search,Send,MessagesSquare,Users,Hash,Info,Plus, X} from 'lucide-react';
 import {apiRequest,getStoredSession} from '../../../../api';
@@ -17,6 +18,7 @@ export default function BusinessMessenger(){
  const [contacts,setContacts]=useState([]),[me,setMe]=useState(''),[selected,setSelected]=useState(null),[query,setQuery]=useState('');
  const [messages,setMessages]=useState([]),[draft,setDraft]=useState(''),[error,setError]=useState(''),[busy,setBusy]=useState(false),[loading,setLoading]=useState(true);
  const [filter,setFilter]=useState('all'),[info,setInfo]=useState(false),[find,setFind]=useState(false),[chatQuery,setChatQuery]=useState(''),[recent,setRecent]=useState({});
+ useWindowCloseGuard(busy||Boolean(draft.trim()));
  const searchRef=useRef(null);
  const log=useRef(null),pending=useRef(null),sending=useRef(false);
  const offline=Boolean(getStoredSession()?.offlineDemo);
@@ -69,7 +71,7 @@ export default function BusinessMessenger(){
    {find&&<label className={styles.chatSearch}><Search size={16}/><input autoFocus type="search" aria-label="Buscar mensajes" placeholder="Buscar en este chat" value={chatQuery} onChange={e=>setChatQuery(e.target.value)}/></label>}
    <div className={styles.chatBody}><div className={styles.log} ref={log} role="log" aria-live="polite"><div className={styles.dayLabel}>{offline?'Conversación de ejemplo':'Conversación'}</div>{displayed.length?displayed.map(m=><article key={m.id} className={m.senderId===activeMe?styles.mine:styles.theirs}><span>{m.text}</span><small>{stamp(m)}</small></article>):<p className={styles.hint}>{chatQuery?'No se encontraron mensajes.':'Inicia la conversación con un mensaje.'}</p>}</div>
    {info&&<aside className={styles.details} aria-label="Información del contacto"><button className={styles.iconButton} type="button" onClick={()=>setInfo(false)} aria-label="Cerrar información"><X size={19}/></button><Avatar person={selected}/><strong>{name(selected)}</strong><small>{selected.team||'Contacto empresarial'}</small>{offline&&<small>{selected.status} · Simulado</small>}</aside>}</div>
-   <form className={styles.composer} onSubmit={send}><textarea rows={1} maxLength={4000} disabled={busy} value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();e.currentTarget.form?.requestSubmit();}}} placeholder={offline?'Escribe un mensaje de prueba…':'Escribe un mensaje…'} aria-label="Mensaje"/><button type="submit" disabled={busy||!draft.trim()} aria-label={busy?'Enviando':'Enviar mensaje'}><Send size={20}/></button></form>
+   <div role="status" aria-live="polite" className={styles.sendStatus}>{busy?"Enviando mensaje…":null}</div><form className={styles.composer} aria-busy={busy} onSubmit={send}><textarea rows={1} maxLength={4000} disabled={busy} value={draft} onChange={e=>setDraft(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();e.currentTarget.form?.requestSubmit();}}} placeholder={offline?'Escribe un mensaje de prueba…':'Escribe un mensaje…'} aria-label="Mensaje"/><button type="submit" disabled={busy||!draft.trim()} aria-label={busy?'Enviando':'Enviar mensaje'}><Send size={20}/></button></form>
    </>:<div className={styles.empty}><MessagesSquare size={36}/><h2>Tu espacio de conversación</h2><p>Selecciona un contacto para comenzar.</p></div>}
   </section>
  </div></div>;
