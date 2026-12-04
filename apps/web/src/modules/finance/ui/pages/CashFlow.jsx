@@ -26,14 +26,6 @@ const money = (value) =>
     maximumFractionDigits: 0,
   }).format(Number(value || 0));
 
-const compactMoney = (value) =>
-  new Intl.NumberFormat('es-MX', {
-    style: 'currency',
-    currency: 'MXN',
-    notation: 'compact',
-    maximumFractionDigits: 1,
-  }).format(Number(value || 0));
-
 const date = (value) => {
   if (!value) return 'Sin fecha';
   const dateValue = value instanceof Date ? value : new Date(String(value).slice(0, 10) + 'T00:00:00');
@@ -339,14 +331,15 @@ export default function CashFlow() {
           </div>
 
           <div className={styles.chart}>
+            {!data.monthly.length ? <p className={styles.empty}>No hay datos de proyección para el periodo.</p> : null}
             {data.monthly.map((item) => (
               <div className={styles.month} key={item.month}>
-                <div className={styles.bars}>
+                <div className={styles.bars} aria-hidden="true">
                   <span
                     className={styles.inflowBar}
                     style={{
                       height: `${Math.max(
-                        4,
+                        0,
                         (Number(item.inflow) / maxMonthly) * 100,
                       )}%`,
                     }}
@@ -356,7 +349,7 @@ export default function CashFlow() {
                     className={styles.outflowBar}
                     style={{
                       height: `${Math.max(
-                        4,
+                        0,
                         (Number(item.outflow) / maxMonthly) * 100,
                       )}%`,
                     }}
@@ -364,7 +357,11 @@ export default function CashFlow() {
                   />
                 </div>
                 <small>{item.month}</small>
-                <strong>{compactMoney(item.closingBalance)}</strong>
+                <div className={styles.monthValues}>
+                  <span>Entradas <b>{money(item.inflow)}</b></span>
+                  <span>Salidas <b>{money(item.outflow)}</b></span>
+                  <strong data-negative={Number(item.closingBalance)<0}>Saldo {money(item.closingBalance)}</strong>
+                </div>
               </div>
             ))}
           </div>
@@ -372,7 +369,7 @@ export default function CashFlow() {
           <div className={styles.legend}>
             <span><i className={styles.inflowLegend} />Entradas</span>
             <span><i className={styles.outflowLegend} />Salidas</span>
-            <span>La cifra inferior muestra el saldo final del mes.</span>
+            <span>Importes proyectados en MXN.</span>
           </div>
         </Card>
 
