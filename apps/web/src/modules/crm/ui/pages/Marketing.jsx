@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useEffect, useMemo, useState} from 'react';
 import {
   Activity,
@@ -216,7 +217,7 @@ export default function Marketing() {
         </div>
         <div className={styles.headerActions}>
           <Button variant="secondary" icon={Plus} onClick={() => setEventModal({campaignId: selectedId || '', title: '', type: 'CONTENT', startAt: new Date().toISOString().slice(0,10), endAt: '', channel: '', ownerName: '', description: ''})}>Nuevo evento</Button>
-          <Button icon={Plus} onClick={() => setCampaignModal(blankCampaign())}>Nueva campaña</Button>
+          <OSAppActionBar action={{label:'Nueva campaña',Icon:Plus,onClick:()=>setCampaignModal(blankCampaign()),disabled:saving}}/>
         </div>
       </header>
 

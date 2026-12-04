@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useEffect, useMemo, useState} from 'react';
 import {useNavigate} from 'react-router-dom';
 import {
@@ -245,9 +246,7 @@ export default function Reports() {
         </div>
 
         <div className={styles.headerActions}>
-          <Button variant="secondary" icon={ArrowDownToLine} onClick={exportCsv} disabled={!data}>
-            Exportar ejecutivo
-          </Button>
+          <OSAppActionBar action={{label:'Exportar ejecutivo',Icon:ArrowDownToLine,onClick:exportCsv,disabled:!data}}/>
           <Button icon={RefreshCw} onClick={load} loading={loading}>
             Actualizar
           </Button>

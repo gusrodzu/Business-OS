@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useEffect,useMemo,useState} from 'react';
 import {BriefcaseBusiness,Building2,CalendarDays,Pencil,Plus,Search,UserRound,X,FileUp} from 'lucide-react';
 import {hrRequest as apiRequest} from '../../services/hrApi';
@@ -35,7 +36,7 @@ export default function HumanResources(){
       eyebrow="Personas · Capital humano"
       title="Recursos Humanos"
       description="Administra empleados, departamentos, puestos y estatus laborales."
-      actions={<><Button variant="secondary" icon={FileUp} onClick={()=>window.location.assign('/data-hub?entity=EMPLOYEE')}>Importar plantilla</Button><Button icon={Plus} onClick={()=>setModal(tab==='employees'?{kind:'employee',...blankEmployee()}:tab==='departments'?{kind:'department',...blankDepartment()}:{kind:'position',...blankPosition()})}>{tab==='employees'?'Nuevo empleado':tab==='departments'?'Nuevo departamento':'Nuevo puesto'}</Button></>}
+      actions={<><Button variant="secondary" icon={FileUp} onClick={()=>window.location.assign('/data-hub?entity=EMPLOYEE')}>Importar plantilla</Button><OSAppActionBar action={{label:tab==='employees'?'Nuevo empleado':tab==='departments'?'Nuevo departamento':'Nuevo puesto',Icon:Plus,onClick:()=>setModal(tab==='employees'?{kind:'employee',...blankEmployee()}:tab==='departments'?{kind:'department',...blankDepartment()}:{kind:'position',...blankPosition()}),disabled:saving}}/></>}
     />
     <ModuleTabs
       active={tab}
