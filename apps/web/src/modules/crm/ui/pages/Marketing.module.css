@@ -351,3 +351,8 @@
 :global([data-os-surface-version='3']) .page :is(.heroMetrics,.budgetNumbers,.trackingStats)>*{min-width:0;overflow-wrap:anywhere}
 :global([data-os-surface-version='3']) .page .search{min-height:44px;border-radius:8px}
 @container os-app-content (max-width:760px){:global([data-os-surface-version='3']) .page :is(.overviewGrid,.attributionGrid,.detailGrid){grid-template-columns:minmax(0,1fr)}:global([data-os-surface-version='3']) .page .performanceCard{grid-row:auto}}
+
+/* Workspace UI 2.0 — distinguish reported acquisition counts from attributed revenue. */
+:global([data-os-surface-version='3']) .page :is(.performanceCard,.bestCard,.funnelCard,.upcomingCard){min-width:0;border:1px solid var(--ws-line,var(--color-border));border-radius:var(--ws-zone-radius,12px);background:var(--ws-window-frame,var(--color-surface))}
+.funnel{gap:8px;padding:14px}.funnel .funnelRow{width:100%;min-width:0;box-sizing:border-box;gap:8px;flex-wrap:wrap;background:var(--color-surface-secondary);font-size:.8125rem}.funnel .funnelRow strong{font-size:.9rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.revenueSummary{display:grid;gap:5px;padding:12px;border-top:1px solid var(--color-border);font-size:.8125rem}.revenueSummary strong{font-size:1.25rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.metricNote{font-size:.75rem;color:var(--color-text-secondary)}
+@container os-app-content (max-width:900px){:global([data-os-surface-version='3']) .page .overviewGrid{grid-template-columns:minmax(0,1fr)}:global([data-os-surface-version='3']) .page .performanceCard{grid-row:auto}}
