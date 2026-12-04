@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useEffect, useMemo, useState} from 'react';
 import {
   ArrowLeftRight,
@@ -236,9 +237,7 @@ export default function Treasury() {
           >
             Nuevo movimiento
           </Button>
-          <Button icon={Plus} onClick={() => setAccountModal(accountBlank())}>
-            Nueva cuenta
-          </Button>
+          <OSAppActionBar action={{label:'Nueva cuenta',Icon:Plus,onClick:()=>setAccountModal(accountBlank()),disabled:saving}}/>
         </div>
       </header>
 
