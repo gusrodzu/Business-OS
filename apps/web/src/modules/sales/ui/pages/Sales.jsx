@@ -335,9 +335,9 @@ export default function Sales({osMode = false}) {
           <div className={styles.miniChart} aria-label="Valor mensual de pedidos">
             {monthSeries.map((item)=>(
               <div key={item.label} className={styles.barColumn}>
-                <div className={styles.barTrack}><i style={{height:`${Math.max(7,(item.total/maxMonth)*100)}%`}}/></div>
+                <div className={styles.barTrack} aria-hidden="true"><i style={{height:`${Math.max(0,Math.min(100,(item.total/maxMonth)*100))}%`}}/></div>
                 <strong>{item.label}</strong>
-                <span>{item.total?currency(item.total):'—'}</span>
+                <span title={currency(item.total)}>{currency(item.total)}</span>
               </div>
             ))}
           </div>
