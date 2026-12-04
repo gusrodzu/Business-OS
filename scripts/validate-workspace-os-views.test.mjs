@@ -41,7 +41,10 @@ test('Purchase Orders retains its existing form and server-backed issue/receive 
   assert.ok(page.includes('<PurchaseOrdersMobile'));
   assert.ok(page.includes("apiRequest('/purchase-orders')"));
   assert.ok(page.includes("method:'POST'"));
-  assert.ok(page.includes('{form?<div'));
+  assert.ok(page.includes('{form?<Dialog open'));
+  assert.ok(page.includes('id="purchase-order-create-form" onSubmit={save}'));
+  assert.ok(page.includes('type="submit" form="purchase-order-create-form" loading={saving}'));
+  assert.ok(page.includes('onClose={()=>{if(!saving)setForm(null)}}'));
   assert.ok(view.includes('onIssue(order.id)'));
   assert.ok(view.includes('onReceive(order)'));
   assert.ok(view.includes('renderDetail={order =>'));
