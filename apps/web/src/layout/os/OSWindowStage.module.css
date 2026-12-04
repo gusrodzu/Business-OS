@@ -102,3 +102,17 @@
 .pocketStage .slot>section{border-radius:0}
 .pocketStage .slot>section>header{cursor:default;touch-action:auto}
 .pocketStage[data-os-show-desktop='true']{height:0;overflow:visible}
+
+/* Keep window geometry intact: only adapt the interior chrome. */
+.stage:not(.pocketStage) .slot :global([data-os-application-window='true']){min-inline-size:0;box-sizing:border-box}
+.stage:not(.pocketStage) .slot :global([data-os-application-window='true'])>div{min-inline-size:0}
+@container os-window (max-width:620px){
+ .stage:not(.pocketStage) .slot :global([data-os-application-window='true'])>header{min-inline-size:0}
+ .stage:not(.pocketStage) .slot :global([data-os-application-window='true'])>header button{flex-shrink:0}
+}
+@media(forced-colors:active){
+ .splitDivider::after{background:CanvasText}
+ .splitDivider:focus-visible,.resizeHandle:focus-visible{outline-color:Highlight}
+ .snapPreview{border-color:Highlight;background:Canvas}
+ .snapPreview span{background:Canvas;color:CanvasText}
+}
