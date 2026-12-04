@@ -223,3 +223,14 @@
 .root .filterSelect select,.root .headerActions button,.root .detailActions button{border-radius:8px}
 @container os-app-content (max-width:650px){.root .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.root .header,.root .controls,.root .detailBody{padding-inline:12px}}
 @media(max-width:760px){.root .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.root .header,.root .controls,.root .detailBody{padding-inline:12px}}
+
+/* Workspace UI 2.0: request detail surfaces. */
+:global([data-os-surface-version='3']) .root .detail{container-type:inline-size;container-name:purchase-detail;min-width:0}
+:global([data-os-surface-version='3']) .root .detailHeading{flex-wrap:wrap}
+:global([data-os-surface-version='3']) .root .statGrid{gap:8px;border:0}
+:global([data-os-surface-version='3']) .root .statGrid>div,:global([data-os-surface-version='3']) .root :is(.infoPanel,.reason){border:1px solid var(--ws-line,var(--os-line));border-radius:var(--ws-zone-radius,12px);background:var(--ws-window-frame,var(--md-sys-color-surface));min-width:0}
+:global([data-os-surface-version='3']) .root .statGrid>div:first-child{background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}
+:global([data-os-surface-version='3']) .root .statGrid>div:first-child span{color:inherit}
+:global([data-os-surface-version='3']) .root .infoPanel h3,:global([data-os-surface-version='3']) .root .reason{padding:12px}
+:global([data-os-surface-version='3']) .root .infoPanel dl,:global([data-os-surface-version='3']) .root .items{padding-inline:12px}
+@container purchase-detail (max-width:440px){:global([data-os-surface-version='3']) .root .detailBody{padding:12px}:global([data-os-surface-version='3']) .root .detailActions button{flex:1 1 100%;white-space:normal}:global([data-os-surface-version='3']) .root .items>div{flex-wrap:wrap}}

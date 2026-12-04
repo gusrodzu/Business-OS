@@ -560,3 +560,13 @@
 :global([data-os-surface-version='3']) .page .toolbar{gap:8px;padding-block:8px}
 :global([data-os-surface-version='3']) .page .toolbar :is(h2,h3){font-size:1rem;letter-spacing:0}
 @container os-app-content (max-width:440px){:global([data-os-surface-version='3']) .page .metrics > :global([data-kpi-card='true']){border-inline-end:0;border-bottom:1px solid var(--ws-line,var(--md-sys-color-outline-variant))}}
+
+/* Workspace UI 2.0: purchase order detail. */
+:global([data-os-surface-version='3']) .page .drawer{container-type:inline-size;container-name:purchase-order-detail}
+:global([data-os-surface-version='3']) .page .detailGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+:global([data-os-surface-version='3']) .page .detailGrid>div{min-width:0;padding:14px;border:1px solid var(--ws-line,var(--color-border));border-radius:var(--ws-zone-radius,12px);background:var(--ws-window-frame,var(--color-surface))}
+:global([data-os-surface-version='3']) .page .detailGrid>div:nth-child(2){background:var(--md-sys-color-secondary-container);color:var(--md-sys-color-on-secondary-container)}
+:global([data-os-surface-version='3']) .page .detailGrid>div:nth-child(2) :is(span,strong){color:inherit}
+:global([data-os-surface-version='3']) .page .detailItem{gap:12px;min-width:0;flex-wrap:wrap}
+:global([data-os-surface-version='3']) .page .detailItem strong{overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+@container purchase-order-detail (max-width:360px){:global([data-os-surface-version='3']) .page .detailGrid{grid-template-columns:minmax(0,1fr)}:global([data-os-surface-version='3']) .page .modalFooter{flex-wrap:wrap}:global([data-os-surface-version='3']) .page .modalFooter button{flex:1 1 100%}}
