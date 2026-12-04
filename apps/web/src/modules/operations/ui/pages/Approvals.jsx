@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useNotify,StatusMessage} from '../../../../design-system/components/StatusNotifications';
 import {useEffect,useState} from 'react';
 import {CheckCircle2,Clock3,FileCheck2,History,Inbox,Settings2,XCircle,Search,RefreshCw} from 'lucide-react';
@@ -21,6 +22,7 @@ export default function Approvals(){
   const [saving,setSaving]=useState(false);
   const [comment,setComment]=useState({});
   const [query,setQuery]=useState('');
+  const [selectedId,setSelectedId]=useState(null);
   const [loading,setLoading]=useState(true);
 
   async function load(){
@@ -37,6 +39,7 @@ export default function Approvals(){
     try{
       await apiRequest(`/approvals/requests/${id}/${action}`,{method:'POST',body:{comment:comment[id]||null}});
       notify({type:'success',title:action==='approve'?'Solicitud aprobada':'Solicitud rechazada'});
+      setSelectedId(null);
       await load();
     }catch(e){setError(e.message||'No fue posible completar la operación')}
     finally{setSaving(false)}
@@ -48,11 +51,13 @@ export default function Approvals(){
   const rows=(sourceRows||[]).filter(r=>matches(r.entityFolio,r.entityType,types[r.entityType],r.title,r.description,r.workflow?.name,statuses[r.status],r.status));
   const workflows=(data.workflows||[]).filter(w=>matches(w.name,w.description,w.entityType,types[w.entityType]));
 
+  const selected=tab==='workflows'?null:rows.find(r=>r.id===selectedId);
+  const canDecide=tab==='inbox'&&selected?.status==='PENDING';
   return <div className={styles.page}>
     <header className={styles.header}><h1>Aprobaciones</h1><p>Decisiones, autorizaciones y trazabilidad.</p></header>
     {error?<StatusMessage type="error" title="No se pudo completar la operación" message={error} onDismiss={()=>setError('')}/>:null}
     <div className={styles.navigationWorkspace}>
-      <AppNavigationRail label="Navegación interna de Aprobaciones" active={tab} onChange={id=>{setTab(id);setQuery('')}} items={[['inbox',Inbox],['mine',FileCheck2],['history',History],['workflows',Settings2]].map(([id,Icon])=>({id,label:tabNames[id],Icon,count:id==='inbox'?(data.summary?.myInbox||0):undefined}))}/>
+      <AppNavigationRail label="Navegación interna de Aprobaciones" active={tab} onChange={id=>{setTab(id);setQuery('');setSelectedId(null)}} items={[['inbox',Inbox],['mine',FileCheck2],['history',History],['workflows',Settings2]].map(([id,Icon])=>({id,label:tabNames[id],Icon,count:id==='inbox'?(data.summary?.myInbox||0):undefined}))}/>
       <div className={styles.navigationContent}><div className={styles.approvalLayout}>
       <aside className={styles.sidebar} aria-label="Resumen de aprobaciones">
         <h2>Centro de decisiones</h2>
@@ -65,21 +70,22 @@ export default function Approvals(){
         <header className={styles.toolbar}><div><h2>{tabNames[tab]}</h2><p>{loading?'Actualizando…':tab==='workflows'?`${workflows.length} flujos`:`${rows.length} solicitudes`}</p></div><Button variant="secondary" icon={RefreshCw} disabled={loading||saving} onClick={load}>Actualizar</Button></header>
         <label className={styles.search}><Search size={18} aria-hidden="true"/><input type="search" aria-label={tab==='workflows'?'Buscar flujos':'Buscar solicitudes'} placeholder={tab==='workflows'?'Buscar flujos…':'Buscar por folio, concepto o estado…'} value={query} onChange={e=>setQuery(e.target.value)}/></label>
         {loading?<p className={styles.empty} role="status">Cargando solicitudes…</p>:null}
-    {tab==='workflows'?<div className={styles.workflowGrid}>{workflows.map(w=><Card key={w.id} className={styles.workflow}><div className={styles.workflowHead}><div><span>{types[w.entityType]||w.entityType}</span><h3>{w.name}</h3></div><Badge tone={w.active?'success':'neutral'}>{w.active?'Activo':'Inactivo'}</Badge></div><p>{w.description||'Sin descripción'}</p><div className={styles.steps}>{w.rules.map(r=><div key={r.id}><b>{r.sequence}</b><span>{r.name}</span><small>{r.actorType}{r.permissionKey?` · ${r.permissionKey}`:''}</small></div>)}</div></Card>)}</div>:<Card className={styles.tableCard}>
-      <div className={styles.list}>
-        {rows.length===0?<div className={styles.empty}>No hay solicitudes para mostrar.</div>:rows.map(r=>{
-          const currentStep=r.steps?.find(s=>s.status==='PENDING');
-          return <article key={r.id}>
-            <div className={styles.requestTop}>
-              <div><span>{types[r.entityType]||r.entityType}{r.entityFolio&&r.entityFolio!==r.title?` · ${r.entityFolio}`:''}</span><h3>{r.title}</h3><p>{r.description||r.workflow?.name}</p></div>
-              <div className={styles.requestMeta}><Badge tone={r.status==='APPROVED'?'success':r.status==='REJECTED'?'danger':'warning'}>{statuses[r.status]||r.status}</Badge>{r.amount!=null?<strong>{money(r.amount,r.currency)}</strong>:null}<small>{date(r.requestedAt)}</small></div>
-            </div>
-            {currentStep?<div className={styles.step}><span>Paso actual</span><strong>{currentStep.name}</strong><small>{currentStep.permissionKey||currentStep.role?.name||currentStep.approverUser?.name||'Aprobador autorizado'}</small></div>:null}
-            {tab==='inbox' && r.status==='PENDING'?<div className={styles.actions}><Input label="Comentario opcional" value={comment[r.id]||''} onChange={e=>setComment(v=>({...v,[r.id]:e.target.value}))}/><Button variant="secondary" disabled={saving||loading} onClick={()=>decide(r.id,'reject')}>Rechazar</Button><Button disabled={saving} onClick={()=>decide(r.id,'approve')}>Aprobar</Button></div>:null}
-          </article>
-        })}
+    {tab==='workflows'?<div className={styles.workflowGrid}>{workflows.map(w=><Card key={w.id} className={styles.workflow}><div className={styles.workflowHead}><div><span>{types[w.entityType]||w.entityType}</span><h3>{w.name}</h3></div><Badge tone={w.active?'success':'neutral'}>{w.active?'Activo':'Inactivo'}</Badge></div><p>{w.description||'Sin descripción'}</p><div className={styles.steps}>{w.rules.map(r=><div key={r.id}><b>{r.sequence}</b><span>{r.name}</span><small>{r.actorType}{r.permissionKey?` · ${r.permissionKey}`:''}</small></div>)}</div></Card>)}</div>:<>
+      <div className={styles.decisionGrid}>
+        {!rows.length&&!loading?<div className={styles.empty}>No hay solicitudes para mostrar.</div>:rows.map(r=><button type="button" key={r.id} className={styles.decisionCard} aria-pressed={selectedId===r.id} onClick={()=>setSelectedId(r.id)}>
+          <div className={styles.cardHeading}><FileCheck2 size={24} aria-hidden="true"/><Badge tone={r.status==='APPROVED'?'success':r.status==='REJECTED'?'danger':r.status==='PENDING'?'warning':'neutral'}>{statuses[r.status]||r.status}</Badge></div>
+          <small>{types[r.entityType]||r.entityType}</small><strong>{r.title}</strong><span>{r.description||r.workflow?.name}</span>
+          {r.amount!=null?<b className={styles.amount}>{money(r.amount,r.currency)}</b>:null}
+          <small>{date(r.requestedAt)}</small><span className={styles.cardLink}>Ver solicitud</span>
+        </button>)}
       </div>
-    </Card>}
+      {selected?<Card className={styles.detailPanel}>
+        <div className={styles.requestTop}><div><span>{types[selected.entityType]||selected.entityType} · {selected.entityFolio}</span><h3>{selected.title}</h3><p>{selected.description||selected.workflow?.name}</p></div><Button variant="secondary" disabled={saving} onClick={()=>setSelectedId(null)}>Cerrar detalle</Button></div>
+        <div className={styles.steps}>{selected.steps?.map((s,i)=><div key={s.id||i}><b>{i+1}</b><span>{s.name} · {statuses[s.status]||s.status}</span><small>{s.permissionKey||s.role?.name||s.approverUser?.name||'Aprobador autorizado'}</small></div>)}</div>
+        {canDecide?<Input label="Comentario opcional" value={comment[selected.id]||''} onChange={e=>setComment(v=>({...v,[selected.id]:e.target.value}))}/>:null}
+      </Card>:null}
+      {canDecide?<OSAppActionBar summary={<Button variant="secondary" disabled={saving||loading} onClick={()=>decide(selected.id,'reject')}>Rechazar</Button>} action={{label:'Aprobar',Icon:CheckCircle2,disabled:saving||loading,onClick:()=>decide(selected.id,'approve')}}/>:null}
+    </>}
       </section>
     </div></div></div>
   </div>
