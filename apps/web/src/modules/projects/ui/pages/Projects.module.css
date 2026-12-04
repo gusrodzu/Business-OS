@@ -408,3 +408,13 @@
 :global([data-os-surface-version='3']) .page .taskTitle{overflow-wrap:anywhere;min-width:0}
 :global([data-os-surface-version='3']) .page .kanban{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
 @container os-app-content (max-width:760px){:global([data-os-surface-version='3']) .page :is(.portfolioGrid,.costGrid,.collaborationGrid){grid-template-columns:minmax(0,1fr)}}
+
+/* Workspace UI 2.0: project portfolio detail. */
+:global([data-os-surface-version='3']) .page .portfolioGrid{gap:12px;min-width:0}
+:global([data-os-surface-version='3']) .page .portfolioGrid>:is(.progressCard,.financeCard,.infoCard,.teamCard,.subprojectsCard){min-width:0;border:1px solid var(--ws-line,var(--color-border));border-radius:var(--ws-zone-radius,12px);background:var(--ws-window-frame,var(--color-surface));container-type:inline-size;container-name:project-card}
+:global([data-os-surface-version='3']) .page .portfolioGrid :is(.progressStats,.financeNumbers){gap:8px}
+:global([data-os-surface-version='3']) .page .portfolioGrid .metric{min-width:0;padding:10px;border:1px solid var(--ws-line,var(--color-border));border-radius:8px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+:global([data-os-surface-version='3']) .page .financeBody .budgetTrack{height:10px;border-radius:6px;overflow:hidden}
+:global([data-os-surface-version='3']) .page .portfolioGrid :is(.infoRow,.teamList article,.subprojectList>div){min-width:0;overflow-wrap:anywhere}
+@container project-card (max-width:420px){:global([data-os-surface-version='3']) .page .bigProgress{grid-template-columns:minmax(0,1fr);justify-items:center;gap:12px}:global([data-os-surface-version='3']) .page .progressStats{width:100%}:global([data-os-surface-version='3']) .page .financeNumbers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@container project-card (max-width:260px){:global([data-os-surface-version='3']) .page .financeNumbers{grid-template-columns:minmax(0,1fr)}}
