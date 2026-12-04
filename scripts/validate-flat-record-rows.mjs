@@ -34,10 +34,12 @@ assertRule('Status badges and global action buttons not modified',
   && !enterprise.includes('[class*="_chip_"] > button')
   && !enterprise.includes('button:not([data-ui-surface])'));
 assertRule('Marketing campaign and attribution actions retained',
-  marketing.includes('className={styles.performanceTable}')
+  marketing.includes('<DataTable stickyHeader compact ariaLabel="Rendimiento por campaña">')
   && marketing.includes('className={styles.rankList}')
-  && marketing.includes('className={styles.table}')
-  && marketing.includes('onClick={()=>onSelect(c.id)}'));
+  && marketing.includes('<DataTable stickyHeader compact ariaLabel="Oportunidades atribuidas">')
+  && marketing.includes('onClick={()=>onSelect(c.id)}')
+  && marketing.includes('onClick={()=>onSelect(r.campaign.id)}')
+  && marketing.includes('<th scope="col">Campaña</th>'));
 assertRule('Production list navigation retained',
   production.includes('className={styles.schedule}')
   && production.includes('className={styles.orderList}')
