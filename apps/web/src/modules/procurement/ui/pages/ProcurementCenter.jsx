@@ -250,14 +250,14 @@ export default function ProcurementCenter(){
 
       <div className={styles.activityCard}>
         <div className={styles.panelHeader}>
-          <div><span>Actividad</span><h2>Compras de los últimos 6 meses</h2></div>
-          <div className={styles.chartLabel}><BarChart3 size={16}/> Solicitudes</div>
+          <div><span>Actividad</span><h2>Solicitudes de los últimos 6 meses</h2></div>
+          <div className={styles.chartLabel}><BarChart3 size={16}/> Importe estimado</div>
         </div>
         <div className={styles.chart}>
           {monthSeries.map(item=><div className={styles.barColumn} key={item.label}>
-            <div className={styles.barTrack}><i style={{height:`${Math.max(8,(item.total/maxMonth)*100)}%`}}/></div>
+            <div className={styles.barTrack} aria-hidden="true"><i style={{height:`${Math.max(0,Math.min(100,(item.total/maxMonth)*100))}%`}}/></div>
             <strong>{item.label}</strong>
-            <span>{item.count} sol.</span>
+            <span className={styles.chartAmount}>{money(item.total)}</span><span>{item.count} sol.</span>
           </div>)}
         </div>
       </div>
