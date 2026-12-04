@@ -1,3 +1,4 @@
+import {DataTable} from '../../../../design-system/components/DataTable';
 import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
 import {statusLabel} from '../../../../design-system/i18n/uiLanguage.js';
@@ -558,7 +559,7 @@ export default function CashFlow() {
         </div>
 
         <div className={styles.tableWrap}>
-          <table>
+          <DataTable stickyHeader compact ariaLabel="Movimientos de efectivo">
             <thead>
               <tr>
                 <th>Fecha</th>
@@ -567,7 +568,7 @@ export default function CashFlow() {
                 <th>Concepto</th>
                 <th>Categoría</th>
                 <th>Tipo</th>
-                <th>Importe</th>
+                <th data-numeric>Importe</th>
               </tr>
             </thead>
             <tbody>
@@ -592,7 +593,7 @@ export default function CashFlow() {
                         {item.type}
                       </Badge>
                     </td>
-                    <td><strong>{money(item.amount)}</strong></td>
+                    <td data-numeric><strong>{money(item.amount)}</strong></td>
                   </tr>
                 ))
               ) : (
@@ -603,7 +604,7 @@ export default function CashFlow() {
                 </tr>
               )}
             </tbody>
-          </table>
+          </DataTable>
         </div>
       </Card>
 
