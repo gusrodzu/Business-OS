@@ -148,3 +148,16 @@
 }
 
 @media(horizontal-viewport-segments:2){.appNavigationWorkspace[data-has-app-rail=true]>:global([data-app-navigation-rail]){flex-basis:auto}}
+
+/* Desktop window density follows the actual surface, including snapped windows. */
+@media (min-width:761px){
+ @container os-surface (min-width:761px) and (max-width:1023px){
+  .surface[data-os-surface-version='3'] .appNavigationWorkspace{--ws-window-gutter:12px;--ws-rail-gap:8px;--ws-context-gap:12px;--ws-zone-padding:12px}
+  .surface[data-os-surface-version='3'] .body{scroll-padding-block:12px}
+ }
+}
+/* The dedicated footer row remains outside the scrolling workspace. */
+@media (min-width:761px){
+ .surface[data-os-surface-version='3']>.actionSlot{min-inline-size:0;max-inline-size:100%}
+ .surface[data-os-surface-version='3'] .body:not([data-messenger-workspace='true']){scroll-padding-block-start:12px}
+}
