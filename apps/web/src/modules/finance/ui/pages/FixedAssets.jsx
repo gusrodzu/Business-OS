@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
 import {useEffect,useState} from 'react';
 import {Boxes,Calculator,CircleDollarSign,Landmark,Plus,RefreshCw,Trash2} from 'lucide-react';
@@ -37,7 +38,8 @@ export default function FixedAssets(){
   }
 
   return <div className={styles.page}>
-    <header className={styles.header}><div><span>Finanzas · Patrimonio</span><h1>Activos fijos</h1><p>Control patrimonial, depreciación y valor en libros.</p></div><Button onClick={()=>setFormOpen(v=>!v)}><Plus size={17}/> Nuevo activo</Button></header>
+    <header className={styles.header}><div><span>Finanzas · Patrimonio</span><h1>Activos fijos</h1><p>Control patrimonial, depreciación y valor en libros.</p></div></header>
+      <OSAppActionBar action={{label:'Nuevo activo',Icon:Plus,onClick:()=>setFormOpen(v=>!v)}}/>
     {msg?<div className={`${styles.message} ${styles[msg[0]]}`}>{msg[1]}</div>:null}
     <KpiGrid>
       <KpiCard><Boxes/><span>Activos activos</span><KpiInfo title="Activos activos">Número de activos patrimoniales que se encuentran actualmente en estado activo.</KpiInfo><strong>{data.summary.assetCount||0}</strong><small>Inventario patrimonial</small></KpiCard>

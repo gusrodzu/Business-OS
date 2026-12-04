@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useEffect,useState} from 'react';
 import {CheckCircle2,Clock3,Plus,ReceiptText,WalletCards} from 'lucide-react';
 import {financeRequest as apiRequest} from '../../services/financeApi';
@@ -34,7 +35,8 @@ export default function Expenses(){
   }
 
   return <div className={styles.page}>
-    <header className={styles.header}><div><span>Finanzas</span><h1>Gastos y viáticos</h1><p>Controla comprobaciones, autorizaciones y reembolsos desde un solo lugar.</p></div><Button onClick={()=>setShow(v=>!v)}><Plus size={17}/> Nuevo gasto</Button></header>
+    <header className={styles.header}><div><span>Finanzas</span><h1>Gastos y viáticos</h1><p>Controla comprobaciones, autorizaciones y reembolsos desde un solo lugar.</p></div></header>
+      <OSAppActionBar action={{label:'Nuevo gasto',Icon:Plus,onClick:()=>setShow(v=>!v)}}/>
     {msg?<div className={`${styles.message} ${styles[msg[0]]}`}>{msg[1]}</div>:null}
     <KpiGrid>
       <KpiCard><ReceiptText/><span>Gasto registrado</span><KpiInfo title="Gasto registrado">Importe total de gastos y viáticos en el periodo consultado.</KpiInfo><strong>{money(data.summary.total)}</strong><small>Periodo consultado</small></KpiCard>
