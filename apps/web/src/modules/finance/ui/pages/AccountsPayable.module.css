@@ -241,3 +241,11 @@ dialog.overlay::backdrop{background:rgba(15,23,42,.48)}
 .overlay :is(input,select,textarea){min-width:0;max-width:100%;border-radius:8px}
 
 @media(max-width:760px){dialog.overlay{padding:12px}.overlay .modalBody{padding:12px}.overlay :is(.grid2,.grid3){grid-template-columns:minmax(0,1fr)}.overlay :is(.modalHeader,.modalFooter){padding:12px}}
+
+/* Workspace UI 2.0: financial record detail, including portaled modals. */
+.standardDetailStack .financialBalance{display:grid;gap:6px;padding:16px;margin-bottom:12px;border:1px solid var(--md-sys-color-outline-variant,var(--color-border));border-radius:var(--ws-zone-radius,12px);background:var(--md-sys-color-secondary-container,var(--color-background));color:var(--md-sys-color-on-secondary-container,var(--color-text-primary));min-width:0}
+.financialBalance span{font-size:.8rem;color:inherit}
+.financialBalance strong{font-size:1.5rem;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.standardDetailStack .paymentRow{flex-wrap:wrap;gap:8px 16px;min-width:0}
+.standardDetailStack .paymentRow>div{min-width:0;flex:1 1 180px;overflow-wrap:anywhere}
+.standardDetailStack .paymentRow>strong{font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:100%}
