@@ -352,3 +352,17 @@
  }
  :global([data-pocket-os='true']) .mobileDock>.mobileDockItem:focus-visible{outline-color:#a7d5ff}
 }
+
+/* Desktop shelves retain full-size artwork and independent scrolling. */
+@media(min-width:761px){
+ .dock :is(.pinnedShelf,.runningShelf){scroll-padding-inline:8px;overscroll-behavior-inline:contain}
+ .dock :is(.pinnedShelf,.runningShelf) .item{flex-shrink:0}
+ .dock .systemShelf{flex-shrink:0}
+ .dock .item>span{min-inline-size:0;max-inline-size:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .dock .item:focus-visible{outline-offset:-3px}
+}
+@media(forced-colors:active){
+ .dock .runningDot{background:CanvasText}
+ .dock .item:focus-visible{outline-color:Highlight}
+ .dock .systemDivider{background:CanvasText;opacity:1}
+}
