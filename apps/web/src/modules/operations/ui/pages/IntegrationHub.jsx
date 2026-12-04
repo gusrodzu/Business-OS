@@ -1,5 +1,5 @@
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
-import {useEffect,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {
   Activity,Braces,CheckCircle2,Copy,KeyRound,Link2,ListRestart,PlugZap,
   RefreshCw,RotateCw,Send,ShieldCheck,Webhook
@@ -46,6 +46,17 @@ export default function IntegrationHub(){
   const [busy,setBusy]=useState(false);
   const [msg,setMsg]=useState(null);
   const [secret,setSecret]=useState(null);
+  const operationLock=useRef(false);
+  const beginOperation=()=>{
+    if(operationLock.current)return false;
+    operationLock.current=true;
+    setBusy(true);
+    return true;
+  };
+  const endOperation=()=>{
+    operationLock.current=false;
+    setBusy(false);
+  };
 
   const [connection,setConnection]=useState({
     name:'',provider:'GENERIC',baseUrl:'',description:''
@@ -74,7 +85,8 @@ export default function IntegrationHub(){
 
   async function createConnection(e){
     e.preventDefault();
-    setBusy(true);
+    if(!connection.name.trim())return;
+    if(!beginOperation())return;
     try{
       await apiRequest('/integrations/connections',{
         method:'POST',
@@ -85,11 +97,11 @@ export default function IntegrationHub(){
       await load();
     }catch(e){
       setMsg(['error',e.message]);
-    }finally{setBusy(false)}
+    }finally{endOperation()}
   }
 
   async function toggleConnection(row){
-    setBusy(true);
+    if(!beginOperation())return;
     try{
       await apiRequest(`/integrations/connections/${row.id}`,{
         method:'PATCH',
@@ -97,12 +109,13 @@ export default function IntegrationHub(){
       });
       await load();
     }catch(e){setMsg(['error',e.message])}
-    finally{setBusy(false)}
+    finally{endOperation()}
   }
 
   async function createKey(e){
     e.preventDefault();
-    setBusy(true);
+    if(secret||!keyForm.name.trim()||!keyForm.scopes.length)return;
+    if(!beginOperation())return;
     try{
       const result=await apiRequest('/integrations/api-keys',{
         method:'POST',
@@ -117,25 +130,26 @@ export default function IntegrationHub(){
       await load();
     }catch(e){
       setMsg(['error',e.message]);
-    }finally{setBusy(false)}
+    }finally{endOperation()}
   }
 
   async function revokeKey(row){
-    if(!await confirmAction(`¿Revocar la API Key "${row.name}"? Esta acción no se puede deshacer.`))return;
-    setBusy(true);
+    if(!beginOperation())return;
     try{
+      if(!await confirmAction(`¿Revocar la API Key "${row.name}"? Esta acción no se puede deshacer.`))return;
       await apiRequest(`/integrations/api-keys/${row.id}/revoke`,{
         method:'POST',body:{}
       });
       setMsg(['success','API Key revocada.']);
       await load();
     }catch(e){setMsg(['error',e.message])}
-    finally{setBusy(false)}
+    finally{endOperation()}
   }
 
   async function createWebhook(e){
     e.preventDefault();
-    setBusy(true);
+    if(secret||!webhookForm.name.trim()||!webhookForm.url.trim()||!webhookForm.events.length)return;
+    if(!beginOperation())return;
     try{
       const result=await apiRequest('/integrations/webhooks',{
         method:'POST',
@@ -151,11 +165,11 @@ export default function IntegrationHub(){
       await load();
     }catch(e){
       setMsg(['error',e.message]);
-    }finally{setBusy(false)}
+    }finally{endOperation()}
   }
 
   async function testWebhook(row){
-    setBusy(true);
+    if(!beginOperation())return;
     try{
       const result=await apiRequest(`/integrations/webhooks/${row.id}/test`,{
         method:'POST',body:{}
@@ -170,13 +184,14 @@ export default function IntegrationHub(){
     }catch(e){
       setMsg(['error',e.message]);
       await load();
-    }finally{setBusy(false)}
+    }finally{endOperation()}
   }
 
   async function rotateSecret(row){
-    if(!await confirmAction(`¿Rotar el signing secret de "${row.name}"? El anterior dejará de ser válido.`))return;
-    setBusy(true);
+    if(secret)return;
+    if(!beginOperation())return;
     try{
+      if(!await confirmAction(`¿Rotar el signing secret de "${row.name}"? El anterior dejará de ser válido.`))return;
       const result=await apiRequest(`/integrations/webhooks/${row.id}/rotate-secret`,{
         method:'POST',body:{}
       });
@@ -186,11 +201,11 @@ export default function IntegrationHub(){
         message:result.warning
       });
     }catch(e){setMsg(['error',e.message])}
-    finally{setBusy(false)}
+    finally{endOperation()}
   }
 
   async function processQueue(){
-    setBusy(true);
+    if(!beginOperation())return;
     try{
       const result=await apiRequest('/integrations/queue/process',{
         method:'POST',
@@ -204,12 +219,12 @@ export default function IntegrationHub(){
     }catch(e){
       setMsg(['error',e.message]);
     }finally{
-      setBusy(false);
+      endOperation();
     }
   }
 
   async function retryDeadLetter(job){
-    setBusy(true);
+    if(!beginOperation())return;
     try{
       await apiRequest(`/integrations/queue/${job.id}/retry`,{
         method:'POST',
@@ -258,12 +273,12 @@ export default function IntegrationHub(){
         <h1>Integraciones y APIs</h1>
         <p>Event Bus durable, reintentos automáticos y Dead Letter Queue para integrar BuzzBee incluso cuando los servicios externos fallan.</p>
       </div>
-      <Button variant="secondary" onClick={load}>
+      <Button variant="secondary" disabled={busy} onClick={async()=>{if(!beginOperation())return;try{await load()}finally{endOperation()}}}>
         <RefreshCw size={16}/> Actualizar
       </Button>
     </header>
 
-    {msg?<div className={`${styles.message} ${styles[msg[0]]}`}>{msg[1]}</div>:null}
+    {msg?<div role={msg[0]==='error'?'alert':'status'} className={`${styles.message} ${styles[msg[0]]}`}>{msg[1]}</div>:null}
 
     {secret?<Card className={styles.secret}>
       <div>
@@ -341,13 +356,13 @@ export default function IntegrationHub(){
           <div><span>Nueva conexión</span><h2>Registrar sistema</h2></div>
         </div>
         <form onSubmit={createConnection} className={styles.form}>
-          <label>Nombre<input value={connection.name} onChange={e=>setConnection({...connection,name:e.target.value})} placeholder="Shopify México"/></label>
-          <label>Proveedor<select value={connection.provider} onChange={e=>setConnection({...connection,provider:e.target.value})}>
+          <label>Nombre<input disabled={busy} value={connection.name} onChange={e=>setConnection({...connection,name:e.target.value})} placeholder="Shopify México"/></label>
+          <label>Proveedor<select disabled={busy} value={connection.provider} onChange={e=>setConnection({...connection,provider:e.target.value})}>
             {(catalog.providers||[]).map(x=><option value={x.key} key={x.key}>{x.label || x.name || x.key || 'Proveedor'}</option>)}
           </select></label>
-          <label>URL base<input value={connection.baseUrl} onChange={e=>setConnection({...connection,baseUrl:e.target.value})} placeholder="https://api.ejemplo.com"/></label>
-          <label>Descripción<textarea value={connection.description} onChange={e=>setConnection({...connection,description:e.target.value})} placeholder="Propósito de la integración"/></label>
-          <Button disabled={busy}>Registrar conexión</Button>
+          <label>URL base<input disabled={busy} value={connection.baseUrl} onChange={e=>setConnection({...connection,baseUrl:e.target.value})} placeholder="https://api.ejemplo.com"/></label>
+          <label>Descripción<textarea disabled={busy} value={connection.description} onChange={e=>setConnection({...connection,description:e.target.value})} placeholder="Propósito de la integración"/></label>
+          <Button disabled={busy||!connection.name.trim()}>Registrar conexión</Button>
         </form>
       </Card>
     </div>:null}
@@ -380,15 +395,15 @@ export default function IntegrationHub(){
           <div><span>Nueva credencial</span><h2>Emitir API Key</h2></div>
         </div>
         <form onSubmit={createKey} className={styles.form}>
-          <label>Nombre<input value={keyForm.name} onChange={e=>setKeyForm({...keyForm,name:e.target.value})}/></label>
+          <label>Nombre<input disabled={busy} value={keyForm.name} onChange={e=>setKeyForm({...keyForm,name:e.target.value})}/></label>
           <div className={styles.checks}>
             <span>Scopes</span>
             {SCOPES.map(scope=><label key={scope}>
-              <input type="checkbox" checked={keyForm.scopes.includes(scope)} onChange={()=>toggleScope(scope)}/>
+              <input disabled={busy} type="checkbox" checked={keyForm.scopes.includes(scope)} onChange={()=>toggleScope(scope)}/>
               <code>{scope}</code>
             </label>)}
           </div>
-          <Button disabled={busy||keyForm.scopes.length===0}>Crear API Key</Button>
+          <Button disabled={busy||!!secret||!keyForm.name.trim()||keyForm.scopes.length===0}>Crear API Key</Button>
         </form>
       </Card>
     </div>:null}
@@ -414,7 +429,7 @@ export default function IntegrationHub(){
                 <Button variant="secondary" disabled={busy} onClick={()=>testWebhook(row)}>
                   <Send size={14}/> Probar
                 </Button>
-                <Button variant="secondary" disabled={busy} onClick={()=>rotateSecret(row)}>
+                <Button variant="secondary" disabled={busy||!!secret} onClick={()=>rotateSecret(row)}>
                   <RotateCw size={14}/> Secreto
                 </Button>
               </div>
@@ -427,16 +442,16 @@ export default function IntegrationHub(){
           <div><span>Nuevo webhook</span><h2>Suscribir endpoint</h2></div>
         </div>
         <form onSubmit={createWebhook} className={styles.form}>
-          <label>Nombre<input value={webhookForm.name} onChange={e=>setWebhookForm({...webhookForm,name:e.target.value})} placeholder="Automatización de clientes"/></label>
-          <label>Endpoint URL<input value={webhookForm.url} onChange={e=>setWebhookForm({...webhookForm,url:e.target.value})} placeholder="https://hooks.ejemplo.com/buzzbee"/></label>
+          <label>Nombre<input disabled={busy} value={webhookForm.name} onChange={e=>setWebhookForm({...webhookForm,name:e.target.value})} placeholder="Automatización de clientes"/></label>
+          <label>Endpoint URL<input disabled={busy} value={webhookForm.url} onChange={e=>setWebhookForm({...webhookForm,url:e.target.value})} placeholder="https://hooks.ejemplo.com/buzzbee"/></label>
           <div className={styles.checks}>
             <span>Eventos</span>
             {(catalog.events||[]).map(event=><label key={event}>
-              <input type="checkbox" checked={webhookForm.events.includes(event)} onChange={()=>toggleEvent(event)}/>
+              <input disabled={busy} type="checkbox" checked={webhookForm.events.includes(event)} onChange={()=>toggleEvent(event)}/>
               <code>{event}</code>
             </label>)}
           </div>
-          <Button disabled={busy||webhookForm.events.length===0}>Crear webhook</Button>
+          <Button disabled={busy||!!secret||!webhookForm.name.trim()||!webhookForm.url.trim()||webhookForm.events.length===0}>Crear webhook</Button>
         </form>
       </Card>
     </div>:null}
