@@ -98,7 +98,7 @@
 
 /* Opt-in persistent action slot: reserve space outside the scrolling route. */
 .actionSlot:empty{display:none}
-.actionSlot{flex:0 0 auto;min-width:0;padding:0 var(--ws-window-gutter,12px) var(--ws-window-gutter,12px);background:var(--ws-window-canvas)}
+.actionSlot{flex:0 0 auto;min-width:0;padding:0 var(--ws-window-gutter,12px);background:var(--ws-window-canvas)}
 .surface:has(>.actionSlot:not(:empty)){height:100%;min-height:0;overflow:hidden}
 .surface:has(>.actionSlot:not(:empty)) .body{flex:1 1 0;min-height:0;overflow:auto}
-@container os-surface (max-width:760px){.actionSlot{padding:8px 12px}.surface:has(>.actionSlot:not(:empty)) .appNavigationWorkspace[data-has-app-rail=true]{min-height:0}}
+@container os-surface (max-width:760px){.actionSlot{padding:0 12px env(safe-area-inset-bottom,0px)}.surface:has(>.actionSlot:not(:empty)) .appNavigationWorkspace[data-has-app-rail=true]{min-height:0}}
