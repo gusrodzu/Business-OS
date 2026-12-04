@@ -1,6 +1,8 @@
+import {Dialog} from '../../../../design-system/components/Dialog';
+import {useWindowCloseGuard} from '../../../../layout/os/WindowCloseGuardContext';
 import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useNotify} from '../../../../design-system/components/StatusNotifications';
-import {Building2, Edit3, MapPin, Plus, Save, Trash2, X} from 'lucide-react';
+import {Building2, Edit3, MapPin, Plus, Save, Trash2} from 'lucide-react';
 import {useEffect, useMemo, useRef, useState} from 'react';
 import {settingsRequest as apiRequest} from '../../services/settingsApi';
 import {Badge, Button, Card, Input, Switch} from '../../../../design-system/components';
@@ -21,6 +23,7 @@ export default function CompanySettings() {
   const [message, setMessage] = useState(null);
   const [branchForm, setBranchForm] = useState(null);
   const [branchSaving, setBranchSaving] = useState(false);
+  useWindowCloseGuard(saving||branchSaving);
   const companyLock = useRef(false);
   const branchLock = useRef(false);
   const deleteLocks = useRef(new Set());
@@ -66,8 +69,8 @@ export default function CompanySettings() {
     }
   }
 
-  function openNewBranch() { setBranchForm({...emptyBranch}); }
-  function openEditBranch(branch) { setBranchForm({...branch}); }
+  function openNewBranch() { setMessage(null); setBranchForm({...emptyBranch}); }
+  function openEditBranch(branch) { setMessage(null); setBranchForm({...branch}); }
   function updateBranch(event) {
     const {name, value} = event.target;
     setBranchForm((current) => ({...current, [name]: value}));
@@ -137,28 +140,28 @@ export default function CompanySettings() {
         <Card className={styles.metricCard}><MapPin size={20}/><span>País / moneda</span><strong>{company.country} · {company.currency}</strong></Card>
       </div>
 
-      <form id="company-settings-form" className={styles.form} onSubmit={saveCompany}>
+      <form id="company-settings-form" className={styles.form} aria-busy={saving} onSubmit={saveCompany}>
         <Card className={styles.sectionCard}>
           <div className={styles.sectionHeading}><div><h2>Información general</h2><p>Datos visibles dentro del ERP y documentos administrativos.</p></div></div>
           <div className={styles.formGrid}>
-            <Input label="Nombre comercial" name="name" value={company.name} onChange={updateField} required />
-            <Input label="Razón social" name="legalName" value={company.legalName ?? ''} onChange={updateField} />
-            <Input label="RFC / Tax ID" name="taxId" value={company.taxId ?? ''} onChange={updateField} />
-            <Input label="Industria" name="industry" value={company.industry ?? ''} onChange={updateField} placeholder="Ej. Manufactura" />
+            <Input disabled={saving} label="Nombre comercial" name="name" value={company.name} onChange={updateField} required />
+            <Input disabled={saving} label="Razón social" name="legalName" value={company.legalName ?? ''} onChange={updateField} />
+            <Input disabled={saving} label="RFC / Tax ID" name="taxId" value={company.taxId ?? ''} onChange={updateField} />
+            <Input disabled={saving} label="Industria" name="industry" value={company.industry ?? ''} onChange={updateField} placeholder="Ej. Manufactura" />
             <Input label="Correo" name="email" type="email" value={company.email ?? ''} onChange={updateField} />
-            <Input label="Teléfono" name="phone" value={company.phone ?? ''} onChange={updateField} />
-            <Input label="Sitio web" name="website" value={company.website ?? ''} onChange={updateField} placeholder="https://" />
-            <Input label="URL del logo" name="logoUrl" value={company.logoUrl ?? ''} onChange={updateField} />
+            <Input disabled={saving} label="Teléfono" name="phone" value={company.phone ?? ''} onChange={updateField} />
+            <Input disabled={saving} label="Sitio web" name="website" value={company.website ?? ''} onChange={updateField} placeholder="https://" />
+            <Input disabled={saving} label="URL del logo" name="logoUrl" value={company.logoUrl ?? ''} onChange={updateField} />
           </div>
         </Card>
 
         <Card className={styles.sectionCard}>
           <div className={styles.sectionHeading}><div><h2>Localización y operación</h2><p>Configuración regional utilizada en reportes y movimientos.</p></div></div>
           <div className={styles.formGrid}>
-            <Input label="País" name="country" value={company.country} onChange={updateField} />
-            <Input label="Moneda" name="currency" value={company.currency} onChange={updateField} />
-            <Input label="Zona horaria" name="timezone" value={company.timezone} onChange={updateField} />
-            <Input label="Dirección fiscal" name="address" value={company.address ?? ''} onChange={updateField} />
+            <Input disabled={saving} label="País" name="country" value={company.country} onChange={updateField} />
+            <Input disabled={saving} label="Moneda" name="currency" value={company.currency} onChange={updateField} />
+            <Input disabled={saving} label="Zona horaria" name="timezone" value={company.timezone} onChange={updateField} />
+            <Input disabled={saving} label="Dirección fiscal" name="address" value={company.address ?? ''} onChange={updateField} />
           </div>
         </Card>
       </form>
@@ -170,16 +173,15 @@ export default function CompanySettings() {
         </div>
 
         {branchForm ? (
-          <form className={styles.branchForm} onSubmit={saveBranch}>
-            <div className={styles.branchFormHeader}><strong>{branchForm.id ? 'Editar sucursal' : 'Nueva sucursal'}</strong><button type="button" onClick={() => setBranchForm(null)}><X size={18}/></button></div>
+          <Dialog open size="lg" title={branchForm.id?'Editar sucursal':'Nueva sucursal'} eyebrow="Configuración organizacional" onClose={()=>{if(!branchSaving)setBranchForm(null)}} actions={<><Button type="button" variant="ghost" disabled={branchSaving} onClick={()=>setBranchForm(null)}>Cancelar</Button><Button type="submit" form="company-branch-form" disabled={branchSaving} loading={branchSaving}>Guardar sucursal</Button></>}><form id="company-branch-form" aria-busy={branchSaving} onSubmit={saveBranch}>
+            {message?.type==='error'?<div className={`${styles.message} ${styles.error}`} role="alert">{message.text}</div>:null}
             <div className={styles.formGrid}>
-              <Input label="Nombre" name="name" value={branchForm.name} onChange={updateBranch} required />
-              <Input label="Código" name="code" value={branchForm.code} onChange={updateBranch} required />
-              <Input label="Dirección" name="address" value={branchForm.address ?? ''} onChange={updateBranch} />
+              <Input disabled={branchSaving} label="Nombre" name="name" value={branchForm.name} onChange={updateBranch} required />
+              <Input disabled={branchSaving} label="Código" name="code" value={branchForm.code} onChange={updateBranch} required />
+              <Input disabled={branchSaving} label="Dirección" name="address" value={branchForm.address ?? ''} onChange={updateBranch} />
               <div className={styles.switchField}><span><strong>Sucursal activa</strong><small>Disponible para operaciones y asignaciones.</small></span><Switch checked={branchForm.active} onChange={(value) => setBranchForm((current) => ({...current, active: value}))}/></div>
             </div>
-            <div className={styles.branchActions}><Button type="button" variant="ghost" onClick={() => setBranchForm(null)}>Cancelar</Button><Button type="submit" loading={branchSaving}>Guardar sucursal</Button></div>
-          </form>
+          </form></Dialog>
         ) : null}
 
         <div className={styles.branchList}>
