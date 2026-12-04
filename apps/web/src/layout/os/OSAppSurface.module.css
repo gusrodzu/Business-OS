@@ -170,3 +170,12 @@
  :global([data-pocket-os='true']) .surface[data-os-surface-version='3']>.actionSlot{min-inline-size:0;max-inline-size:100%}
  :global([data-pocket-os='true']) .defaultActionStatus{min-height:44px;overflow-wrap:anywhere}
 }
+
+/* Tablet-sized touch viewports: preserve existing layout and fold rules. */
+@media (min-width:761px) and (max-width:1180px) and (pointer:coarse){
+ .surface[data-os-surface-version='3'] .body :global([data-os-responsive-toolbar]) :is(button,a,input,select){min-block-size:44px;max-inline-size:100%}
+ .surface[data-os-surface-version='3'] .body :global([data-os-responsive-toolbar]){gap:8px}
+ .surface[data-os-surface-version='3'] .body:not([data-messenger-workspace='true']){scroll-padding-block:16px}
+ .surface[data-os-surface-version='3']>.actionSlot{min-inline-size:0;max-inline-size:100%}
+ .surface[data-os-surface-version='3'] .defaultActionStatus{overflow-wrap:anywhere}
+}
