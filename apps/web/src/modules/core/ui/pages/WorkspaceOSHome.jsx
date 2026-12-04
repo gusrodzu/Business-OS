@@ -1,5 +1,4 @@
 import {ArrowRight, Layers3} from 'lucide-react';
-import WorkspaceWidgetBoard from './WorkspaceWidgetBoard';
 import styles from './WorkspaceOSHome.module.css';
 
 /**
@@ -7,11 +6,8 @@ import styles from './WorkspaceOSHome.module.css';
  * The tenant-scoped app catalog is opened from the first dock launcher.
  */
 export default function WorkspaceOSHome({
-  firstName, companyName, widgetScope, metrics = [], purchases = [],
-  notifications = [], recentRequests = [], agenda = [], criticalStock = 0,
-  offlineDemo, wallpaper, onOpenWallpaper, onOpenControlCenter,
+  firstName, companyName, offlineDemo, onOpenWallpaper,
 }) {
-  const storageKey = widgetScope ? 'business-os:workspace-widget-sizes:v1:' + widgetScope : null;
 
   return (
     <div className={styles.home} data-business-os-desktop-home="true">
@@ -25,13 +21,8 @@ export default function WorkspaceOSHome({
         </button>
       </header>
 
-      <div className={styles.widgetBoard}>
-        <WorkspaceWidgetBoard key={storageKey || 'ephemeral'} storageKey={storageKey}
-          metrics={metrics} purchases={purchases} notifications={notifications}
-          recentRequests={recentRequests} agenda={agenda} criticalStock={criticalStock}
-          wallpaper={wallpaper} onOpenWallpaper={onOpenWallpaper}
-          onOpenControlCenter={onOpenControlCenter}/>
-      </div>
+      {/* Widget board temporarily paused; implementation and saved layout retained. */}
+
     </div>
   );
 }
