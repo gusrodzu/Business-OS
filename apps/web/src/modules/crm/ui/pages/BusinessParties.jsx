@@ -460,7 +460,7 @@ export default function BusinessParties(){
         <section className={styles.detailSection}>
           <div className={styles.sectionHead}><div><Waypoints size={17}/><strong>Perfil 360</strong></div></div>
           <div className={styles.operationalLinks}>
-            <div><span>Score de perfil</span><strong>{detail.profile?.score||0}%</strong></div>
+            <div className={styles.profileScore}><span>Score de perfil</span><strong>{detail.profile?.score||0}%</strong><div className={styles.profileTrack} aria-hidden="true"><i style={{width:`${Math.max(0,Math.min(100,Number(detail.profile?.score)||0))}%`}}/></div></div>
             <div><span>Nombre legal / comercial</span><strong>{detail.legalName||detail.commercialName||detail.displayName}</strong></div>
           </div>
         </section>
@@ -524,7 +524,7 @@ export default function BusinessParties(){
       <Waypoints size={20}/>
       <div>
         <strong>El núcleo de terceros mantiene compatibilidad con Clientes y Proveedores</strong>
-        <p>La unificación es progresiva. Las entidades operativas actuales continúan funcionando mientras BuzzBee construye una identidad maestra para CRM, compras, ventas, finanzas, integraciones e IA.</p>
+        <p>La unificación es progresiva. Las entidades operativas actuales continúan funcionando mientras HaibuOS construye una identidad maestra para CRM, compras, ventas, finanzas, integraciones e IA.</p>
       </div>
     </Card>
 
