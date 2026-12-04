@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useEffect,useMemo,useState} from 'react';
 import {
   AlertTriangle,
@@ -91,7 +92,7 @@ export default function Production(){
       ]}><div className={styles.page}>
     <header className={styles.pageHeader}>
       <div><span className={styles.eyebrow}>Manufactura · MRP · Costos</span><h1>Producción</h1><p>Planea órdenes, explota listas de materiales, controla operaciones, consumos, salidas, lotes, mermas y costo real de manufactura.</p></div>
-      <div className={styles.headerActions}><Button variant="secondary" icon={Layers3} onClick={()=>setBomModal({code:'',name:'',finishedProductId:'',version:1,baseQuantity:1,notes:'',active:true,items:[{componentId:'',quantity:1,wastePercent:0,notes:'',sortOrder:1}]})}>Nueva BOM</Button><Button icon={Plus} onClick={()=>setOrderModal({bomId:'',salesOrderId:'',projectId:'',issueWarehouseId:'',receiptWarehouseId:'',folio:`PROD-${String(data.orders.length+1).padStart(5,'0')}`,productId:'',priority:'MEDIUM',plannedQuantity:'',plannedStartAt:'',plannedEndAt:'',notes:''})}>Nueva orden</Button></div>
+      <div className={styles.headerActions}><Button variant="secondary" icon={Layers3} onClick={()=>setBomModal({code:'',name:'',finishedProductId:'',version:1,baseQuantity:1,notes:'',active:true,items:[{componentId:'',quantity:1,wastePercent:0,notes:'',sortOrder:1}]})}>Nueva BOM</Button></div>
     </header>
 
     {message?<div className={`${styles.message} ${styles[message[0]]}`}><span>{message[1]}</span><button onClick={()=>setMessage(null)}><X size={16}/></button></div>:null}
@@ -124,6 +125,7 @@ export default function Production(){
     {tab==='boms'?<Boms data={data} onNew={()=>setBomModal({code:'',name:'',finishedProductId:'',version:1,baseQuantity:1,notes:'',active:true,items:[{componentId:'',quantity:1,wastePercent:0,notes:'',sortOrder:1}]})}/>:null}
     {tab==='centers'?<Centers data={data} onNew={()=>setWorkCenterModal({code:'',name:'',description:'',capacityPerDay:'',hourlyRate:'',active:true})}/>:null}
 
+    <OSAppActionBar action={{label:"Nueva orden",Icon:Plus,onClick:()=>setOrderModal({bomId:'',salesOrderId:'',projectId:'',issueWarehouseId:'',receiptWarehouseId:'',folio:`PROD-${String(data.orders.length+1).padStart(5,'0')}`,productId:'',priority:'MEDIUM',plannedQuantity:'',plannedStartAt:'',plannedEndAt:'',notes:''}),disabled:saving}}/>
     {orderModal?<OrderModal value={orderModal} setValue={setOrderModal} data={data} saving={saving} onClose={()=>setOrderModal(null)} onSubmit={async e=>{e.preventDefault();const r=await submit('/production/orders',{...orderModal,bomId:orderModal.bomId||null,salesOrderId:orderModal.salesOrderId||null,projectId:orderModal.projectId||null,issueWarehouseId:orderModal.issueWarehouseId||null,receiptWarehouseId:orderModal.receiptWarehouseId||null,plannedQuantity:Number(orderModal.plannedQuantity),plannedStartAt:orderModal.plannedStartAt||null,plannedEndAt:orderModal.plannedEndAt||null},'Orden de producción creada');if(r){setOrderModal(null);setSelectedId(r.order.id);setTab('orders')}}}/>:null}
 
     {bomModal?<BomModal value={bomModal} setValue={setBomModal} data={data} saving={saving} onClose={()=>setBomModal(null)} onSubmit={async e=>{e.preventDefault();const r=await submit('/production/boms',{...bomModal,version:Number(bomModal.version),baseQuantity:Number(bomModal.baseQuantity),items:bomModal.items.map((x,i)=>({...x,quantity:Number(x.quantity),wastePercent:Number(x.wastePercent||0),sortOrder:i+1}))},'BOM creada');if(r)setBomModal(null)}}/>:null}

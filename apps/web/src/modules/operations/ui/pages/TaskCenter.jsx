@@ -204,7 +204,7 @@ export default function TaskCenter() {
     </section>
     </div></div></div>
 
-    <OSAppActionBar summary={<><span>{filtered.length} tareas en esta vista</span><span>{counts.approvals} aprobaciones</span><span>{stockTasks.length} alertas</span></>} action={counts.approvals>0&&view!=='approvals'?{label:'Revisar aprobaciones',Icon:ShieldCheck,onClick:()=>selectView('approvals'),disabled:loading||saving}:undefined}/>
+    <OSAppActionBar action={counts.approvals>0&&view!=='approvals'?{label:'Revisar aprobaciones',Icon:ShieldCheck,onClick:()=>selectView('approvals'),disabled:loading||saving}:undefined}/>
 
     <EntityDrawer
       open={Boolean(selected)}

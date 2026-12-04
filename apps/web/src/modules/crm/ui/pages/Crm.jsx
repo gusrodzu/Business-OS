@@ -1,3 +1,4 @@
+import OSAppActionBar from '../../../../layout/os/primitives/OSAppActionBar';
 import {useEffect, useState} from 'react';
 import {
   Activity,
@@ -330,7 +331,7 @@ export default function Crm() {
         favorite={{path:'/crm',label:'CRM'}}
         actions={<>
           <Button variant="secondary" icon={CalendarClock} onClick={() => setActivityModal(blankActivity())}>Nueva actividad</Button>
-          <Button icon={UserPlus} onClick={() => setLeadModal(blankLead())}>Nuevo lead</Button>
+          
         </>}
       />
 
@@ -448,6 +449,7 @@ export default function Crm() {
         isConverted={isConverted}
       />
 
+    <OSAppActionBar action={{label:"Nuevo lead",Icon:UserPlus,onClick:() => setLeadModal(blankLead()),disabled:saving}}/>
       {leadModal ? (
         <LeadModal
           value={leadModal}
