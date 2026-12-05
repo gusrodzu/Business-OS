@@ -47,8 +47,17 @@ const dock = read('apps/web/src/layout/os/OSDock.jsx');
 const dockStyles = read('apps/web/src/layout/os/OSDock.module.css');
 assert.ok(appBar.includes('aria-label="Volver al escritorio de Pocket OS"'),
   'Pocket OS must provide accessible app-to-home navigation');
-assert.ok(appBarStyles.includes(".shell[data-pocket-os='true'] .osWindowControls{display:none}"),
-  'Phone app bar must not expose desktop maximize / close window controls');
+const windowStage = read('apps/web/src/layout/os/OSWindowStage.jsx');
+assert.ok(appBarStyles.includes(".shell[data-pocket-os='true'] .osWindowControls{display:flex}"),
+  'Pocket OS retains its window navigation controls');
+assert.ok(windowStage.includes('onSnap={pocket?undefined:layout=>onSnap(window.key,layout)}'));
+assert.ok(windowStage.includes('onHome={onHome}') && windowStage.includes('onOpenWindows={()=>setSwitcherOpen(true)}'));
+assert.ok(appBar.includes('const universal=Boolean(onHome&&onOpenWindows)'));
+assert.ok(appBar.includes('{!universal?<button ref={snapTriggerRef}'));
+assert.ok(appBar.includes('{(!universal||onSnap)?<div'));
+assert.ok(appBar.includes('onClick={onHome}') && appBar.includes('onClick={onOpenWindows}') && appBar.includes('onClick={onClose}'));
+assert.ok(windowStage.includes('onHeaderDoubleClick={pocket?undefined:'));
+assert.ok(windowStage.includes('{!pocket&&!window.maximized&&!window.snap&&!hidden?'));
 assert.ok(dock.includes('aria-label="Dock de Pocket OS"'));
 assert.ok(dockStyles.includes('.mobileDock') && dockStyles.includes('safe-area-inset-bottom'),
   'Pocket OS dock must respect gesture-navigation safe area');
