@@ -115,7 +115,7 @@
 .surface[data-os-surface-version='3']:has(>.actionSlot:not(:empty))>.appNavigationWorkspace{grid-row:1;grid-column:1}
 .surface[data-os-surface-version='3']>.actionSlot{grid-row:2;grid-column:1;z-index:2;align-self:end;background:var(--ws-window-canvas);border-top:1px solid var(--ws-line)}
 @supports ((backdrop-filter:blur(12px)) or (-webkit-backdrop-filter:blur(12px))){
- .surface[data-os-surface-version='3']>.actionSlot{background:color-mix(in srgb,var(--ws-window-canvas) 5%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top-color:rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+ .surface[data-os-surface-version='3']>.actionSlot{background:color-mix(in srgb,var(--ws-window-canvas) 15%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top-color:rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
 }
 .surface[data-os-surface-version='3']:has(>.actionSlot:not(:empty)) .body:not([data-messenger-workspace='true']){padding-block-end:var(--ws-window-gutter,12px);scroll-padding-block-end:12px}
 /* Keep the mobile navigation rail and messenger composer outside the overlay. */
@@ -136,7 +136,7 @@
 :global(html[data-theme='dark']) .surface[data-os-surface-version='3']{--ws-window-canvas:#17191d;--ws-line:#363b44}
 .surface[data-os-surface-version='3']>.actionSlot{background:var(--ws-window-canvas);border-top:1px solid var(--ws-line)}
 @supports (backdrop-filter:blur(8px)){
- .surface[data-os-surface-version='3']>.actionSlot{background:color-mix(in srgb,var(--ws-window-canvas) 5%,transparent);backdrop-filter:blur(8px)}
+ .surface[data-os-surface-version='3']>.actionSlot{background:color-mix(in srgb,var(--ws-window-canvas) 15%,transparent);backdrop-filter:blur(8px)}
 }
 @container os-surface (max-width:760px){.surface[data-os-surface-version='3'] .body{--ws-zone-padding:12px;--ws-context-gap:12px}}
 @media(max-width:760px){.surface[data-os-surface-version='3']{--ws-window-gutter:12px;--ws-rail-gap:8px}}
@@ -184,7 +184,7 @@
    so the final record and focused controls can scroll fully into view. */
 @supports ((backdrop-filter:blur(8px)) or (-webkit-backdrop-filter:blur(8px))){
  .surface[data-os-surface-version='3']:has(>.actionSlot:not(:empty)){grid-template-rows:minmax(0,1fr)}
- .surface[data-os-surface-version='3']>.actionSlot{grid-row:1;align-self:end;background:color-mix(in srgb,var(--ws-window-canvas) 5%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid color-mix(in srgb,var(--ws-line) 65%,transparent)}
+ .surface[data-os-surface-version='3']>.actionSlot{grid-row:1;align-self:end;background:color-mix(in srgb,var(--ws-window-canvas) 15%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid color-mix(in srgb,var(--ws-line) 65%,transparent)}
  .surface[data-os-surface-version='3']:has(>.actionSlot:not(:empty)) .body:not([data-messenger-workspace='true']){padding-block-end:calc(var(--os-action-height,64px) + var(--ws-window-gutter,12px));scroll-padding-block-end:calc(var(--os-action-height,64px) + 12px)}
  .surface[data-os-surface-version='3']:has(>.actionSlot:not(:empty)) .body[data-messenger-workspace='true']{padding-block-end:var(--os-action-height,64px)}
  @container os-surface (max-width:760px){
