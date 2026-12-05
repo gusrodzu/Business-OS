@@ -108,3 +108,8 @@
 @media(horizontal-viewport-segments:2){
  :global(div):has(> .rail){grid-template-columns:minmax(0,1fr)}
 }
+
+/* Fit six contextual destinations on compact phones without reducing touch targets. */
+@media(max-width:760px){
+ :global([data-pocket-os='true']) .rail[data-app-navigation-rail]:has(>.item:nth-child(6):last-child) .item[data-app-navigation-item]{flex:1 1 0;min-width:44px!important}
+}
