@@ -194,3 +194,25 @@
 :global([data-os-surface-version='3']) .root .valuation dl>div:last-child{background:var(--md-sys-color-surface-container-high,var(--os-canvas));color:var(--md-sys-color-on-surface,var(--os-ink))}
 @container inventory-detail (max-width:440px){:global([data-os-surface-version='3']) .root .detailBody{padding:12px;gap:12px}:global([data-os-surface-version='3']) .root .detailActions button{flex:1 1 100%;white-space:normal}}
 @container inventory-detail (max-width:280px){:global([data-os-surface-version='3']) .root .statGrid{grid-template-columns:minmax(0,1fr)}}
+
+/* Filter feedback and record geometry: fit the actual list pane, not the viewport. */
+.root .filterSummary{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;min-width:0}
+.filterSummary p{margin:0;min-width:0;color:var(--md-sys-color-on-surface-variant,var(--os-muted));font-size:.75rem;line-height:1.5;overflow-wrap:anywhere}
+.filterSummary strong{color:var(--ws-ink,var(--os-ink));font-variant-numeric:tabular-nums}
+.filterSummary .clearFilters{min-height:44px;max-width:100%;padding:6px 12px;border:1px solid var(--ws-line,var(--os-line));border-radius:8px;background:var(--md-sys-color-surface,var(--os-canvas));color:var(--md-sys-color-on-surface,var(--os-ink));font-size:.75rem;font-weight:650;white-space:normal}
+.filterSummary .clearFilters:not([aria-disabled='true']):hover{background:var(--md-sys-color-surface-container-high,var(--os-canvas))}
+.filterSummary .clearFilters[aria-disabled='true']{color:var(--md-sys-color-on-surface-variant,var(--os-muted));cursor:default;opacity:.65}
+.root .master{container-type:inline-size;container-name:inventory-balances-list;min-width:0}
+.root .recordAmounts :is(strong,small){min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.root .recordAmounts{font-variant-numeric:tabular-nums}
+.root .rows .record:focus-visible{outline-offset:-3px;outline-color:var(--ws-ink,var(--os-ink))}
+@container inventory-balances-list (max-width:380px){
+  .root .rows .record{grid-template-columns:30px minmax(0,1fr);gap:7px 9px}
+  .root .recordAmounts{grid-column:2;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;text-align:start}
+  .root .recordAmounts .chevron{display:none}
+}
+@container inventory-balances-list (min-width:381px){
+  .root .rows .record{grid-template-columns:34px minmax(0,1fr) minmax(0,36%)}
+  .root .recordAmounts{grid-column:auto;display:grid;justify-items:end;text-align:end}
+}
+@media(forced-colors:active){.filterSummary .clearFilters[aria-disabled='true']{color:GrayText;opacity:1}}
