@@ -27,7 +27,7 @@ test('Inventory balances mounts tenant-scoped OS split view without losing class
   assert.ok(page.includes('onQueryChange={setQuery}'));
   assert.ok(page.includes("onPurchaseRequest={()=>navigate('/compras/solicitudes')}"));
   assert.ok(view.includes('<OSWorkspaceSplit mobileDetail={showMobileDetail}>'));
-  assert.ok(view.includes('onClick={onPurchaseRequest}'));
+  assert.ok(page.includes("<OSAppActionBar action={{label:'Solicitar compra',Icon:AlertTriangle,onClick:()=>navigate('/compras/solicitudes')}}/>"));
   assert.ok(view.includes('setShowMobileDetail(false)'));
   assert.ok(!view.includes('apiRequest('));
 });
