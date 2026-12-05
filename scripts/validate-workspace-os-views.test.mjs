@@ -56,7 +56,11 @@ test('Purchase Orders retains its existing form and server-backed issue/receive 
   }
   assert.ok(shell.includes('const osRoute = getWorkspaceOSApp(location.pathname)'));
   assert.ok(shell.includes('const osWindow = osRoute ? resolveOSApplication(location.pathname) : null'));
-  assert.ok(shell.includes('<OSAppWindow title={osWindow.title}'));
+  const stage = read('apps/web/src/layout/os/OSWindowStage.jsx');
+  assert.ok(shell.includes('<OSWindowStage key={windowScope}'));
+  assert.ok(shell.includes('windows={windowManager.windows}'));
+  assert.ok(stage.includes('<OSAppWindow title={app.title}'));
+  assert.ok(stage.includes('<OSWindowRouteContent pathname={window.path}/>'));
   assert.ok(explorer.includes("data-mobile-detail={mobileDetail ? 'true' : 'false'}"));
   assert.ok(explorer.includes('onClick={() => setMobileDetail(false)}'));
   assert.ok(explorer.includes('onClick={() => selectRecord(record)}'));

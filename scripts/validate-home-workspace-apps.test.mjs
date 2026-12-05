@@ -17,7 +17,11 @@ test('desktop Home widget board is paused; app catalog remains in the dock', () 
   assert.doesNotMatch(home, /<WorkspaceWidgetBoard\b/);
   assert.ok(home.includes('data-business-os-desktop-home="true"'));
   assert.ok(home.includes('onClick={onOpenWallpaper}'));
-  assert.ok(dock.includes('data-os-app-launcher="true"'));
+  assert.ok(dock.includes('data-business-os-dock="true"'));
+  assert.ok(dock.includes("dockApps.filter(app=>app.key!=='settings').map(renderDockApp)"));
+  assert.ok(dock.includes('to={app.to}'));
+  assert.ok(dock.includes('data-pocket-dock-action="apps"'));
+  assert.ok(dock.includes('onClick={onOpenApps}'));
   assert.match(metrics, /<KpiCard\s+key=\{item.id\}/);
   assert.ok(dashboard.includes("visibleWidgets.has('requests')"));
   assert.ok(preferencesHook.includes('dashboardPreferencesKey(user, offlineDemo)'));
