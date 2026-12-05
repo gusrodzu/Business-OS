@@ -36,6 +36,8 @@ export default function InventoryOSWorkspace({
   const [showMobileDetail, setShowMobileDetail] = useState(false);
   const selected = records.find((item) => item.id === selectedId) || records[0] || null;
   const state = selected ? health(selected) : null;
+  const activeFilterCount = Number(Boolean(query.trim())) + Number(Boolean(warehouseFilter)) + Number(view !== 'all');
+  const hasActiveFilters = activeFilterCount > 0;
 
   function changeCriteria(fn, value) {
     fn(value);
@@ -110,12 +112,20 @@ export default function InventoryOSWorkspace({
             </select>
           </label>
         </div>
+        <div className={styles.filterSummary}>
+          <p role="status" aria-live="polite" aria-atomic="true">
+            <strong>{count(records.length)}</strong> {records.length === 1 ? 'posición visible' : 'posiciones visibles'}
+            {hasActiveFilters ? ` · ${activeFilterCount} ${activeFilterCount === 1 ? 'filtro activo' : 'filtros activos'}` : ''}
+          </p>
+          <button type="button" className={styles.clearFilters} aria-disabled={!hasActiveFilters}
+            onClick={() => { if (hasActiveFilters) clear(); }}>Limpiar filtros</button>
+        </div>
       </div>
 
       <OSWorkspaceSplit mobileDetail={showMobileDetail}>
         <section className={styles.master} aria-labelledby="os-inventory-list">
           <div className={styles.paneHeading}>
-            <div><h2 id="os-inventory-list">Productos por almacén</h2><p>{records.length} posiciones visibles</p></div>
+            <div><h2 id="os-inventory-list">Productos por almacén</h2></div>
             <Warehouse size={19} aria-hidden="true"/>
           </div>
           <div className={styles.rows}>
@@ -142,9 +152,9 @@ export default function InventoryOSWorkspace({
             {!records.length ? (
               <div className={styles.empty}>
                 <Package size={25} aria-hidden="true"/>
-                <strong>No hay productos con esos filtros</strong>
-                <p>Prueba otra búsqueda, estado o almacén.</p>
-                <button type="button" onClick={clear}>Limpiar filtros</button>
+                <strong>{hasActiveFilters ? 'No hay productos con esos filtros' : 'Aún no hay existencias registradas'}</strong>
+                <p>{hasActiveFilters ? 'Prueba otra búsqueda, estado o almacén.' : 'Las posiciones aparecerán aquí cuando se registren existencias.'}</p>
+                {!hasActiveFilters ? <button type="button" onClick={onOpenCatalog}>Ver catálogo</button> : null}
               </div>
             ) : null}
           </div>
