@@ -10,7 +10,7 @@ import KpiGrid from '../../../../components/KpiGrid';
 import KpiCard from '../../../../components/KpiCard';
 import KpiInfo from '../../../../components/KpiInfo';
 import styles from './OrderToCash.module.css';
-import {ModuleHeader,AttentionPanel} from '../../../../components/module-system';
+import {ModuleHeader} from '../../../../components/module-system';
 
 const money=(value,currency='MXN')=>new Intl.NumberFormat('es-MX',{
   style:'currency',currency,maximumFractionDigits:0
@@ -22,6 +22,7 @@ export default function OrderToCash(){
   const [data,setData]=useState(null);
   const [loading,setLoading]=useState(true);
   const [error,setError]=useState('');
+  const [priority,setPriority]=useState('ALL');
 
   const load=async()=>{
     setLoading(true);
@@ -46,6 +47,9 @@ export default function OrderToCash(){
   }
 
   const currency=data?.company?.currency||'MXN';
+
+  const alerts=data.attention||[];
+  const visibleAlerts=alerts.filter(item=>priority==='ALL'||item.level===priority);
 
   return <div className={styles.page}>
     <ModuleHeader
@@ -113,12 +117,21 @@ export default function OrderToCash(){
           <div><h2>Requiere atención</h2><p>Cuellos de botella del ciclo comercial.</p></div>
           <AlertTriangle/>
         </div>
+        <div className={styles.cardHead}>
+          <label htmlFor="o2c-priority">Prioridad</label>
+          <select id="o2c-priority" value={priority} onChange={event=>setPriority(event.target.value)}>
+            <option value="ALL">Todas ({alerts.length})</option>
+            <option value="HIGH">Alta ({alerts.filter(item=>item.level==='HIGH').length})</option>
+            <option value="MEDIUM">Media ({alerts.filter(item=>item.level==='MEDIUM').length})</option>
+            <option value="LOW">Baja ({alerts.filter(item=>item.level==='LOW').length})</option>
+          </select>
+        </div>
         <div className={styles.attentionList}>
-          {data.attention?.length?data.attention.map(item=><Link to={item.to} key={item.key}>
-            <Badge tone={tone[item.level]||'neutral'}>{item.level}</Badge>
+          {visibleAlerts.length?visibleAlerts.map(item=><Link to={item.to} key={item.key}>
+            <Badge tone={tone[item.level]||'neutral'}>{{HIGH:'Alta',MEDIUM:'Media',LOW:'Baja'}[item.level]||item.level}</Badge>
             <div><strong>{item.title}</strong><p>{item.detail}</p></div>
             <ArrowRight size={17}/>
-          </Link>):<div className={styles.empty}><strong>Flujo saludable</strong><p>No hay alertas prioritarias en Pedido a Cobro.</p></div>}
+          </Link>):<div className={styles.empty} role="status"><strong>{alerts.length?'Sin alertas de esta prioridad':'Flujo saludable'}</strong><p>{alerts.length?'Selecciona otra prioridad para revisar las alertas disponibles.':'No hay alertas prioritarias en Pedido a Cobro.'}</p>{alerts.length>0&&<Button variant="secondary" onClick={()=>setPriority('ALL')}>Ver todas</Button>}</div>}
         </div>
       </Card>
 
