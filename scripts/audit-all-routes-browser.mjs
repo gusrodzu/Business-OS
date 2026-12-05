@@ -364,7 +364,12 @@ try{
                 });
                 await writeFile(path.join(outDir,'workspace-home-widgets-'+theme+'-1440.png'),Buffer.from(shot.data,'base64'));
               }
-              if(cards.length!==4||cards.some(card=>!card.ok)){
+              // Desktop widget board is intentionally paused; verify all four are absent.
+              // If any return, retain the full contrast contract.
+              const paused=cards.length===4&&cards.every(card=>card.error==='missing widget or heading');
+              const homePresent=await cdp.eval("Boolean(document.querySelector('[data-business-os-desktop-home=true]'))");
+              record.homeWidgetAudit[record.homeWidgetAudit.length-1].paused=paused&&homePresent;
+              if(!(paused&&homePresent)&&(cards.length!==4||cards.some(card=>!card.ok))){
                 record.status='OS_WIDGET_CONTRAST';
                 record.errorMessage='OS home widget contrast: '+JSON.stringify({width,theme,cards:cards.filter(card=>!card.ok)});
               }
