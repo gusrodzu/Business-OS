@@ -96,3 +96,15 @@
 }
 
 @media(horizontal-viewport-segments:2){.rail[data-app-navigation-rail]{width:100%;flex-direction:row;flex-wrap:wrap}.rail .item[data-app-navigation-item]{width:auto}.layout{grid-template-columns:minmax(0,1fr)}}
+
+
+/* Legacy app grids must reserve the actual width of their navigation rail.
+   Keep compact and fold layouts governed by their existing breakpoints. */
+@media(min-width:761px){
+ @container os-app-content (min-width:1200px){
+  :global(div):has(> .rail){grid-template-columns:max-content minmax(0,1fr)}
+ }
+}
+@media(horizontal-viewport-segments:2){
+ :global(div):has(> .rail){grid-template-columns:minmax(0,1fr)}
+}
