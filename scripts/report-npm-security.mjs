@@ -1,12 +1,20 @@
 import {spawnSync} from 'node:child_process';
 import {mkdirSync, writeFileSync, appendFileSync} from 'node:fs';
 
-const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
+// Windows batch shims cannot be spawned directly without a command interpreter.
+const windows = process.platform === 'win32';
+const npm = windows ? (process.env.ComSpec || 'cmd.exe') : 'npm';
 const order = {critical:0,high:1,moderate:2,low:3,info:4};
 const clean = value => String(value ?? '').replace(/[\r\n|]/g, ' ').slice(0,200);
 
 function audit(args) {
-  const result = spawnSync(npm, ['audit', '--json', ...args], {
+  // Only fixed, internal audit arguments may reach the Windows command interpreter.
+  if (args.length > 1 || args.some(arg => arg !== '--omit=dev')) {
+    throw new Error('Unsupported npm audit arguments');
+  }
+  const auditArgs = ['audit', '--json', ...args];
+  const commandArgs = windows ? ['/d', '/c', 'npm.cmd', ...auditArgs] : auditArgs;
+  const result = spawnSync(npm, commandArgs, {
     encoding:'utf8',
     maxBuffer:20 * 1024 * 1024,
     timeout:120_000,
