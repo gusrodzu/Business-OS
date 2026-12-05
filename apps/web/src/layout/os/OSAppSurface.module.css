@@ -179,3 +179,23 @@
  .surface[data-os-surface-version='3']>.actionSlot{min-inline-size:0;max-inline-size:100%}
  .surface[data-os-surface-version='3'] .defaultActionStatus{overflow-wrap:anywhere}
 }
+
+/* Glass needs a real scrolling backdrop. Keep the measured footer clearance
+   so the final record and focused controls can scroll fully into view. */
+@supports ((backdrop-filter:blur(8px)) or (-webkit-backdrop-filter:blur(8px))){
+ .surface[data-os-surface-version='3']:has(>.actionSlot:not(:empty)){grid-template-rows:minmax(0,1fr)}
+ .surface[data-os-surface-version='3']>.actionSlot{grid-row:1;align-self:end;background:color-mix(in srgb,var(--ws-window-canvas) 5%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid color-mix(in srgb,var(--ws-line) 65%,transparent)}
+ .surface[data-os-surface-version='3']:has(>.actionSlot:not(:empty)) .body:not([data-messenger-workspace='true']){padding-block-end:calc(var(--os-action-height,64px) + var(--ws-window-gutter,12px));scroll-padding-block-end:calc(var(--os-action-height,64px) + 12px)}
+ .surface[data-os-surface-version='3']:has(>.actionSlot:not(:empty)) .body[data-messenger-workspace='true']{padding-block-end:var(--os-action-height,64px)}
+ @container os-surface (max-width:760px){
+  .surface[data-os-surface-version='3']:has(>.actionSlot:not(:empty))>.appNavigationWorkspace[data-has-app-rail=true]{padding-block-end:var(--os-action-height,64px)}
+  .surface[data-os-surface-version='3']:has(>.actionSlot:not(:empty))>.appNavigationWorkspace[data-has-app-rail=true]>.body{padding-block-end:var(--ws-window-gutter,12px);scroll-padding-block-end:12px}
+ }
+ @media(horizontal-viewport-segments:2){
+  .surface[data-os-surface-version='3']:has(>.actionSlot:not(:empty)){grid-template-rows:minmax(0,1fr) auto}
+  .surface[data-os-surface-version='3']>.actionSlot{grid-row:2}
+  .surface[data-os-surface-version='3']:has(>.actionSlot:not(:empty)) .body:not([data-messenger-workspace='true']){padding-block-end:var(--ws-window-gutter,12px);scroll-padding-block-end:12px}
+  .surface[data-os-surface-version='3']:has(>.actionSlot:not(:empty)) .body[data-messenger-workspace='true']{padding-block-end:0}
+ }
+}
+@media(forced-colors:active){.surface[data-os-surface-version='3']>.actionSlot{background:Canvas;backdrop-filter:none;-webkit-backdrop-filter:none;border-color:CanvasText}}
