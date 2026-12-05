@@ -6,5 +6,5 @@ test('drag and maximize gestures ignore interactive titlebar controls',()=>{
  const selector='button, a, input, textarea, select, [role="button"], [contenteditable="true"], [data-os-no-drag]';
  assert.match(source,/function startDrag\(event,window\)/);
  assert.ok(source.includes(`event.target.closest('${selector}')`));
- assert.ok(source.includes(`onHeaderDoubleClick={event=>{if(!event.target.closest('${selector}'))onMaximize(window.key);}}`));
+ assert.ok(source.includes(`onHeaderDoubleClick={pocket?undefined:event=>{if(!event.target.closest('${selector}'))onMaximize(window.key);}}`));
 });
