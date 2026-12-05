@@ -249,7 +249,10 @@ check('Purchase order operation feedback is announced accessibly without changin
 
 check('Purchase order detail and icon-only form actions have contextual accessible names',
   purchaseOrders.includes('aria-label={`Ver detalle de orden ${o.folio}`}')
-  && purchaseOrders.includes('aria-label="Cerrar formulario de orden"')
+  && purchaseOrders.includes('<Dialog open title="Datos de compra" eyebrow="Nueva orden"')
+  && purchaseOrders.includes('onClose={()=>{if(!saving)setForm(null)}}')
+  && read('apps/web/src/design-system/components/Dialog.jsx').includes('aria-label="Cerrar"')
+  && read('apps/web/src/design-system/components/Dialog.jsx').includes('aria-labelledby={titleId}')
   && purchaseOrders.includes('aria-label={`Quitar partida ${index + 1}`}')
   && purchaseOrders.includes('aria-label={`Cerrar detalle de orden ${detail.folio}`}')
   && purchaseOrders.includes('type="button" className={styles.detailButton}')
